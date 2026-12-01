@@ -2,7 +2,7 @@
 Submissions — the triage store.
 
 **A submission is a note to the admin, not an edit.** Nothing here touches the
-catalogue. Since phase 6 (LIVE_EDITING_PHASE_6.md, D56) nobody can send one
+catalogue. Since phase 6 (docs/live-editing/PHASE_6.md, D56) nobody can send one
 any more — anyone with an ISA account edits instead. What the store still
 holds: the suggestions sent before the public box was switched off, until an
 admin deals with them (by editing the item, then marking them handled) or they
@@ -15,7 +15,7 @@ the catalogue database — mixing them would be the exact mistake the read-only
 guard in `slack_data/api/routing.py` exists to prevent.
 
 Field naming is snake_case, matching every other schema in this repo and the
-TypeScript types that mirror them. SUBMISSIONS_PLAN.md sketched the DynamoDB
+TypeScript types that mirror them. docs/plans/SUBMISSIONS_PLAN.md sketched the DynamoDB
 item in camelCase; consistency with the rest of the API won.
 """
 
@@ -62,7 +62,7 @@ class SubmissionStatus(str, Enum):
     `*.json` and redeploys, and `APPLIED` is the admin recording that they did.
     Without that distinction an approved record reads as done while the wrong
     number is still on the site — and would eventually be deleted by the TTL
-    with the work never finished. See SUBMISSIONS_PLAN.md § A fourth status.
+    with the work never finished. See docs/plans/SUBMISSIONS_PLAN.md § A fourth status.
     """
 
     PENDING = "pending"
@@ -188,6 +188,6 @@ def expiry_for(
 
 
 def expiry_epoch(created: datetime | None = None, days: int | None = None) -> int:
-    """When a record self-deletes. See SUBMISSIONS_PLAN.md § Privacy."""
+    """When a record self-deletes. See docs/plans/SUBMISSIONS_PLAN.md § Privacy."""
     base = created or datetime.now(timezone.utc)
     return int((base + timedelta(days=RETENTION_DAYS if days is None else days)).timestamp())

@@ -1,7 +1,7 @@
 """
 Submissions — the admin triage queue.
 
-Since phase 6 (LIVE_EDITING_PHASE_6.md, D56, P6-G/H) there is no public
+Since phase 6 (docs/live-editing/PHASE_6.md, D56, P6-G/H) there is no public
 suggestion box: anyone with an ISA account edits instead. What stays is the
 store and its triage — the suggestions sent before the switch-off, until they
 are dealt with or expire, and the manufacturer API's to-do rows (photo links,
@@ -138,7 +138,7 @@ def test_approving_does_not_change_the_catalogue(client, session, brand):
     """The heart of Phase 2: a review is a note, not an edit.
 
     Approving must leave the gear row exactly as it was — the JSON patch is
-    applied by hand and shipped by redeploy (SUBMISSIONS_PLAN.md § What Phase 2
+    applied by hand and shipped by redeploy (docs/plans/SUBMISSIONS_PLAN.md § What Phase 2
     is explicitly NOT). If this ever fails, the feature has quietly become live
     catalogue editing.
     """

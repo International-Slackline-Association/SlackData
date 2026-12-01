@@ -1,5 +1,5 @@
 // A manufacturer's name, as a link to their page on this site.
-// DESIGN.md § Manufacturer names are links.
+// docs/DESIGN.md § Manufacturer names are links.
 //
 // Drop-in for the bare `{item.brand_name}` it replaced: when the name can't be
 // resolved to a brand id — the directory hasn't loaded, or no brand row carries

@@ -1,5 +1,5 @@
 """
-ISA certificates and warnings, edited by admins — phase 7 (LIVE_EDITING_PHASE_7.md).
+ISA certificates and warnings, edited by admins — phase 7 (docs/live-editing/PHASE_7.md).
 
 Against an in-memory store filled from the real seeds. What must hold:
 

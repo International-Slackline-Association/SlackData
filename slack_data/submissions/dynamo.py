@@ -7,7 +7,7 @@ Aurora Serverless and EFS all require a VPC. A Lambda inside a VPC that still
 needs outbound internet (the FX rates call) needs a NAT gateway at ~$32/month,
 which is more than the rest of the stack costs together and breaks the ~$0-idle
 premise the architecture rests on. The access pattern is one query — "pending,
-oldest first" — so nothing is lost. See SUBMISSIONS_PLAN.md and
+oldest first" — so nothing is lost. See docs/plans/SUBMISSIONS_PLAN.md and
 infra/ISA_ROLE_REQUEST_PHASE2.md.
 
 boto3 is imported at construction rather than at module scope, so importing

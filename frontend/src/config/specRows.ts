@@ -18,7 +18,7 @@
 //
 // Row visibility rule: a row renders iff `value(item)` is non-empty. Required
 // model fields therefore always render; nullable ones drop out on their own.
-// Booleans are never null, so they always render as Yes/No — DESIGN.md's
+// Booleans are never null, so they always render as Yes/No — docs/DESIGN.md's
 // "omit when false" is superseded by the spec, which asserts the row exists for
 // the first item with a non-null value (which may well be `false`).
 

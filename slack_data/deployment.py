@@ -8,7 +8,7 @@ in this public repository, so "hosted" being answered wrong is the difference
 between a locked admin API and one whose password anyone can read.
 
 That answer used to be `database.READ_ONLY`, i.e. "a catalogue file was baked
-into the image". Live editing (LIVE_EDITING_PLAN.md, phase 2) stops baking one,
+into the image". Live editing (docs/live-editing/PLAN.md, phase 2) stops baking one,
 and from that deploy on the old answer would have been *no* — with the Cognito
 pool gone too (phase 1, D62), both dev tokens would then have been accepted in
 production. So hosted is now any of three independent signals, and losing one

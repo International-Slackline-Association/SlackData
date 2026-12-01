@@ -9,5 +9,5 @@
 // Opt-in per brand rather than true of every seller: Spider Slacklines and
 // Slack Inov co-list each other's whole range and each file the same webbing
 // manual, so a general rule would show that one PDF twice on every page of
-// theirs. See DESIGN.md § Range-wide manuals.
+// theirs. See docs/DESIGN.md § Range-wide manuals.
 export const SELLER_RANGE_MANUALS: readonly string[] = ['Aki Slacklines']

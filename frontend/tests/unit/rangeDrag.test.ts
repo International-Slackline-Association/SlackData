@@ -4,7 +4,7 @@
 // overlap only the top one (range-max) receives the pointer. Both parked on the
 // same value, max cannot go below min and min cannot be grabbed at all — at the
 // top of the domain that is unrecoverable without clearing the filter. The fix
-// (DESIGN.md § Range slider → "Overlapping thumbs") is to let the drag DIRECTION
+// (docs/DESIGN.md § Range slider → "Overlapping thumbs") is to let the drag DIRECTION
 // pick the bound while the thumbs overlap, sticky for the rest of the gesture.
 //
 // The decision is pure arithmetic on (source, value, bounds, overlap), so it is

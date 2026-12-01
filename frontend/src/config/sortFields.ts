@@ -20,7 +20,7 @@ export const UNIVERSAL_SORT_FIELDS: SortFieldMeta[] = [
 ]
 
 // Tree protectors don't price "one item" — they come singly or in pairs and
-// rank on what one protector costs (see DESIGN.md § Units survive conversion),
+// rank on what one protector costs (see docs/DESIGN.md § Units survive conversion),
 // so their price row says so. Webbing is priced per meter but says plain
 // "Price": the row sits in a menu the search bar competes with for width, and
 // the sidebar's price filter already carries the per-meter wording.

@@ -2,7 +2,7 @@
 //
 // The catalogue stores every price as sold, in the seller's own currency —
 // nothing here writes anything back. Conversion is normalize-then-convert
-// against an EUR-based rate table (see DESIGN.md § Currency & Prices):
+// against an EUR-based rate table (see docs/DESIGN.md § Currency & Prices):
 //
 //     base    = price / rates[from]
 //     display = base * rates[to]

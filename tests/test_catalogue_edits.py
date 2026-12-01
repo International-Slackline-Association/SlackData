@@ -1,5 +1,5 @@
 """
-Writing to the catalogue store — live editing, phase 3 (LIVE_EDITING_PHASE_3.md § 5.1–5.2).
+Writing to the catalogue store — live editing, phase 3 (docs/live-editing/PHASE_3.md § 5.1–5.2).
 
 What must hold, on every store:
 

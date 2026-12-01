@@ -7,7 +7,7 @@
 // earlier draft opened with OAuth and identity verification, which is the
 // order the API was *built* in, not the order it is used in.
 //
-// Content mirrors MANUFACTURER_API.md, which is the source of truth; the field
+// Content mirrors docs/MANUFACTURER_API.md, which is the source of truth; the field
 // names in § Gear types there are pinned to the API's derived list by
 // tests/test_frontend_contract.py. Deliberately NOT rendered from that markdown
 // at runtime: same reasoning as SafetyPage.tsx — a markdown renderer is a
@@ -19,10 +19,10 @@
 // is dark. The endpoints it documents are the ones the router actually serves
 // (slack_data/api/routers/manufacturer_router.py).
 
-const DOC_URL = 'https://github.com/International-Slackline-Association/SlackData/blob/main/MANUFACTURER_API.md'
+const DOC_URL = 'https://github.com/International-Slackline-Association/SlackData/blob/main/docs/MANUFACTURER_API.md'
 
 // Where a brand asks for a credential. A personal address until the ISA has a
-// role address for SlackData — declared once here, and in MANUFACTURER_API.md
+// role address for SlackData — declared once here, and in docs/MANUFACTURER_API.md
 // § Getting a credential, so swapping it is one edit in each.
 const CONTACT_EMAIL = 'emile@slacklineinternational.org'
 
@@ -449,7 +449,7 @@ curl -s https://slackdata.org/api/manufacturer/me \\
             rel="noreferrer"
             className="font-medium text-amber-700 underline"
           >
-            MANUFACTURER_API.md
+            docs/MANUFACTURER_API.md
           </a>
           . If the API does something this page does not describe, tell us.
         </p>

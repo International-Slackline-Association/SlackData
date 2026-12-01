@@ -8,7 +8,7 @@
 // pinned in tests/unit/sellers.test.ts and tests/unit/brandFilter.test.ts,
 // where any shape can be constructed.
 //
-// See DESIGN.md § Left Filter Sidebar → "Brand is the second group".
+// See docs/DESIGN.md § Left Filter Sidebar → "Brand is the second group".
 
 import { listingUnits } from '../support/listing'
 import { GEAR_TYPES } from '../support/gear_types'
@@ -56,7 +56,7 @@ describe('Brand filter — every gear type', () => {
       // Last of ALL of them — on webbings that means below the stretch widget
       // too, which the sidebar appends after the configured groups.
       cy.get('[data-cy="filter-group"]').last().should('have.attr', 'data-group', 'brand')
-      // ISA Certified, then ISA Warning, then Price, of those shown (DESIGN.md).
+      // ISA Certified, then ISA Warning, then Price, of those shown (docs/DESIGN.md).
       // A pill group with one possible answer is hidden like any other — no
       // roller is certified, so Rollers starts at ISA Warning.
       cy.get('[data-cy="filter-group"]').should($groups => {

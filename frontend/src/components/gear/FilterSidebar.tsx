@@ -300,7 +300,7 @@ export default function FilterSidebar({
       {/* Lifecycle scope comes first — it bounds everything below it, so it is
           pinned outside the scroll region and never scrolls away. */}
       {/* In the sheet the bubble sticks to the top of the sheet's scroll region
-          instead, which keeps DESIGN.md's "the scope control never scrolls away"
+          instead, which keeps docs/DESIGN.md's "the scope control never scrolls away"
           true in both layouts. */}
       <div
         className={

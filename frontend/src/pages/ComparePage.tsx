@@ -75,7 +75,7 @@ export default function ComparePage() {
   }, [items, ids])
 
   // Webbing stretch leaves the table when there are two curves to draw: it is a
-  // shape, and the chart below IS that row (DESIGN.md § Compare View). With
+  // shape, and the chart below IS that row (docs/DESIGN.md § Compare View). With
   // fewer than two curves there is no comparison to plot, so the row stays.
   const charted = useMemo(
     () => stretchSeries(columns).length >= STRETCH_CHART_MIN_SERIES,

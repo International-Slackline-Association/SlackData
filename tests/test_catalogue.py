@@ -1,5 +1,5 @@
 """
-The catalogue store — live editing, phase 2 (LIVE_EDITING_PLAN.md § 5).
+The catalogue store — live editing, phase 2 (docs/live-editing/PLAN.md § 5).
 
 What has to hold for the switch-over to be safe:
 

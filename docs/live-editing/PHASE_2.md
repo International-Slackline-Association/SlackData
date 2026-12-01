@@ -1,6 +1,6 @@
 # Live editing — Phase 2
 
-Phase 2 of [LIVE_EDITING_PLAN.md](LIVE_EDITING_PLAN.md) (§ 13): the catalogue imported into
+Phase 2 of [docs/live-editing/PLAN.md](PLAN.md) (§ 13): the catalogue imported into
 DynamoDB; the in-memory read path running **in shadow** beside the baked catalogue, compared on
 every deploy; then switched over; the daily export to the data repo starts.
 
@@ -14,16 +14,16 @@ every deploy; then switched over; the daily export to the data repo starts.
 
 | Part | Where |
 |---|---|
-| The stored document: one seed entry, verbatim — nothing derived is stored (§ 5.2) | [catalogue/documents.py](slack_data/catalogue/documents.py) |
-| The store: Protocol + in-memory + SQLite + DynamoDB, with a version every write bumps | [catalogue/repository.py](slack_data/catalogue/repository.py), [catalogue/dynamo.py](slack_data/catalogue/dynamo.py), [catalogue/store.py](slack_data/catalogue/store.py) |
-| The build: today's `seed_catalog`, unchanged, run into in-memory SQLite from the store's documents | [catalogue/build.py](slack_data/catalogue/build.py), `seed_sources()` in [_seed_io.py](slack_data/load_data/_seed_io.py) |
-| The live catalogue: one version read per request, a rebuild only when it moved (D30) | [catalogue/live.py](slack_data/catalogue/live.py), [database.py](slack_data/database.py) |
-| The importer and the shadow check: seeds → store; `--check` compares document by document **and** as built catalogues | [catalogue/importer.py](slack_data/catalogue/importer.py) |
-| The switch: `CATALOG_SOURCE=store` (rollback: anything else) | [database.py](slack_data/database.py), [serverless.yml](infra/serverless.yml) |
-| Public `GET /catalogue` and `GET /catalogue/{collection}` — each seed file, rebuilt from the store, byte for byte | [catalogue_router.py](slack_data/api/routers/catalogue_router.py) |
-| The daily export script (stdlib only) and the workflow for the data repo | [export/](export/) |
-| `CatalogTable` (`slackdata-catalog-<stage>`, PK `collection`, SK `key`, retained) | [serverless.yml](infra/serverless.yml) |
-| Preflight runs the shadow check; verify-deploy reports the store's state | [preflight.sh](infra/preflight.sh), [verify-deploy.sh](infra/verify-deploy.sh) |
+| The stored document: one seed entry, verbatim — nothing derived is stored (§ 5.2) | [catalogue/documents.py](../../slack_data/catalogue/documents.py) |
+| The store: Protocol + in-memory + SQLite + DynamoDB, with a version every write bumps | [catalogue/repository.py](../../slack_data/catalogue/repository.py), [catalogue/dynamo.py](../../slack_data/catalogue/dynamo.py), [catalogue/store.py](../../slack_data/catalogue/store.py) |
+| The build: today's `seed_catalog`, unchanged, run into in-memory SQLite from the store's documents | [catalogue/build.py](../../slack_data/catalogue/build.py), `seed_sources()` in [_seed_io.py](../../slack_data/load_data/_seed_io.py) |
+| The live catalogue: one version read per request, a rebuild only when it moved (D30) | [catalogue/live.py](../../slack_data/catalogue/live.py), [database.py](../../slack_data/database.py) |
+| The importer and the shadow check: seeds → store; `--check` compares document by document **and** as built catalogues | [catalogue/importer.py](../../slack_data/catalogue/importer.py) |
+| The switch: `CATALOG_SOURCE=store` (rollback: anything else) | [database.py](../../slack_data/database.py), [serverless.yml](../../infra/serverless.yml) |
+| Public `GET /catalogue` and `GET /catalogue/{collection}` — each seed file, rebuilt from the store, byte for byte | [catalogue_router.py](../../slack_data/api/routers/catalogue_router.py) |
+| The daily export script (stdlib only) and the workflow for the data repo | [export/](../../export) |
+| `CatalogTable` (`slackdata-catalog-<stage>`, PK `collection`, SK `key`, retained) | [serverless.yml](../../infra/serverless.yml) |
+| Preflight runs the shadow check; verify-deploy reports the store's state | [preflight.sh](../../infra/preflight.sh), [verify-deploy.sh](../../infra/verify-deploy.sh) |
 
 **Choices made while building, not in the plan:**
 
@@ -105,8 +105,8 @@ root files, and the hosted one still reads the baked file.
    edit routes exist, a correction is still a seed edit followed by `importer --apply` — which is
    fine only while nothing else writes the store; the first phase-3 edit ends that.
 6. **Start the daily export** in [emilebragard/slackdata-data](https://github.com/emilebragard/slackdata-data):
-   copy [export/export_catalogue.py](export/export_catalogue.py) to its root and
-   [export/slackdata-data-export.yml](export/slackdata-data-export.yml) to
+   copy [export/export_catalogue.py](../../export/export_catalogue.py) to its root and
+   [export/slackdata-data-export.yml](../../export/slackdata-data-export.yml) to
    `.github/workflows/export.yml`, then run it once by hand (`workflow_dispatch`).
 
 **Not done here, and why:** tests still read the root seed files rather than a pinned snapshot of

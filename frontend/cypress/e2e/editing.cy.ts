@@ -1,4 +1,4 @@
-// Live editing for admins — LIVE_EDITING_PHASE_3.md § 5.6.
+// Live editing for admins — docs/live-editing/PHASE_3.md § 5.6.
 //
 // Against the real API in store mode (CATALOG_SOURCE=store, as CI starts it):
 // the edits land in the catalogue store and the next page load serves them.

@@ -2,7 +2,7 @@
 //
 // Most of the Slack Inov range is co-listed with Spider Slacklines: one
 // product, two shops, two product pages. The catalogue records that as a list
-// of brand NAMES on the gear row itself (`gear_sellers`, CLAUDE.md §
+// of brand NAMES on the gear row itself (`gear_sellers`, .claude/CLAUDE.md §
 // Co-listings), and this is the only place a reader sees it.
 //
 // Two rules, both about not overstating what we know:

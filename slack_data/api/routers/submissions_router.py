@@ -1,7 +1,7 @@
 """
 Submissions — the admin triage queue.
 
-Since phase 6 (LIVE_EDITING_PHASE_6.md, D56, P6-H) there is no public
+Since phase 6 (docs/live-editing/PHASE_6.md, D56, P6-H) there is no public
 "suggest a correction" box: anyone with an ISA account edits instead, and the
 public `POST /submissions`, its captcha, honeypot and throttle are gone. What
 stays, admin-only, is the queue of what the store still holds:
@@ -13,7 +13,7 @@ stays, admin-only, is the queue of what the store still holds:
 **This router never touches the catalogue.** It takes no `SessionDep`: the
 catalogue session is not the store these records live in, and there is a test
 for exactly this. **The app sends no email.** The admin finds work at
-`/admin`, which carries an outstanding counter. See SUBMISSIONS_PLAN.md
+`/admin`, which carries an outstanding counter. See docs/plans/SUBMISSIONS_PLAN.md
 § Alerting.
 """
 

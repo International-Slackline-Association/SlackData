@@ -321,7 +321,7 @@ unchanged. What `serverless.yml` now also creates:
 |---|---|
 | `slackdata-submissions-prod` (DynamoDB) | The submission store. On-demand, TTL on `expires_at`, PITR on. **Not the catalogue** — that is still a read-only file in the image. |
 | `status-created_at-index` (GSI) | The single query the app makes: pending, oldest first. |
-| ~~`slackdata-admins-prod` (Cognito)~~ | Retired by live editing phase 1 (D62): people sign in through the ISA's `isa-users` pool, and roles live in `slackdata-people-prod`. See [LIVE_EDITING_PHASE_1.md](../LIVE_EDITING_PHASE_1.md). |
+| ~~`slackdata-admins-prod` (Cognito)~~ | Retired by live editing phase 1 (D62): people sign in through the ISA's `isa-users` pool, and roles live in `slackdata-people-prod`. See [docs/live-editing/PHASE_1.md](../docs/live-editing/PHASE_1.md). |
 | Route throttling | `POST /submissions` at 2/sec (burst 5); everything else 50/sec. |
 
 The `/api/*` CloudFront behaviour needed **no change** — it already forwards all query strings and
@@ -340,7 +340,7 @@ cd infra
 ./preflight.sh
 
 # 1. Half A. Creates the DynamoDB tables and the uploads bucket. (Sign-in is the
-#    ISA's pool, which this stack only names — LIVE_EDITING_PLAN.md D61/D62.)
+#    ISA's pool, which this stack only names — docs/live-editing/PLAN.md D61/D62.)
 npx serverless deploy --stage prod
 
 # 2. Read back what it names.
@@ -380,7 +380,7 @@ something git cannot regenerate:
 | `ChangelogTable` | the permanent public record of who changed what (kept forever, D11) |
 
 (`AdminUserPool` was the fifth until live editing phase 1 retired it, D62. Its retained corpse is
-what [LIVE_EDITING_PHASE_1.md](../LIVE_EDITING_PHASE_1.md) deletes by hand; the two paragraphs
+what [docs/live-editing/PHASE_1.md](../docs/live-editing/PHASE_1.md) deletes by hand; the two paragraphs
 below on retained pools are its history.)
 
 Those policies are right and should stay. **The trap is their consequence.** If a stack update
@@ -615,7 +615,7 @@ python -m slack_data.manufacturers.register --client-id '<client id>' --brand 'B
 
 #### Onboarding policy
 
-*Adopted 2026-08-25. Answers MANUFACTURER_API_PLAN.md § Open questions 2, which gated the phase.*
+*Adopted 2026-08-25. Answers docs/plans/MANUFACTURER_API_PLAN.md § Open questions 2, which gated the phase.*
 
 We hold 76 manufacturers and expect to onboard maybe a dozen a year. The bar is therefore set at
 "a challenge only the real brand can answer", not at document checks — proportionate to a database
@@ -645,11 +645,11 @@ still lands in an admin's queue as a JSON patch before it is applied.
    the wrong person writes permanent, auto-approved rows against another company's products.
 
 The person who approves is whoever holds the ISA's slackdata mailbox. This is deliberately a human
-decision with no route behind it — see MANUFACTURER_API_PLAN.md § Onboarding.
+decision with no route behind it — see docs/plans/MANUFACTURER_API_PLAN.md § Onboarding.
 
 #### What we store about a brand contact
 
-*Adopted 2026-08-25. Answers MANUFACTURER_API_PLAN.md § Open questions 4.*
+*Adopted 2026-08-25. Answers docs/plans/MANUFACTURER_API_PLAN.md § Open questions 4.*
 
 **Register the first brands with `--contact` omitted.** `contact_email` is personal data, and the
 `slackdata-brand-clients` record has no TTL (deliberately — a credential mapping that expired on its
@@ -713,7 +713,7 @@ curl -H 'Authorization: Bearer <client_id>:<secret>' "$BASE/api/manufacturer/me"
 ### Manufacturer photos arrive as links
 
 Brands send `image_urls`, links to photos they already publish, not files
-(MANUFACTURER_API_PLAN.md § Step 4 — photos as links). The approved row in `/admin` shows the
+(docs/plans/MANUFACTURER_API_PLAN.md § Step 4 — photos as links). The approved row in `/admin` shows the
 command that files them; run it from the repo root, then commit and run **half B**:
 
 ```bash
@@ -847,5 +847,5 @@ change to what the Lambda may do is therefore a request to the ISA —
   deploy role would avoid that.
 
 The permission set also denies **`budgets:*` and `ce:*`** (so the budget alarm needs an ISA admin —
-see BACKLOG.md) and **`ec2:*`** (so no VPC attachment is possible, and the Lambda runs outside one,
+see docs/BACKLOG.md) and **`ec2:*`** (so no VPC attachment is possible, and the Lambda runs outside one,
 which the FX endpoint's outbound call needs).

@@ -1,5 +1,5 @@
 """
-The gear loader — one for all ten types (LIVE_EDITING_PHASE_3.md, P3-A).
+The gear loader — one for all ten types (docs/live-editing/PHASE_3.md, P3-A).
 
 A gear seed entry is the item in the model's own vocabulary: the `<X>Create`
 field names and enum values, plus `id` and `brand` (the maker's name). So an
@@ -30,10 +30,10 @@ it to a real field is a model change (D35).
 
 **`merged_into`** marks a duplicate merged into another item (`"merged_into":
 <id>`). It is kept in the seed, so the export carries it and a link to it still
-has the item to point at, but no row is built from it (LIVE_EDITING_PHASE_3.md
+has the item to point at, but no row is built from it (docs/live-editing/PHASE_3.md
 § 5.4).
 
-**`photos`** and **`manuals`** are the item's media (LIVE_EDITING_PHASE_4.md,
+**`photos`** and **`manuals`** are the item's media (docs/live-editing/PHASE_4.md,
 P4-B): `[{"id", "small", "large"}]` and `[{"id", "file", "title"}]`, each path
 a key under `/media/`. They are data the site reads through `GET
 /media/manifest`, not columns, so no row carries them; they change only through
@@ -110,7 +110,7 @@ class UnknownRing(ValueError):
 def check_ring_options(session: Session, rows: list[SQLModel]) -> None:
     """Refuse a leash whose `ring_options` name a leash ring we do not hold.
 
-    The first reference from one gear type to another (LEASHES_REVIEW.md § Q2),
+    The first reference from one gear type to another (docs/research/LEASHES_REVIEW.md § Q2),
     so it is checked where the rows are built: a typo would otherwise show a
     leash "sold with" nothing, or with someone else's ring.
     """

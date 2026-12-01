@@ -1,6 +1,6 @@
 """
 The daily export: the catalogue and the change log, from the public API, into
-files (LIVE_EDITING_PLAN.md § 6.6, D13).
+files (docs/live-editing/PLAN.md § 6.6, D13).
 
 Standard library only, so it runs in the data repo's GitHub Action as a single
 copied file, with no install and no AWS credentials — it reads only public
@@ -21,7 +21,7 @@ Writes, into --out:
   the commit carries the date, and a timestamp would make every day a change.
 - `media/<key>` — every photo, manual and logo the catalogue names (GET
   /media/manifest, live editing phase 4), fetched from the public `/media/`.
-  This is the media's backup outside AWS (LIVE_EDITING_PHASE_4.md P4-F). A key
+  This is the media's backup outside AWS (docs/live-editing/PHASE_4.md P4-F). A key
   is never reused for other bytes, so only keys not yet held are fetched, and a
   file the catalogue stops naming stays: the export never deletes.
 

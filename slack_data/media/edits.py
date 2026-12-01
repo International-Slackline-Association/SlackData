@@ -1,6 +1,6 @@
 """
 Adding, removing, reordering and retitling media — an ordinary logged edit of
-the item's (or brand's) entry (LIVE_EDITING_PHASE_4.md P4-B, P4-H).
+the item's (or brand's) entry (docs/live-editing/PHASE_4.md P4-B, P4-H).
 
 The editor sends the **whole list as it should be**, in order: each element
 either an `id` already on the item (kept, in this position — a manual may be

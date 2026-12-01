@@ -1,6 +1,6 @@
 import { GEAR_TYPES } from '../support/gear_types'
 
-// Currency standardization — DESIGN.md § Currency & Prices.
+// Currency standardization — docs/DESIGN.md § Currency & Prices.
 //
 // The catalogue stores every price as sold, in the seller's own currency (471
 // priced items across 14 currencies). The viewer picks ONE display currency and
@@ -420,7 +420,7 @@ describe('Price filter', () => {
   })
 
   // The ISA groups lead on the types the ISA certifies; price comes straight
-  // after them, and leads where the type cannot be certified (DESIGN.md).
+  // after them, and leads where the type cannot be certified (docs/DESIGN.md).
   it('comes right after ISA Certified and ISA Warning on a certifiable type', () => {
     cy.visit('/webbings')
     cy.get('[data-cy="filter-group"]').eq(0).should('have.attr', 'data-group', 'isa_certified')

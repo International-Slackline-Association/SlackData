@@ -58,7 +58,7 @@ A React + TypeScript + Vite app, built TDD against a red-first Cypress E2E suite
 real backend. Nav, gear listing, and cards are in place; filters, detail, compare, and manufacturers
 are in progress.
 
-**Build status and the phase-by-phase roadmap live in [PLAN.md](PLAN.md); the visual/UX spec is in [DESIGN.md](DESIGN.md).**
+**Build status and the phase-by-phase roadmap live in [docs/PLAN.md](docs/PLAN.md); the visual/UX spec is in [docs/DESIGN.md](docs/DESIGN.md).**
 
 ### Setup
 

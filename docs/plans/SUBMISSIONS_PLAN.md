@@ -1,15 +1,15 @@
-# SUBMISSIONS_PLAN.md — Phase 2: submit-a-change + admin triage
+# docs/plans/SUBMISSIONS_PLAN.md — Phase 2: submit-a-change + admin triage
 
 > **Superseded.** The public box this plan built was switched off in live editing phase 6
-> ([LIVE_EDITING_PHASE_6.md](LIVE_EDITING_PHASE_6.md), D56): anyone with an ISA account edits the
+> ([docs/live-editing/PHASE_6.md](../live-editing/PHASE_6.md), D56): anyone with an ISA account edits the
 > catalogue live instead, and triage only works through what the box stored before. Kept as the
 > record of how and why the box was built.
 
 Implementation plan for the next agent. Phase 1 (public read-only catalogue) is **live** at
-`https://slackdata.org` — see [infra/README.md](infra/README.md) § Deploying to live for how to
+`https://slackdata.org` — see [infra/README.md](../../infra/README.md) § Deploying to live for how to
 ship changes.
 
-Read [CLAUDE.md](CLAUDE.md) § Submissions before starting. Its two-data-domains principle is the reason
+Read [.claude/CLAUDE.md](../../.claude/CLAUDE.md) § Submissions before starting. Its two-data-domains principle is the reason
 this phase is additive, and the reason it must not become a catalogue rewrite.
 
 ---
@@ -41,13 +41,13 @@ twenty submissions and wondering why the site looks identical.
 (`POST` / `PATCH` / `DELETE` across every gear router and `/brand`), with a working "Try it out".
 
 They are inert today only because the catalogue is opened `mode=ro&immutable=1`
-([slack_data/database.py](slack_data/database.py)) — a write fails at the SQLite layer. **Phase 2
+([slack_data/database.py](../../slack_data/database.py)) — a write fails at the SQLite layer. **Phase 2
 introduces a writable store and an IAM role that can reach it**, so this guard must land *before* any
 of that, not after.
 
 Required:
 
-1. In [slack_data/main.py](slack_data/main.py), do not register the catalogue write routes when
+1. In [slack_data/main.py](../../slack_data/main.py), do not register the catalogue write routes when
    `database.READ_ONLY` is true. Prefer excluding them at router-registration time over per-route
    403s, so they vanish from the OpenAPI schema entirely.
 2. Disable `/docs`, `/redoc` and `/openapi.json` in the hosted app (`docs_url=None` etc. when
@@ -75,8 +75,8 @@ start the rest.
 **The Lambda execution role is owned by the ISA, not by this repo.** Emile's SSO permission set denies
 `iam:CreateRole` under a `DenyIdentitySelfEscalation` guardrail, so the role
 `slackdata-prod-eu-central-1-lambdaRole` was created by an ISA admin and is referenced via
-`provider.iam.role` in [infra/serverless.yml](infra/serverless.yml). See
-[infra/README.md](infra/README.md) § The Lambda execution role is the ISA's to create.
+`provider.iam.role` in [infra/serverless.yml](../../infra/serverless.yml). See
+[infra/README.md](../../infra/README.md) § The Lambda execution role is the ISA's to create.
 
 **Done — granted and applied 2026-08-23, re-confirmed 2026-08-24.** It held CloudWatch Logs and
 nothing else; it now also carries DynamoDB. What was actually granted is **broader than the sketch
@@ -99,8 +99,8 @@ this section originally carried**, in the one way that matters:
 dropped (nothing reads the table without a key), and `DeleteItem` is deliberately absent — submissions
 are append-only and status changes are updates, so nothing is ever hard-deleted (see *Privacy*).
 
-The authoritative text is [infra/ISA_ROLE_REQUEST_PHASE2.md](infra/ISA_ROLE_REQUEST_PHASE2.md); the
-reasoning per grant is in [infra/LAMBDA_ROLE_PERMISSIONS.md](infra/LAMBDA_ROLE_PERMISSIONS.md).
+The authoritative text is [infra/ISA_ROLE_REQUEST_PHASE2.md](../../infra/ISA_ROLE_REQUEST_PHASE2.md); the
+reasoning per grant is in [infra/LAMBDA_ROLE_PERMISSIONS.md](../../infra/LAMBDA_ROLE_PERMISSIONS.md).
 Turnaround on both requests was same-day — but note this is the *execution* role. Deploy-time
 permissions are a separate principal entirely, and no grant here touches them.
 
@@ -145,7 +145,7 @@ Item shape:
 
 `changes` is a free-form map of field → proposed value, **validated against the real model fields**
 for that gear type. Do not invent the field list: read `slack_data/models/<type>.py` (the
-frontend↔backend contract rule in [CLAUDE.md](CLAUDE.md) applies to this too). Reject unknown field
+frontend↔backend contract rule in [.claude/CLAUDE.md](../../.claude/CLAUDE.md) applies to this too). Reject unknown field
 names at the API boundary so triage never shows a typo'd field.
 
 ### Keep the store behind a repository interface
@@ -185,7 +185,7 @@ available (`cognito-idp` is not denied, and the account already runs pools for `
 
 - Backend: verify the Cognito JWT (issuer, audience, `exp`, RS256 against the pool's JWKS) in a
   FastAPI dependency. Cache the JWKS in a module-level dict with a TTL — the same pattern
-  [slack_data/utilities/fx.py](slack_data/utilities/fx.py) uses, and for the same reason: Lambda's
+  [slack_data/utilities/fx.py](../../slack_data/utilities/fx.py) uses, and for the same reason: Lambda's
   filesystem is read-only, so a module global is the only cache available.
 - Frontend: `react-oidc-context` + `oidc-client-ts` is enough and much lighter than full Amplify.
 
@@ -196,7 +196,7 @@ available (`cognito-idp` is not denied, and the account already runs pools for `
 
 New route `/admin` in the SPA (static segment — it must outrank the `:slug` gear-type pattern, the
 same way `/safety` and `/manufacturers` do; see the comment at the top of
-[frontend/src/App.tsx](frontend/src/App.tsx)).
+[frontend/src/App.tsx](../../frontend/src/App.tsx)).
 
 - Unauthenticated → a login prompt, not a 404.
 - Pending list, oldest first: gear name + type, proposed changes as a **current → proposed** diff,
@@ -244,7 +244,7 @@ Flag to the ISA that this phase begins collecting personal data, before it ships
 
 ## Infrastructure changes
 
-All in [infra/serverless.yml](infra/serverless.yml):
+All in [infra/serverless.yml](../../infra/serverless.yml):
 
 - The DynamoDB table + GSI + TTL attribute.
 - The Cognito user pool + app client (self-signup off).
@@ -276,7 +276,7 @@ Cypress specs against a live backend.
 - **Cypress** — the submit form (validation, honeypot, success, failure), and the admin page
   (redirects when logged out, lists pending, approve moves it out of the list). Stub the Cognito
   token; do not put real credentials in the suite.
-- **Update [DESIGN.md](DESIGN.md) *before* writing Cypress specs** — that file says so at the top,
+- **Update [docs/DESIGN.md](../DESIGN.md) *before* writing Cypress specs** — that file says so at the top,
   and the existing specs follow it.
 
 Run before deploying: `.venv/bin/python -m pytest tests/ -q`, `cd frontend && npm run build &&
@@ -289,14 +289,14 @@ cypress run` (the unset is required under VS Code or Cypress dies with SIGILL).
 
 - [x] Step 0 shipped and verified: no write endpoints in the public OpenAPI schema.
 - [x] **ISA has extended the Lambda role.** Granted and applied 2026-08-23, re-confirmed against the
-      live role 2026-08-24 — see [infra/ISA_ROLE_REQUEST_PHASE2.md](infra/ISA_ROLE_REQUEST_PHASE2.md).
+      live role 2026-08-24 — see [infra/ISA_ROLE_REQUEST_PHASE2.md](../../infra/ISA_ROLE_REQUEST_PHASE2.md).
       *Deploy succeeds* is untested: nothing has been deployed since.
 - [x] A correction submitted from a gear page appears in the admin triage list.
 - [x] Admin routes reject unauthenticated requests **server-side**.
 - [x] Approving shows the JSON patch and states that a redeploy is required.
 - [x] Turnstile, throttling and honeypot all active and tested.
 - [x] TTL set; no IP or user-agent stored.
-- [x] All suites green; DESIGN.md and infra/README.md updated.
+- [x] All suites green; docs/DESIGN.md and infra/README.md updated.
 
 > **Status (2026-08-24): built and green locally; still not deployed.** 622 pytest / 130 node unit
 > pass, the frontend builds clean, and the role blocker below is cleared.
@@ -557,7 +557,7 @@ stop reading.
 **If a contact address is wanted**, ask Thomas for `slackdata@slacklineinternational.org` forwarding
 to the maintainer. It is also the natural front door for manufacturer onboarding (a brand mails it,
 you verify them, then run `python -m slack_data.manufacturers.register`) — see
-MANUFACTURER_API_PLAN.md § Open questions 2. Nothing in this repository changes for it to exist.
+docs/plans/MANUFACTURER_API_PLAN.md § Open questions 2. Nothing in this repository changes for it to exist.
 
 The original recommendation is kept below, because it is what to revisit if `/admin` proves too
 quiet — note it needs **no** IAM change and **no** domain verification, which is exactly why it was
@@ -611,7 +611,7 @@ Sketch only; do not build in Phase 2, but avoid decisions that block it.
   null field now.
 - A public per-contributor record ("edits by X") is a query over the submissions table by
   `submittedBy` + `approved`. Design the GSI in Phase 2 with that in mind.
-- Approved users still **suggest**; the admin still approves. Per [CLAUDE.md](CLAUDE.md)'s vision,
+- Approved users still **suggest**; the admin still approves. Per [.claude/CLAUDE.md](../../.claude/CLAUDE.md)'s vision,
   manufacturers get edit rights over their own gear, general users get suggest rights, admins
   approve. Hold that line: this is a safety database under the ISA's name, and an unreviewed edit to
   a breaking-strength field has a physical-harm path that a wiki article does not.
@@ -621,7 +621,7 @@ Sketch only; do not build in Phase 2, but avoid decisions that block it.
 Also not now. "Change gear details from within the site" requires the catalogue to become writable,
 which means git stops being its source of truth. Given `ec2:*` is denied, the realistic path is
 moving the catalogue into DynamoDB (viable: ~500 rows, and
-[useGearList.ts](frontend/src/hooks/useGearList.ts) already fetches everything and filters
+[useGearList.ts](../../frontend/src/hooks/useGearList.ts) already fetches everything and filters
 client-side, so no server-side query complexity is lost) with a JSON export back into git for audit
 and backup. Decide it on its own merits after Phase 2 shows what people actually submit.
 

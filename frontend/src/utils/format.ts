@@ -44,7 +44,7 @@ export function formatValue(value: unknown, unit?: string): string {
 // there is no max — a single-width lock must not read as a range — and to ""
 // when there is no min, which drops the spec row / card segment entirely.
 // Shared by the card's inline specs row and the detail page's Width Range row
-// so the two can never disagree (see DESIGN.md § Card anatomy).
+// so the two can never disagree (see docs/DESIGN.md § Card anatomy).
 export function widthRangeText(item: AnyItem, unit = 'mm'): string {
   const min = item.width_min
   const max = item.width_max

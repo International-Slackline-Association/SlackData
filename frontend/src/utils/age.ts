@@ -2,7 +2,7 @@
 //
 // Pure arithmetic over a timestamp, so it lives here and is covered by the node
 // unit suite rather than by Cypress — the repo's rule is that anything invisible
-// in a screenshot belongs in tests/unit (see CLAUDE.md).
+// in a screenshot belongs in tests/unit (see .claude/CLAUDE.md).
 
 // [how many of this unit make the next one, this unit's name]. The last entry
 // has no larger unit, which is what stops the loop.

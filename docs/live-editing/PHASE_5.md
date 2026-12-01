@@ -1,6 +1,6 @@
 # Live editing — Phase 5 (plan)
 
-Phase 5 of [LIVE_EDITING_PLAN.md](LIVE_EDITING_PLAN.md) (§ 4, § 7, § 13): **manufacturer
+Phase 5 of [docs/live-editing/PLAN.md](PLAN.md) (§ 4, § 7, § 13): **manufacturer
 accounts**. A signed-in person asks to represent a brand, an admin approves, and from then on they
 edit, upload to and revert their own brand's gear live; the machine API's updates apply live too.
 
@@ -197,7 +197,7 @@ account menu; the request queue on `/admin`; the edit controls shown wherever `m
 | **5c** Keys on the site | key routes over the brand-clients store, logged |
 | **5d** Machine API live | apply instead of queue; transactions; `image_urls` to-dos; docs for brands |
 | **5e** Frontend | request button, account brands and keys, admin queue, edit controls for manufacturers |
-| **5f** Staging, docs | deploy; verify-deploy; DESIGN.md, CLAUDE.md, MANUFACTURER_API.md |
+| **5f** Staging, docs | deploy; verify-deploy; docs/DESIGN.md, .claude/CLAUDE.md, docs/MANUFACTURER_API.md |
 
 ---
 
@@ -214,16 +214,16 @@ account menu; the request queue on `/admin`; the edit controls shown wherever `m
 - **5d** `manufacturers/apply.py`; `may_write_directly()` is true whenever the site reads the store.
   Edits and creates now plan before they commit (`edits.Planned`), which is what lets a batch share
   a transaction. Every item still leaves a submission row — `applied`, or `approved` while photo
-  links wait — so the receipt and the read-back keep their shape. MANUFACTURER_API.md and
+  links wait — so the receipt and the read-back keep their shape. docs/MANUFACTURER_API.md and
   /for-manufacturers say updates apply as they arrive.
 - **5e** The frontend: the request button and dialog, the admin queue, *Your brands* with keys, the
   edit controls for a brand's manufacturers, the log's new actions and filters.
-- **5f** Staging; DESIGN.md, CLAUDE.md.
+- **5f** Staging; docs/DESIGN.md, .claude/CLAUDE.md.
 
 **Locally**, `dev-person-token:<name>` signs in as an ordinary account (no role), so the whole flow
 runs without the ISA pool; `manufacturer_accounts.cy.ts` drives it end to end.
 
 **Rollout:** with phase 4, after phases 0–3 and prod's switch to the store. Half A creates
 `BrandRequestsTable`. **Tell the three brands with keys** (Balance Community, Raed, Petram) that
-their updates now apply live (MANUFACTURER_API.md) before deploying, since a nightly sync of stale
+their updates now apply live (docs/MANUFACTURER_API.md) before deploying, since a nightly sync of stale
 values would now overwrite the site (P5-F).

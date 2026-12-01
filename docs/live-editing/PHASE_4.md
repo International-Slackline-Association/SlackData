@@ -1,6 +1,6 @@
 # Live editing — Phase 4 (plan)
 
-Phase 4 of [LIVE_EDITING_PLAN.md](LIVE_EDITING_PLAN.md) (§ 8, § 13): **photo and manual uploads for
+Phase 4 of [docs/live-editing/PLAN.md](PLAN.md) (§ 8, § 13): **photo and manual uploads for
 admins**, and today's images and manuals migrated into a media store, retiring the build-time
 manifests (D47).
 

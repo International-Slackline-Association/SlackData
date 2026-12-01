@@ -4,7 +4,7 @@ The manufacturer API — a brand updating its own gear. Phase 4.
 The test this file exists for is `test_a_brand_cannot_update_another_brands_gear`.
 Everything else here is supporting cast: a brand posting an update for someone
 else's product is the one security failure that matters in this phase, and
-MANUFACTURER_API_PLAN.md asks for a test named after it.
+docs/plans/MANUFACTURER_API_PLAN.md asks for a test named after it.
 
 The other themes:
 
@@ -581,7 +581,7 @@ def test_discovery_rejects_an_unknown_gear_type(client, gear):
 
 
 # --- Discovery: the round-trip read (`?include=spec`) ------------------------
-# MANUFACTURER_API_PLAN.md § Proposed: closing the round-trip gap. A brand has to
+# docs/plans/MANUFACTURER_API_PLAN.md § Proposed: closing the round-trip gap. A brand has to
 # be able to GET what we hold, change it, and send it back; without the values
 # they can only blind-send every field or mirror our catalogue themselves.
 
@@ -724,7 +724,7 @@ def _one_spec_row(client, gear_type: str, name: str) -> dict:
 
 
 # --- Read-back: a brand seeing its own submissions ---------------------------
-# MANUFACTURER_API_PLAN.md § Reading their own submissions back. The receipt is
+# docs/plans/MANUFACTURER_API_PLAN.md § Reading their own submissions back. The receipt is
 # one-shot, and two failure modes depended on a human: a 502 partial batch, and
 # a rejection the sender could never learn about.
 
@@ -1408,7 +1408,7 @@ def test_too_many_fields_in_one_item_is_refused(client, gear):
 
 
 # --- Photos, as links -------------------------------------------------------
-# MANUFACTURER_API_PLAN.md § Step 4 — photos as links. A brand sends URLs of
+# docs/plans/MANUFACTURER_API_PLAN.md § Step 4 — photos as links. A brand sends URLs of
 # photos it already publishes; the API records them and fetches nothing. An
 # admin adds them by hand on the item's page (live editing phase 4).
 

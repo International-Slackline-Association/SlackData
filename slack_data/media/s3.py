@@ -1,5 +1,5 @@
 """
-The hosted media store: two buckets (LIVE_EDITING_PHASE_4.md § 5, P4-A).
+The hosted media store: two buckets (docs/live-editing/PHASE_4.md § 5, P4-A).
 
 - **`UploadsBucket`** (`slackdata-uploads-<stage>-*`), private, a 90-day
   quarantine. The browser posts each file here through a presigned POST, whose

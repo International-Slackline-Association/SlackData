@@ -1,6 +1,6 @@
 # Live editing — Phase 3 (plan)
 
-Phase 3 of [LIVE_EDITING_PLAN.md](LIVE_EDITING_PLAN.md) (§ 13): **live editing for admins**, plus
+Phase 3 of [docs/live-editing/PLAN.md](PLAN.md) (§ 13): **live editing for admins**, plus
 History, Recent Changes, feeds, revert and duplicate merge. (Hide was built, then dropped: D81.)
 
 **Done when:** admins edit the catalogue without a developer.
@@ -23,7 +23,7 @@ building it found; § 7 is the rollout.
    id, one folder per item (`gear-images/<type>/<id>_<slug>/`), so the `gearMediaKeys.json` index
    this item worried about no longer exists. § 3's rename hazard for photos is closed.
 3. **Phases 0–2 are reviewed and merged, and prod is switched over to the store**
-   (`CATALOG_SOURCE=store`, LIVE_EDITING_PHASE_2.md § 3, step 4). Phase 3 writes to the store, so
+   (`CATALOG_SOURCE=store`, docs/live-editing/PHASE_2.md § 3, step 4). Phase 3 writes to the store, so
    the store must be what the site reads. Once it is, the root seeds are frozen.
 4. ~~**The staging store is restored.**~~ Done: `importer --apply` then `--check` clean (version 3).
 
@@ -321,7 +321,7 @@ Each step is one or more commits on `live-editing/3-admin-editing`, branched fro
 | ✅ **3b.4** Live-server tests | `test_live_api.py`: a real store-mode server; an admin edit served on the next request; a conflict; the export reproducing the edit | — |
 | ✅ **3c.1** Edit form, History, Revert | Frontend | Cypress `editing.cy.ts`, against the real API with a scratch store |
 | ✅ **3c.2** Recent Changes, Contributions, hidden/merged pages, admin actions, Add product | Frontend | Cypress `changes.cy.ts`. Both new specs added to `shards.json` |
-| ✅ **3c.3** Docs | This file's status, LIVE_EDITING_CHANGES.md, CLAUDE.md (seeding ritual, store mode, the canonical format), SAFETY_AND_ACCURACY.md (who can change what), plan § 16 | — |
+| ✅ **3c.3** Docs | This file's status, docs/live-editing/CHANGES.md, .claude/CLAUDE.md (seeding ritual, store mode, the canonical format), docs/SAFETY_AND_ACCURACY.md (who can change what), plan § 16 | — |
 
 **What 3a found:**
 
@@ -354,7 +354,7 @@ Each step is one or more commits on `live-editing/3-admin-editing`, branched fro
   second new index on `ChangelogTable` would fail the deploy. The safety feed is a filter over
   `feed-index` instead of its own index.
 - **The edit form is generated from the models** (`GET /edit/{slug}/fields`), so it cannot drift
-  from them — CLAUDE.md's schema-first rule, applied to the form itself.
+  from them — .claude/CLAUDE.md's schema-first rule, applied to the form itself.
 - **"Re-apply my changes" must keep only the person's own changes.** The first version kept the
   whole form, which silently put back the other editor's field; caught by `editing.cy.ts`.
 - **A merge keeps the duplicate's own data** in the store (it gains `merged_into`), so its record
@@ -431,4 +431,4 @@ runs everything.
   supersedes D37's "full name from the ISA account". D61 says the client reads `name` /
   `family_name`, but staging tokens carried neither. Worth asking the ISA tech whether that is
   intended; the typed name stays either way.
-- The P3-A … P3-I outcomes (§ 4), as D72–D79 (recorded in LIVE_EDITING_PLAN.md).
+- The P3-A … P3-I outcomes (§ 4), as D72–D79 (recorded in docs/live-editing/PLAN.md).

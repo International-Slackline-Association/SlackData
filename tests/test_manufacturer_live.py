@@ -1,5 +1,5 @@
 """
-The machine API applied live — phase 5 (LIVE_EDITING_PHASE_5.md § 5, P5-F to P5-J).
+The machine API applied live — phase 5 (docs/live-editing/PHASE_5.md § 5, P5-F to P5-J).
 
 With the catalogue store, `POST /manufacturer/gear` edits the store as the
 brand's manufacturer would, instead of queueing a patch. Against an in-memory

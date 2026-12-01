@@ -1,1 +1,1 @@
-"""The people store — who may do what (LIVE_EDITING_PLAN.md § 4). See repository.py."""
+"""The people store — who may do what (docs/live-editing/PLAN.md § 4). See repository.py."""

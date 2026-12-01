@@ -1,7 +1,7 @@
 // Under a gear item's spec sheet: its History, public to everyone, and the
 // editing actions — Edit and Photos and manuals for everyone signed in (phase
 // 6); Revert on an edit in the History for an admin or one of the maker's
-// manufacturers (D58); Merge into… for an admin only (LIVE_EDITING_PHASE_3.md
+// manufacturers (D58); Merge into… for an admin only (docs/live-editing/PHASE_3.md
 // § 5.6). An anonymous visitor sees Edit too: it signs them in and comes back
 // with the editor open (P6-E).
 //

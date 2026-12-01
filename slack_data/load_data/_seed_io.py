@@ -36,7 +36,7 @@ def seed_path(filename: str) -> Path:
 
 
 # {filename: parsed content} while a load reads from the catalogue store rather
-# than from the files (LIVE_EDITING_PLAN.md § 5.2). None: read the files.
+# than from the files (docs/live-editing/PLAN.md § 5.2). None: read the files.
 _SOURCES: dict[str, Any] | None = None
 
 

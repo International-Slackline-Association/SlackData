@@ -59,7 +59,7 @@ class SubmissionRepository(Protocol):
         what the 502 partial-batch message needs, since it names a batch and
         nothing else. Public submissions carry neither attribute and are
         therefore absent from the index this reads, rather than filtered out of
-        it — see MANUFACTURER_API_PLAN.md § Reading their own submissions back.
+        it — see docs/plans/MANUFACTURER_API_PLAN.md § Reading their own submissions back.
         """
         ...
 

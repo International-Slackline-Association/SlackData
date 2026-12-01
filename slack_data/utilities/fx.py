@@ -3,7 +3,7 @@ Foreign-exchange rates for the display layer.
 
 The catalogue stores every price as sold, in the seller's own currency. Nothing
 here changes that — these rates exist so the frontend can *show* one currency
-across a listing whose 471 priced items span 14 of them. See DESIGN.md
+across a listing whose 471 priced items span 14 of them. See docs/DESIGN.md
 § Currency & Prices.
 
 Two constraints shape this module:

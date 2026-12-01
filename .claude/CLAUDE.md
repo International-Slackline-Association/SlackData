@@ -6,7 +6,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 SlackData is a **better, open-source replacement for [SlackDB](https://slackdb.com/)** — a community database of slackline gear. Goals vs SlackDB: stronger/simpler backend, modern UX design, and an account system (manufacturer accounts with edit access, general user accounts with suggest access, admin accounts for approvals).
 
-Current state: FastAPI + SQLModel + SQLite backend, plus a React/TypeScript/Vite frontend that is well underway (Phases 1–8 of [PLAN.md](PLAN.md) are done: listing, filters, search/sort, detail, compare, manufacturers). There is a pytest suite (795 tests) and a Cypress e2e suite, and the public read-only catalogue is **live at https://slackdata.org** (Phase 1). **CI runs on every PR** (`.github/workflows/ci.yml`): pytest with a dynamodb-local service, the frontend build/lint/unit suite, and Cypress against both real servers.
+Current state: FastAPI + SQLModel + SQLite backend, plus a React/TypeScript/Vite frontend that is well underway (Phases 1–8 of [docs/PLAN.md](../docs/PLAN.md) are done: listing, filters, search/sort, detail, compare, manufacturers). There is a pytest suite (795 tests) and a Cypress e2e suite, and the public read-only catalogue is **live at https://slackdata.org** (Phase 1). **CI runs on every PR** (`.github/workflows/ci.yml`): pytest with a dynamodb-local service, the frontend build/lint/unit suite, and Cypress against both real servers.
 
 **Stack:** Python ≥3.10 backend (FastAPI, SQLModel, SQLite) + React/TypeScript/Vite frontend (in progress).
 
@@ -31,9 +31,9 @@ Current state: FastAPI + SQLModel + SQLite backend, plus a React/TypeScript/Vite
 
 ## Frontend (in progress)
 
-**Live status + the phase-by-phase roadmap live in [PLAN.md](PLAN.md) — read it first.** It is the
+**Live status + the phase-by-phase roadmap live in [docs/PLAN.md](../docs/PLAN.md) — read it first.** It is the
 single source of truth for where the build is and what's next. The visual/UX spec is in
-[DESIGN.md](DESIGN.md).
+[docs/DESIGN.md](../docs/DESIGN.md).
 
 Directory: `frontend/` at repo root. Built **TDD against the real backend** (localhost:8000) via a
 red-first Cypress suite — not mock data.
@@ -98,7 +98,7 @@ pip install '-e.[aws]'      # boto3; the app still imports it lazily
 cd frontend && npm run build        # tsc -b + vite build
 cd frontend && npm run lint         # oxlint
 cd frontend && npm run test:unit    # 276 unit tests — node:test on the pure utils, no servers, no deps
-# Cypress e2e (25 specs) needs BOTH servers up — see PLAN.md → "Running things"
+# Cypress e2e (25 specs) needs BOTH servers up — see docs/PLAN.md → "Running things"
 cd frontend && env -u ELECTRON_RUN_AS_NODE npx cypress run --spec cypress/e2e/<spec>.cy.ts
 # (the `env -u` is required under VS Code, or Cypress dies with SIGILL / exit 132)
 
@@ -197,14 +197,14 @@ Root *.json seed files
 | `slack_data/deployment.py` | `is_hosted()` — the one answer every fail-closed guard asks (dev tokens, captcha) |
 | `slack_data/models/people.py`, `slack_data/people/` | The people store (live editing phase 1): one record per ISA account, roles, the sign-in notice. Protocol + SQLite + in-memory + DynamoDB, chosen by `PEOPLE_TABLE` / `PEOPLE_DB_PATH` |
 | `slack_data/models/changes.py`, `slack_data/changelog/` | The change log: append-only (no update/delete in the Protocol; conditional puts), public via `GET /changes`. `writer.py` writes a change and its record in one DynamoDB transaction. `CHANGELOG_TABLE` / `CHANGELOG_DB_PATH` |
-| `slack_data/catalogue/` | The catalogue store (live editing phase 2): one document per seed entry, the importer + shadow check (`python -m slack_data.catalogue.importer [--apply|--check]`), the in-memory build, and the live catalogue read when `CATALOG_SOURCE=store`. See LIVE_EDITING_PHASE_2.md |
+| `slack_data/catalogue/` | The catalogue store (live editing phase 2): one document per seed entry, the importer + shadow check (`python -m slack_data.catalogue.importer [--apply|--check]`), the in-memory build, and the live catalogue read when `CATALOG_SOURCE=store`. See docs/live-editing/PHASE_2.md |
 | `slack_data/api/routers/catalogue_router.py`, `export/` | Public `GET /catalogue/{collection}` (each seed file, rebuilt from the store byte for byte) and the daily export script + workflow for the data repo |
 | `slack_data/api/routers/people_router.py` | `/me`, `/me/notice`, `/me/name` (the public name is typed in by the person, since the ISA token gives SlackData none, and can be changed once for life), `/admin/admins`, `/admin/roles`, public `/changes` — a writable router, no catalogue session |
-| `slack_data/catalogue/seed_import.py` | **Seed changes into a live store** (2026-10-21): what a pull request adds to the seeds — new entries with their photos, and new values of fields the change log shows the site never changed — written through the edit path, logged as `import` under an admin; a field changed on the site, or a key the site gave to another entry, is left and reported. `python -m slack_data.catalogue.seed_import [--check | --as <ISA id> --media-bucket NAME --apply]`. DEPLOY.md § A2 |
-| `slack_data/catalogue/edits.py`, `api/routers/edit_router.py` | Live editing (phase 3): `/edit/*`, admins only — edit, create, merge, revert, brands (no hide: D81). Each change is written with its log records in one transaction (`changelog/writer.py`), refused with the current entry on a stale `rev`; a rename re-points ISA matches. Needs store mode. Every edit bumps `_meta/edits`, and `importer --apply` then refuses to overwrite the store. See LIVE_EDITING_PHASE_3.md |
+| `slack_data/catalogue/seed_import.py` | **Seed changes into a live store** (2026-10-21): what a pull request adds to the seeds — new entries with their photos, and new values of fields the change log shows the site never changed — written through the edit path, logged as `import` under an admin; a field changed on the site, or a key the site gave to another entry, is left and reported. `python -m slack_data.catalogue.seed_import [--check | --as <ISA id> --media-bucket NAME --apply]`. docs/DEPLOY.md § A2 |
+| `slack_data/catalogue/edits.py`, `api/routers/edit_router.py` | Live editing (phase 3): `/edit/*`, admins only — edit, create, merge, revert, brands (no hide: D81). Each change is written with its log records in one transaction (`changelog/writer.py`), refused with the current entry on a stale `rev`; a rename re-points ISA matches. Needs store mode. Every edit bumps `_meta/edits`, and `importer --apply` then refuses to overwrite the store. See docs/live-editing/PHASE_3.md |
 | `slack_data/models/brand_clients.py` | `BrandClient` / `BrandPermission` / `ManufacturerPrincipal` — the account linkage `Brand` never had |
 | `slack_data/manufacturers/` | The manufacturer API's stores: `clients.py` (Protocol + SQLite + in-memory), `dynamo.py`, `store.py`, `matching.py` (gear identity), `register.py` (onboarding CLI), `onboard.py` (the CLI's other half — dossier, key minting, ledger, end-to-end proof) |
-| `slack_data/media/` | Photos, manuals and logos as data (live editing phase 4, LIVE_EDITING_PHASE_4.md): `kinds.py` (types decided from the bytes, limits), `store.py` (Protocol + filesystem store + keys), `s3.py` (uploads + media buckets), `edits.py` (the whole-list media edit), `manifest.py` (`GET /media/manifest`), `migrate.py` (the one-off move from `frontend/public/`) |
+| `slack_data/media/` | Photos, manuals and logos as data (live editing phase 4, docs/live-editing/PHASE_4.md): `kinds.py` (types decided from the bytes, limits), `store.py` (Protocol + filesystem store + keys), `s3.py` (uploads + media buckets), `edits.py` (the whole-list media edit), `manifest.py` (`GET /media/manifest`), `migrate.py` (the one-off move from `frontend/public/`) |
 | `slack_data/catalogue/rights.py` | **Who may change what** (phase 5): admins anything; a person with brand links (`Person.brands`) their own brands' products and entries, never a product's `brand` / `gear_sellers`, merges or new brands. Checked inside every operation in `catalogue/edits.py` and `media/edits.py`, so routes, revert and the machine API share one rule |
 | `slack_data/brand_requests/`, `api/routers/brand_requests_router.py` | "I represent this brand" (D5): requests in their own store (`BRAND_REQUESTS_TABLE` / `BRAND_REQUESTS_DB_PATH`), the admin queue, approve (logged `brand.link`), unlink (`brand.unlink`) |
 | `api/routers/brand_keys_router.py` | A brand's API keys on the site (D64), for its manufacturers and admins; each action logged on the brand, never the secret |
@@ -258,7 +258,7 @@ Per-model enums (e.g. `FiberMaterial`, `ConnectionType`, `TensioningType`) live 
 
 There are **no cross-links between gear types** — kits do not FK to specific webbing/weblock rows; they only link to a brand.
 
-Every gear type carries an **`active: bool | None`** field on its `Base<X>` (so it flows to `Public`/`Create`/`Update`): `True` = still sold, `False` = historic/discontinued, `None` = unknown. It is baked into each root `<type>s.json` seed (one `"active"` key per item) and mapped through the loaders like any other field — sourced from a one-off web-verification pass (227 active / 271 historic across 498 items as of 2026-07-31). That pass's working set lives in `gear_status/`, which is **gitignored** — it is local provenance, not tracked input, and nothing at runtime reads it. The frontend shows a red "Historic" card badge when `active === false`, and scopes the listing with an **ALL / CURRENT / HISTORIC** bubble at the top of the filter sidebar (defaults to ALL — see DESIGN.md § Left Filter Sidebar).
+Every gear type carries an **`active: bool | None`** field on its `Base<X>` (so it flows to `Public`/`Create`/`Update`): `True` = still sold, `False` = historic/discontinued, `None` = unknown. It is baked into each root `<type>s.json` seed (one `"active"` key per item) and mapped through the loaders like any other field — sourced from a one-off web-verification pass (227 active / 271 historic across 498 items as of 2026-07-31). That pass's working set lives in `gear_status/`, which is **gitignored** — it is local provenance, not tracked input, and nothing at runtime reads it. The frontend shows a red "Historic" card badge when `active === false`, and scopes the listing with an **ALL / CURRENT / HISTORIC** bubble at the top of the filter sidebar (defaults to ALL — see docs/DESIGN.md § Left Filter Sidebar).
 
 ### Active models (wired into `main.py`)
 
@@ -281,7 +281,7 @@ Every gear type carries an **`active: bool | None`** field on its `Base<X>` (so 
 **Connectors** (`models/connectors.py`) are the newest type: shackles, carabiners, quicklinks
 and soft shackles, as one model with three filter axes, `connector_style`, `closure` and
 `material` (`ConnectorMaterial`, which includes Dyneema/HMPE). The decisions behind the fields are in
-BACKLOG.md § "Connectors as a gear type". The candidates in CONNECTORS_REVIEW.md were reviewed
+docs/BACKLOG.md § "Connectors as a gear type". The candidates in docs/research/CONNECTORS_REVIEW.md were reviewed
 on the frontend and approved on 2026-10-11:
 - ids 1–17 are slackline-specific connectors;
 - ids from 18 are generic stock hardware.
@@ -290,7 +290,7 @@ Three candidates with too little data and no photos were moved to the local stag
 `candidates/connectors.json` (ids 9069, 9115, 9116; see `candidates/stage.py`).
 
 **Leashes** (`models/leashes.py`) are the newest type, seeded 2026-10-17 from the research and
-review in LEASHES_REVIEW.md, which holds every design decision. One row per length (and, for three
+review in docs/research/LEASHES_REVIEW.md, which holds every design decision. One row per length (and, for three
 leashes, per ring or construction option), with the rows of one leash sharing `product_group`. `breaking_strength` is the leash's own stated strength; where the maker
 states two, it holds the lower. `ring_options` (`[{leashring_id, count}]`) is the first link from
 one gear type to another: `load_gear.check_ring_options` refuses an id that is not a leash ring.
@@ -347,13 +347,13 @@ reported instead of silently re-pointing a recall. The pass writes two things:
    link, because a warning can land on any of five tables.
 
 Seeding is gated on the `ISAGearWarning` table being empty. Six entries match nothing we hold —
-tracked in BACKLOG.md.
+tracked in docs/BACKLOG.md.
 
 ### ISA certifications
 
 **Certification is derived, never hand-set.** The gear seeds carry no certification flag; a row is
 ISA certified if and only if an entry in `isa_certified.json` matches it. **Since live editing phase 7**
-([LIVE_EDITING_PHASE_7.md](LIVE_EDITING_PHASE_7.md)) the entries — certificates and warnings — live in
+([docs/live-editing/PHASE_7.md](../docs/live-editing/PHASE_7.md)) the entries — certificates and warnings — live in
 the catalogue store and admins edit them on the site (`/admin/isa`, `slack_data/catalogue/isa.py`):
 correct a field, set the match by picking products (names are derived, never typed), add an entry the
 ISA has not listed (`slackdata-<n>`), retire one. Each is a log record flagged `safety`. A fresh capture
@@ -389,7 +389,7 @@ All three gear-row fields are in `_EXCLUDED` (`submissions/fields.py`): certific
 to state, and a hand-edit would be overwritten on the next seed. The old computed webbing
 `classification` is gone. 28 rows are certified today: 18 before leashes (the 18th is connector 1,
 the KingPin shackle) and 10 leash rows from four ISA:37 certificates. 6 certificates match nothing
-(Intermittent Connection, one superseded) — tracked in BACKLOG.md.
+(Intermittent Connection, one superseded) — tracked in docs/BACKLOG.md.
 
 ### Gear descriptions
 
@@ -456,7 +456,7 @@ the sellers, deduped). Two surfaces read it:
 - **"Also sold by"** on the gear detail page
   (`components/gear/AlsoSoldBy.tsx`, rendered by `GearDetailBody.tsx` under the
   price and above the ISA certification block) — each shop's name, linked to its
-  brand page. DESIGN.md § Also sold by.
+  brand page. docs/DESIGN.md § Also sold by.
 
 Seeded today: **93 co-listings**, from six sources with very different
 provenance.
@@ -513,7 +513,7 @@ specs are the maker's, and inventory counts still assume one row is one product,
 so a seller-only brand would read as "0 items" on the manufacturers page
 however much it sells. (SlackX was that case until 2026-10-07, when it and
 Radrigs became one brand, `SlackX (formerly RadRigs)` — SlackX continues the
-RadRigs line, so it is the maker, not a seller.) See BACKLOG.md.
+RadRigs line, so it is the maker, not a seller.) See docs/BACKLOG.md.
 
 ### Read-only mode (`api/routing.py`)
 
@@ -531,13 +531,13 @@ routes production serves. `tests/test_read_only.py` is the regression guard — 
 ### Submissions (Phase 2) — a second, writable store
 
 **The public "suggest a correction" box was retired in live editing phase 6** (D56,
-[LIVE_EDITING_PHASE_6.md](LIVE_EDITING_PHASE_6.md)): anyone with an ISA account edits instead, so
+[docs/live-editing/PHASE_6.md](../docs/live-editing/PHASE_6.md)): anyone with an ISA account edits instead, so
 `POST /submissions`, its Turnstile captcha, honeypot and throttle are gone. What remains is the
 store and the admin triage (`GET`/`PATCH /submissions`): suggestions sent before the switch-off,
 until they are handled or expire, and the manufacturer API's photo-link to-dos. **A submission is a
 note to the admin, not an edit** — the admin opens the item, edits it live, then marks the row
 handled (`applied`). No JSON patch is applied by hand any more. See
-[SUBMISSIONS_PLAN.md](SUBMISSIONS_PLAN.md) for the history.
+[docs/plans/SUBMISSIONS_PLAN.md](../docs/plans/SUBMISSIONS_PLAN.md) for the history.
 
 The important structural point: `register_routers` splits its routers in two. `CATALOG_ROUTERS` lose
 their writes under `READ_ONLY`; `WRITABLE_ROUTERS` mount in full in every mode, because they write to
@@ -562,7 +562,7 @@ a **different database** — DynamoDB hosted, a separate SQLite file locally.
 ### The manufacturer API (Phase 4) — brands updating their own gear
 
 `POST /manufacturer/gear`, authenticated per brand. **We publish; they call.**
-See [MANUFACTURER_API_PLAN.md](MANUFACTURER_API_PLAN.md).
+See [docs/plans/MANUFACTURER_API_PLAN.md](../docs/plans/MANUFACTURER_API_PLAN.md).
 
 It reuses the submissions pipeline rather than forking it: an update becomes an
 ordinary `Submission` with `kind="manufacturer"`, validated against the same
@@ -599,7 +599,7 @@ derived field list (`submissions/fields.py`). What differs is trust and shape.
 - **`manufacturer_sku` is stored but matches nothing yet** — recorded now so
   brands never have to re-send it, and so it can be promoted into the root
   `*.json` later.
-- **An API key, not a token** (LIVE_EDITING_PLAN.md D63–D65). A brand sends
+- **An API key, not a token** (docs/live-editing/PLAN.md D63–D65). A brand sends
   `Authorization: Bearer <client_id>:<secret>`; `verify_api_key` compares the
   secret against the `slackdata-brand-clients-*` record in constant time, and
   the record maps `client_id` → `brand_id`, which is what makes revocation one
@@ -624,7 +624,7 @@ derived field list (`submissions/fields.py`). What differs is trust and shape.
   opens each link from the triage row and adds the photo on the item's page,
   through Photos and manuals. Nothing in the repo downloads photos any more —
   the scripts that gathered them were removed with the old image trees. See
-  MANUFACTURER_API_PLAN.md § Step 4 — photos as links.
+  docs/plans/MANUFACTURER_API_PLAN.md § Step 4 — photos as links.
 
 Onboarding is a **CLI, not a route** (`python -m slack_data.manufacturers.register`):
 minting credentials decides whose data a token can change, it happens a dozen
@@ -640,7 +640,7 @@ the repo), granted once and logged; after that admins grant admins on `/admin`. 
 the repo. "Hosted" is `slack_data/deployment.py`'s `is_hosted()`: any one of the Lambda runtime's
 `AWS_LAMBDA_FUNCTION_NAME`, `SLACKDATA_DEPLOYMENT=hosted` (set by `Dockerfile.lambda` and
 `infra/serverless.yml`) or `READ_ONLY`. It no longer rests on `CATALOG_DB_PATH` alone, because live
-editing stops baking the catalogue (LIVE_EDITING_PHASE_0.md). The captcha's fail-closed check asks
+editing stops baking the catalogue (docs/live-editing/PHASE_0.md). The captcha's fail-closed check asks
 the same function.
 
 ### Non-model routers
@@ -650,7 +650,7 @@ frontend's display layer. **No model, no table, no DB access**, so it is safe un
 read-only catalog. Rates are cached in a module-level dict with a TTL (the only cache available on
 Lambda's read-only filesystem) and every failure path falls back to a baked-in table with
 `stale: true` — a 5xx here would blank the price on every card. Prices themselves are **never**
-converted in storage; see DESIGN.md § Currency & Prices.
+converted in storage; see docs/DESIGN.md § Currency & Prices.
 
 ### In-progress models (branch `bungees_ringpadding`)
 
@@ -772,7 +772,7 @@ both on the source — no AWS credentials, no `serverless package` — and is ru
 
 ## Frontend ↔ Backend contract rule
 
-**Always read the model files before writing frontend code that depends on field names, types, or enums.** Do not rely on DESIGN.md, CLAUDE.md summaries, memory, or previous session history as the source of truth for the data schema. The canonical source is the Python model files in `slack_data/models/`. This applies to:
+**Always read the model files before writing frontend code that depends on field names, types, or enums.** Do not rely on docs/DESIGN.md, .claude/CLAUDE.md summaries, memory, or previous session history as the source of truth for the data schema. The canonical source is the Python model files in `slack_data/models/`. This applies to:
 
 - Filter group definitions (which fields are filterable, what their enum values are)
 - Spec row definitions on detail pages (field names, units, nullability)

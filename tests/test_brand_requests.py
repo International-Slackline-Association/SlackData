@@ -1,5 +1,5 @@
 """
-"I represent this brand" — phase 5 (LIVE_EDITING_PHASE_5.md, D5).
+"I represent this brand" — phase 5 (docs/live-editing/PHASE_5.md, D5).
 
 What must hold:
 

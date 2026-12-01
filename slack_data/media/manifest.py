@@ -1,6 +1,6 @@
 """
 Which media every item and brand has — what the site reads in place of the
-build-time manifests (LIVE_EDITING_PHASE_4.md P4-C).
+build-time manifests (docs/live-editing/PHASE_4.md P4-C).
 
 `GET /media/manifest` answers this, built from the same documents the
 catalogue export serves (store mode: the live catalogue's; shadow: the store's;

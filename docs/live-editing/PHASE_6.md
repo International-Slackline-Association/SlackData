@@ -1,6 +1,6 @@
 # Live editing — Phase 6 (plan)
 
-Phase 6 of [LIVE_EDITING_PLAN.md](LIVE_EDITING_PLAN.md) (§ 4, § 7, § 13): **editing opens to
+Phase 6 of [docs/live-editing/PLAN.md](PLAN.md) (§ 4, § 7, § 13): **editing opens to
 every ISA account**, within the rate cap; admins can block an account; the anonymous suggestion box
 is switched off.
 
@@ -144,7 +144,7 @@ Approved rows already waiting (manufacturer photo links, P5-H) are unchanged: up
 | 6c | Blocking: `Person.blocked_at/blocked_reason/blocked_by`, `POST /admin/people/{isa_id}/block|unblock`, `person.block|unblock` in the log, `/me` says so |
 | 6d | Frontend: edit, create, media and brand dialogs for every signed-in person; anonymous Edit (P6-E); the cap message; blocked banner; Block on contributions; Blocked list on /admin |
 | 6e | The box switched off (P6-G, P6-H): route, throttle, Turnstile, dialog, flag; triage's "Open item" |
-| 6f | Docs (CLAUDE.md's Submissions section, SAFETY_AND_ACCURACY.md, SUBMISSIONS_PLAN.md marked superseded), Cypress (`open_editing.cy.ts` in `shards.json`), verify-deploy |
+| 6f | Docs (.claude/CLAUDE.md's Submissions section, docs/SAFETY_AND_ACCURACY.md, docs/plans/SUBMISSIONS_PLAN.md marked superseded), Cypress (`open_editing.cy.ts` in `shards.json`), verify-deploy |
 
 Testing as before: backend suite with dynamodb-local, the Cypress specs touched, staging deploy.
 
@@ -157,7 +157,7 @@ Testing as before: backend suite with dynamodb-local, the Cypress specs touched,
 | 6a–c | `catalogue/rights.py` (everyone edits unless blocked; `manages` for revert and the cap); `people/ratecap.py` (the sliding windows, `CapExceeded` → 429 with `retry_at`); `changelog/writer.py` (the count joins the edit's transaction as a conditional `UpdateItem` on the people table, `CapRace` → 503); `Person.blocked_*`, `saves`, `saves_rev`; the sparse `is_blocked-index`; `POST /admin/people/{isa_id}/block|unblock`, `GET /admin/people/blocked`; `person.block|unblock` in the log; `require_editor` refuses a blocked account and one that has not acknowledged the notice |
 | 6d | `AuthContext` (`canEdit`, `canManageBrand`, `blockedReason`); Edit for everyone and an anonymous Edit that signs in and reopens the editor (`?edit=1`); the cap message (`utils/rateCap.ts`); the blocked banner; Block / Unblock on `/people/<isa id>` and Blocked accounts on /admin (`components/account/Blocking.tsx`) |
 | 6e | The public `POST /submissions`, Turnstile, honeypot, throttle and dialog removed; triage rows link to the item (editor open) and close with Mark handled / Reject — no Approve, no JSON patch |
-| 6f | Tests: `tests/test_open_editing.py`, Dynamo tests for the count and the blocked index, `cypress/e2e/open_editing.cy.ts` (in `shards.json` in place of `submissions`), `admin_triage.cy.ts` rewritten around a manufacturer's photo to-do. Docs: CLAUDE.md, SAFETY_AND_ACCURACY.md, DESIGN.md, SUBMISSIONS_PLAN.md (superseded), infra/README.md, DEPLOY.md |
+| 6f | Tests: `tests/test_open_editing.py`, Dynamo tests for the count and the blocked index, `cypress/e2e/open_editing.cy.ts` (in `shards.json` in place of `submissions`), `admin_triage.cy.ts` rewritten around a manufacturer's photo to-do. Docs: .claude/CLAUDE.md, docs/SAFETY_AND_ACCURACY.md, docs/DESIGN.md, docs/plans/SUBMISSIONS_PLAN.md (superseded), infra/README.md, docs/DEPLOY.md |
 
 **Choices made while building, inside the decisions:**
 

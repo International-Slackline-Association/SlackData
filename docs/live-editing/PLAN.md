@@ -1,10 +1,10 @@
 # Live editing with ISA accounts — the design
 
 **Status: design, decided 2026-10-04, revised 2026-10-05 to open editing. Phases 0–2 built
-2026-10-13, not yet deployed — [LIVE_EDITING_PHASE_0.md](LIVE_EDITING_PHASE_0.md),
-[LIVE_EDITING_PHASE_1.md](LIVE_EDITING_PHASE_1.md), [LIVE_EDITING_PHASE_2.md](LIVE_EDITING_PHASE_2.md);
-what changed and how it was verified: [LIVE_EDITING_CHANGES.md](LIVE_EDITING_CHANGES.md).** Supersedes
-[SUBMISSIONS_PLAN.md](SUBMISSIONS_PLAN.md) §§ Phase 3–4. The previous version of this file was an
+2026-10-13, not yet deployed — [docs/live-editing/PHASE_0.md](PHASE_0.md),
+[docs/live-editing/PHASE_1.md](PHASE_1.md), [docs/live-editing/PHASE_2.md](PHASE_2.md);
+what changed and how it was verified: [docs/live-editing/CHANGES.md](CHANGES.md).** Supersedes
+[docs/plans/SUBMISSIONS_PLAN.md](../plans/SUBMISSIONS_PLAN.md) §§ Phase 3–4. The previous version of this file was an
 analysis of what live editing would cost; this one records what was decided and what is still
 open.
 
@@ -39,7 +39,7 @@ code is public: `International-Slackline-Association/isa-users` on GitHub.
   isa-users' own Lambda creates the user record on sign-up and sends the verification mail. So
   SlackData never sends account email — which removes what used to be the hardest part of
   accounts: SES production access, bounces and a sending reputation
-  ([infra/LAMBDA_ROLE_PERMISSIONS.md](infra/LAMBDA_ROLE_PERMISSIONS.md) § Tier 2).
+  ([infra/LAMBDA_ROLE_PERMISSIONS.md](../../infra/LAMBDA_ROLE_PERMISSIONS.md) § Tier 2).
 - **Every account has an ISA id**, `ISA_` + the first 8 hex characters of
   sha256(cognito username), computed by isa-users. Because it is derived from the username in the
   token, SlackData can compute it without reading isa-users' table.
@@ -54,15 +54,15 @@ code is public: `International-Slackline-Association/isa-users` on GitHub.
 
 | What | Where | Role in the new design |
 |---|---|---|
-| Two token verifiers sharing a JWKS cache | [slack_data/api/auth.py](slack_data/api/auth.py) — `verify_cognito_token`, `verify_manufacturer_token`, `signing_key()` | A third verifier, for ISA tokens, sits beside them (§ 4.2) |
-| Repository Protocol + SQLite + DynamoDB, chosen by env var | [slack_data/submissions/repository.py](slack_data/submissions/repository.py), `store.py` | The pattern for the catalogue, people and log stores — keeps pytest and Cypress free of AWS |
-| Field lists derived from the models, never written down | [slack_data/submissions/fields.py](slack_data/submissions/fields.py) — `_EXCLUDED`, `MANUFACTURER_EXCLUDED` | Becomes the field policy for D54: what no editor may change |
-| Field metadata for the suggestion form | [frontend/src/config/correctableFields.ts](frontend/src/config/correctableFields.ts), `gearFields.ts`, `specRows.ts` | Drives the typed edit form |
-| "Could this update be applied directly?" | `may_write_directly()` in [slack_data/models/brand_clients.py](slack_data/models/brand_clients.py); `applied` in the manufacturer API's response | Flips to true; brands' integrations need no change (§ 7.6) |
-| Monotonic ULIDs | [slack_data/utilities/ulid.py](slack_data/utilities/ulid.py) | Log record ids: sorting by id is sorting by time |
+| Two token verifiers sharing a JWKS cache | [slack_data/api/auth.py](../../slack_data/api/auth.py) — `verify_cognito_token`, `verify_manufacturer_token`, `signing_key()` | A third verifier, for ISA tokens, sits beside them (§ 4.2) |
+| Repository Protocol + SQLite + DynamoDB, chosen by env var | [slack_data/submissions/repository.py](../../slack_data/submissions/repository.py), `store.py` | The pattern for the catalogue, people and log stores — keeps pytest and Cypress free of AWS |
+| Field lists derived from the models, never written down | [slack_data/submissions/fields.py](../../slack_data/submissions/fields.py) — `_EXCLUDED`, `MANUFACTURER_EXCLUDED` | Becomes the field policy for D54: what no editor may change |
+| Field metadata for the suggestion form | [frontend/src/config/correctableFields.ts](../../frontend/src/config/correctableFields.ts), `gearFields.ts`, `specRows.ts` | Drives the typed edit form |
+| "Could this update be applied directly?" | `may_write_directly()` in [slack_data/models/brand_clients.py](../../slack_data/models/brand_clients.py); `applied` in the manufacturer API's response | Flips to true; brands' integrations need no change (§ 7.6) |
+| Monotonic ULIDs | [slack_data/utilities/ulid.py](../../slack_data/utilities/ulid.py) | Log record ids: sorting by id is sorting by time |
 | Today's derivation passes | `load_data/load_isa_warnings.py`, `load_isa_certifications.py`, `load_seller_brands.py`, `load_manufacturers.py` | Run unchanged over the in-memory catalogue (§ 5.2) |
-| Tables built from the deploy template in tests | [tests/test_dynamo_stores.py](tests/test_dynamo_stores.py) | Every new table goes here, so template/code drift fails in CI |
-| A private quarantine bucket for uploads | `UploadsBucket` in [infra/serverless.yml](infra/serverless.yml) | Where uploads land before they are published (§ 8) |
+| Tables built from the deploy template in tests | [tests/test_dynamo_stores.py](../../tests/test_dynamo_stores.py) | Every new table goes here, so template/code drift fails in CI |
+| A private quarantine bucket for uploads | `UploadsBucket` in [infra/serverless.yml](../../infra/serverless.yml) | Where uploads land before they are published (§ 8) |
 
 The Lambda role today grants `PutItem`, `GetItem`, `Query` and `UpdateItem` on
 `table/slackdata-*` and its indexes — and nothing else in DynamoDB: no `DeleteItem`, no `Scan`,
@@ -127,7 +127,7 @@ record in the change log (§ 6).
 - **`email_verified` can be false.** isa-users confirms a new account at once and verifies the
   address later, through a link it emails. The D5 domain signal counts only verified addresses.
 - **A third verifier, `verify_isa_token`**, beside the two in
-  [auth.py](slack_data/api/auth.py): RS256 against the ISA pool's JWKS, `token_use == "id"`,
+  [auth.py](../../slack_data/api/auth.py): RS256 against the ISA pool's JWKS, `token_use == "id"`,
   `aud` == SlackData's app client. It shares `signing_key()` and the JWKS cache. The module's
   rule — *a second verifier, not a loosened one* — applies again: `verify_cognito_token` is not
   widened.
@@ -138,7 +138,7 @@ record in the change log (§ 6).
   role lives in the token, so a revoked role or a block takes effect on the next request rather
   than at the next login.
 - **Frontend:** the existing `react-oidc-context` provider
-  ([AdminAuthProvider.tsx](frontend/src/auth/AdminAuthProvider.tsx)) is generalised into a
+  ([AdminAuthProvider.tsx](../../frontend/src/auth/AdminAuthProvider.tsx)) is generalised into a
   site-wide sign-in, pointed at the ISA pool, and **loaded only when someone presses "Sign in"**
   (D41), so anonymous visitors download nothing extra.
 
@@ -149,7 +149,7 @@ record in the change log (§ 6).
 - **Manufacturer editor (D5):** a signed-in person opens their brand's page and requests "I
   represent this brand". The request lands in the admin queue showing whether the account's
   verified email domain matches the brand's `website` from
-  [manufacturers.json](manufacturers.json). The admin approves or declines, logged. One person
+  [manufacturers.json](../../manufacturers.json). The admin approves or declines, logged. One person
   may represent several brands, each linked by its own approved request (D38).
 - **Admin (D7):** granted by an existing admin, logged.
 - **The machine API:** a brand system gets a per-brand API key from our own table, no longer a
@@ -164,7 +164,7 @@ record in the change log (§ 6).
 - **First admin:** an env-var allowlist of **verified ISA emails** (`ADMIN_BOOTSTRAP_EMAILS`, D68),
   recorded in the log as `bootstrap` the one time it grants each person. After that, admins grant
   admins on the site.
-- **The SlackData admin pool** (`AdminUserPool` in [serverless.yml](infra/serverless.yml)) is
+- **The SlackData admin pool** (`AdminUserPool` in [serverless.yml](../../infra/serverless.yml)) is
   retired as soon as ISA sign-in works (D9). There is then **one** way in. If the ISA pool or our
   app client fails, nobody can administer SlackData until it is fixed — accepted with D9.
 - **The dev-token modes** (`ADMIN_DEV_TOKEN`, `MANUFACTURER_DEV_TOKEN`) stay for local work and
@@ -186,10 +186,10 @@ What that changes:
   export is the readable copy.
 - **The loaders' role changes** from "seed the database on boot" to "the one-time importer, and
   the builder for local and test data from a pinned data-repo snapshot" (D34, D49).
-- **The CLAUDE.md re-seed ritual** (`rm database.db`, restart) stops being how a data change is
+- **The .claude/CLAUDE.md re-seed ritual** (`rm database.db`, restart) stops being how a data change is
   applied.
-- **The Docker image no longer bakes in a catalogue** ([Dockerfile.lambda](Dockerfile.lambda),
-  [scripts/build_catalog_db.py](scripts/build_catalog_db.py)) — which is what triggers the
+- **The Docker image no longer bakes in a catalogue** ([Dockerfile.lambda](../../Dockerfile.lambda),
+  [scripts/build_catalog_db.py](../../scripts/build_catalog_db.py)) — which is what triggers the
   `_hosted()` hazard in § 11.
 - **New ids** for items created on the site come from a per-type counter, incremented atomically
   (D26). Once the seeds stop being hand-appended, nothing else allocates ids, so nothing can
@@ -223,7 +223,7 @@ exactly as the seed does now, and serves it through today's SQLModel models and 
   (`active: false`), which the site already shows. **Only admins may hide** (D40, D55).
 - **The one exception is a duplicate**, and only an admin may remove it. Two rows that are the
   same product — like the EQB/Spider `Bandit` and Landcruising/Aki `Unicorn` rebadges in
-  [BACKLOG.md](BACKLOG.md) — are merged:
+  [docs/BACKLOG.md](../BACKLOG.md) — are merged:
   - The admin picks which row survives and **must write a detailed explanation** (enforced: no
     explanation, no merge).
   - The removed row is replaced by a **"merged into #N" marker**, so bookmarked links, ISA warning
@@ -342,7 +342,7 @@ The same transaction checks the item's version (D27), so a stale edit writes not
 
 1. Open the item and press Edit. The form is typed per field — dropdowns for enums, numbers with
    their units, currency for prices. It is driven by the same field metadata the suggestion
-   dialog uses ([correctableFields.ts](frontend/src/config/correctableFields.ts)) and offers every
+   dialog uses ([correctableFields.ts](../../frontend/src/config/correctableFields.ts)) and offers every
    field except the ISA's statements and `gear_sellers` (D54).
 2. A before → after preview, and an optional "why" (D16).
 3. Save. The rate cap is checked (§ 7.2); then the item and its log record are written together
@@ -392,18 +392,18 @@ tested values** next to the edited spec, so a reader can see if the two disagree
 **The safety-critical fields are MBS only (D33):** `breaking_strength` on webbing, weblocks,
 rollers and leash rings, and `mbs` on grips. Tree protectors and kits have no such field. The list
 lives in one place in code, beside the field policy in
-[submissions/fields.py](slack_data/submissions/fields.py).
+[submissions/fields.py](../../slack_data/submissions/fields.py).
 
 ### 7.6 The manufacturer machine API
 
 It keeps its credentials, its matching
-([manufacturers/matching.py](slack_data/manufacturers/matching.py)) and its batch shape. What
+([manufacturers/matching.py](../../slack_data/manufacturers/matching.py)) and its batch shape. What
 changes: an update from a brand client is applied live with the same rights as that brand's
 manufacturer accounts (D54), uncapped (D53), and logged with channel `manufacturer-api` and the
 client id. `may_write_directly()`
 becomes true and the response's `applied` becomes `true`, so brands' integrations need no change.
 Renames keep going through `rename_to`, because `name` is what the API matches on
-(`MANUFACTURER_EXCLUDED` in [fields.py](slack_data/submissions/fields.py)).
+(`MANUFACTURER_EXCLUDED` in [fields.py](../../slack_data/submissions/fields.py)).
 
 ### 7.7 Merging a duplicate (D20)
 
@@ -423,7 +423,7 @@ action.
 
 Today these are files committed under `frontend/public/` and indexed into the bundle at build
 time (`frontend/src/data/gearImages.json`, `brandAbbrev.json`, `gearManuals.json`,
-`brandManuals.json`, `manufacturerImages.json`; [scripts/build_gear_manifest.py](scripts/build_gear_manifest.py)).
+`brandManuals.json`, `manufacturerImages.json`; [scripts/build_gear_manifest.py](../../scripts/build_gear_manifest.py)).
 Adding one needs a developer and a deploy. In the new design they become **data**:
 
 - **An item's photos and manuals are fields on the item**, logged like any other change.
@@ -449,7 +449,7 @@ These remain the ISA's statements. No editor or manufacturer can change them (D5
 can.
 
 - **Bulk import** continues from the ISA's own lists: today
-  [scripts/build_isa_certified.py](scripts/build_isa_certified.py) over the committed capture,
+  [scripts/build_isa_certified.py](../../scripts/build_isa_certified.py) over the committed capture,
   and the warnings scrape. It now writes into the catalogue store, logged with channel `import`.
 - **Admins match and correct on the site.** Matching a certificate or warning to a product,
   fixing a wrong match, or recording one the ISA list does not yet have are logged admin actions.
@@ -457,7 +457,7 @@ can.
   `"<brand> <name>"` before use.
 - **The eventual goal is an automatic sync** from the ISA's published data, where the sync
   proposes and admins confirm the matches it cannot make itself. Its shape is not designed here.
-  See also [BACKLOG.md](BACKLOG.md) and [PR #83](https://github.com/International-Slackline-Association/SlackData/pull/83).
+  See also [docs/BACKLOG.md](../BACKLOG.md) and [PR #83](https://github.com/International-Slackline-Association/SlackData/pull/83).
 - **Derived values** — the row's `isa_warning`, `isa_certified`, `isa_class` and
   `isa_certificate` — are still computed when the in-memory catalogue is built (§ 5.2), never
   typed.
@@ -484,17 +484,17 @@ These are true regardless of how the open choices land.
   `CATALOG_DB_PATH`. Once the catalogue stops being a baked file, that variable goes — and
   **`ADMIN_DEV_TOKEN` and `MANUFACTURER_DEV_TOKEN` become accepted in production.** `_hosted()`
   must be re-based on something the hosted deploy always sets, with a test in
-  [tests/test_auth.py](tests/test_auth.py), **before** anything else moves.
+  [tests/test_auth.py](../../tests/test_auth.py), **before** anything else moves.
 - **The read-only guard changes purpose but must survive.** The raw CRUD write routes in
-  [_crud.py](slack_data/api/routers/_crud.py) (unauthenticated `PATCH`/`DELETE`) must never be
-  mounted hosted. [tests/test_read_only.py](tests/test_read_only.py) keeps guarding that, and gains
+  [_crud.py](../../slack_data/api/routers/_crud.py) (unauthenticated `PATCH`/`DELETE`) must never be
+  mounted hosted. [tests/test_read_only.py](../../tests/test_read_only.py) keeps guarding that, and gains
   a test that every new write route refuses an unauthenticated call.
-- **Every new table is added to [tests/test_dynamo_stores.py](tests/test_dynamo_stores.py)**, which
+- **Every new table is added to [tests/test_dynamo_stores.py](../../tests/test_dynamo_stores.py)**, which
   builds tables from `serverless.yml` so template/code drift fails in CI.
 - **Throttled write routes** must be added to both `RouteSettings` and `HttpApiStage.DependsOn` in
-  [serverless.yml](infra/serverless.yml), or the deploy fails as it did on 2026-08-25.
-  [infra/check-routes.py](infra/check-routes.py) checks it.
-- **New Cypress specs** go into [frontend/cypress/shards.json](frontend/cypress/shards.json), or
+  [serverless.yml](../../infra/serverless.yml), or the deploy fails as it did on 2026-08-25.
+  [infra/check-routes.py](../../infra/check-routes.py) checks it.
+- **New Cypress specs** go into [frontend/cypress/shards.json](../../frontend/cypress/shards.json), or
   they never run in CI.
 - **Cognito callback URLs** are matched exactly, and the ISA app client lists only the bare
   origins (D61). Sign-in and sign-out must return to `window.location.origin` with no path, and
@@ -567,11 +567,11 @@ then media, then manufacturers, then editing opens to every ISA account.
 | 0 | Every ISA request at once (§ 12, D50); **re-base `_hosted()`** (§ 11) — ours alone, no ISA involvement | The ISA has agreed to items 1–3 and 5, and applied 4, 6 and 7; `_hosted()` has its test |
 | 1 | ISA sign-in; people store; admin grants; the log for role events; the three manufacturer credentials imported as API keys (D63); **old admin pool deleted** (D9, D62) | Admins work through ISA accounts only, and nothing of ours is left in Cognito but the ISA-made client |
 | 2 | Catalogue imported into DynamoDB; the in-memory read path running **in shadow** beside the baked catalogue, compared on every deploy; then switched over; the daily export to the data repo starts | The site reads from DynamoDB; seeds are no longer hand-edited |
-| 3 | Live editing for admins; History, Recent Changes, feeds, revert, hide, duplicate merge — **built 2026-10-13, see [LIVE_EDITING_PHASE_3.md](LIVE_EDITING_PHASE_3.md)** | Admins edit without a developer |
+| 3 | Live editing for admins; History, Recent Changes, feeds, revert, hide, duplicate merge — **built 2026-10-13, see [docs/live-editing/PHASE_3.md](PHASE_3.md)** | Admins edit without a developer |
 | 4 | Photo and manual uploads for admins (manufacturers gain them in phase 5, everyone in phase 6); today's images and manuals migrated and the manifests retired (D47) | A photo goes live without a deploy |
 | 5 | Manufacturer accounts (brand requests, uncapped edits and revert on their own gear); machine API applied live | A brand updates its own gear end to end |
-| 6 | **Editing opens to every ISA account**, with the rate cap (D53); the anonymous box retired (D56, O-19) — **built 2026-10-15, see [LIVE_EDITING_PHASE_6.md](LIVE_EDITING_PHASE_6.md)** | Anyone with an ISA account edits; no hand-applied JSON patch remains |
-| 7 | ISA certificates and warnings editable by admins; the import writes to the store; then the automatic sync — **built 2026-10-15 but for the sync, which waits on a feed from the ISA; see [LIVE_EDITING_PHASE_7.md](LIVE_EDITING_PHASE_7.md)** | — |
+| 6 | **Editing opens to every ISA account**, with the rate cap (D53); the anonymous box retired (D56, O-19) — **built 2026-10-15, see [docs/live-editing/PHASE_6.md](PHASE_6.md)** | Anyone with an ISA account edits; no hand-applied JSON patch remains |
+| 7 | ISA certificates and warnings editable by admins; the import writes to the store; then the automatic sync — **built 2026-10-15 but for the sync, which waits on a feed from the ISA; see [docs/live-editing/PHASE_7.md](PHASE_7.md)** | — |
 
 ---
 
@@ -586,7 +586,7 @@ by it.
 
 ## 15. To settle with the ISA
 
-**Settled 2026-10-13** — see [LIVE_EDITING_PHASE_0.md](LIVE_EDITING_PHASE_0.md) § 1:
+**Settled 2026-10-13** — see [docs/live-editing/PHASE_0.md](PHASE_0.md) § 1:
 
 - **The app client** — the ISA created it by hand (D61).
 - **The privacy text** — public names are approved on condition that people are told **at their
@@ -601,19 +601,19 @@ by it.
 
 These are not changed by this file; each needs updating when the phase that invalidates it ships.
 
-- [SUBMISSIONS_PLAN.md](SUBMISSIONS_PLAN.md) — §§ Phase 3–4 superseded by this file; the
+- [docs/plans/SUBMISSIONS_PLAN.md](../plans/SUBMISSIONS_PLAN.md) — §§ Phase 3–4 superseded by this file; the
   anonymous box it describes is retired (D56, O-19).
-- [infra/LAMBDA_ROLE_PERMISSIONS.md](infra/LAMBDA_ROLE_PERMISSIONS.md):
+- [infra/LAMBDA_ROLE_PERMISSIONS.md](../../infra/LAMBDA_ROLE_PERMISSIONS.md):
   - "What is never requested — no write access to the catalogue" stops being true (phase 2).
   - Tier 2's SES-to-applicants section is no longer needed (§ 2.1).
-- [CLAUDE.md](CLAUDE.md):
+- [.claude/CLAUDE.md](../../.claude/CLAUDE.md):
   - the seeding ritual (phase 2);
   - the Submissions section — the anonymous box is retired (D56);
   - "No auth — all endpoints are open" (phase 1);
   - the read-only mode section (phase 2).
-- [SAFETY_AND_ACCURACY.md](SAFETY_AND_ACCURACY.md) — must describe who can change what, and the
+- [docs/SAFETY_AND_ACCURACY.md](../SAFETY_AND_ACCURACY.md) — must describe who can change what, and the
   public log (phase 3).
-- [MANUFACTURER_API_PLAN.md](MANUFACTURER_API_PLAN.md) and [MANUFACTURER_API.md](MANUFACTURER_API.md)
+- [docs/plans/MANUFACTURER_API_PLAN.md](../plans/MANUFACTURER_API_PLAN.md) and [docs/MANUFACTURER_API.md](../MANUFACTURER_API.md)
   — updates now apply live (phase 5).
 
 ---
@@ -698,7 +698,7 @@ brackets so earlier discussion still lines up.
 | # | Topic | Decision | Rejected |
 |---|---|---|---|
 | D50 | When to ask the ISA | **Everything up front, in phase 0** — one conversation and one role change, so no later phase waits on the ISA. Grants sit unused until their phase, as Tier 3's S3 grant already does | The phase 1 set now and the rest later; strictly per phase |
-| D51 | Who creates SlackData's app client in `isa-users` | *Superseded by D61 (2026-10-12).* Was: **Our stack**, in [serverless.yml](infra/serverless.yml) against the ISA pool's id, **with the ISA's written OK**. It touches only our client, never the pool's settings, and we change callback URLs by deploying | The ISA creating it by hand (every callback change a request to them) |
+| D51 | Who creates SlackData's app client in `isa-users` | *Superseded by D61 (2026-10-12).* Was: **Our stack**, in [serverless.yml](../../infra/serverless.yml) against the ISA pool's id, **with the ISA's written OK**. It touches only our client, never the pool's settings, and we change callback URLs by deploying | The ISA creating it by hand (every callback change a request to them) |
 
 ### Fifth round — open editing (2026-10-05)
 
@@ -728,7 +728,7 @@ has an app client in `isa-users` and nothing else in Cognito. These rows make Sl
 |---|---|---|---|
 | D61 | Our app client in `isa-users` | **Created by the ISA, by hand**, on 2026-10-12: `slackdata`, id `2snjdh8i6md0m5n6h9te1hlor1`. No secret, code flow, scopes `openid email`, reads `name` / `family_name` / `email` / `email_verified`. Callback and sign-out URLs are the **bare origins** — `https://slackdata.org`, `https://www.slackdata.org`, `http://localhost:5173`, no path. Sign-in is built to return to the bare origin, so no callback change ever needs another request | Our stack owning the client (the old D51); asking for `/admin` and other paths to be added |
 | D62 | What stays of our own pool | **Nothing.** `slackdata-admins-prod` is deleted with the admin login *and* the manufacturer machine credentials in it, so the only thing of ours in Cognito is the ISA-made client | Keeping the pool for machine clients only (exactly the duplication the ISA objected to); moving machine clients and a resource server into `isa-users` (a pool-level change to the ISA's shared people pool) |
-| D63 | Manufacturer machine credentials | **Per-brand API keys in our own `slackdata-brand-clients` table**, no Cognito. The three credentials issued so far (Balance Community, Raed, Petram — [onboarded-brands.md](infra/onboarded-brands.md)) are **imported as keys under their existing client id and secret** before the pool is deleted, so no brand gets a new secret. Their secrets are read from the pool (`describe-user-pool-client`) while it still exists; they never go in the repo, which is public | Re-issuing new keys to all three; hard-coding the existing ones in code |
+| D63 | Manufacturer machine credentials | **Per-brand API keys in our own `slackdata-brand-clients` table**, no Cognito. The three credentials issued so far (Balance Community, Raed, Petram — [onboarded-brands.md](../../infra/onboarded-brands.md)) are **imported as keys under their existing client id and secret** before the pool is deleted, so no brand gets a new secret. Their secrets are read from the pool (`describe-user-pool-client`) while it still exists; they never go in the repo, which is public | Re-issuing new keys to all three; hard-coding the existing ones in code |
 | D64 | Seeing a key | **The full key stays viewable** in the SlackData account of each of the brand's manufacturer editors (D5), any time, with create, regenerate and revoke there — every one a logged change. The key is **stored readable** in DynamoDB: not hashed, and not KMS-encrypted (that would be a new ISA request for `kms:Decrypt`). Accepted: anyone who can read the table — an AWS admin of the ISA's account, or code running in the Lambda — can read every brand's key. The brand-clients table is therefore never part of the daily export (§ 6.6). Creating a key moves from the CLI to the site; the trust decision stays with the admin, who approves the brand link it follows from | Shown once and stored hashed (GitHub/Stripe style); KMS-encrypted |
 | D65 | How a brand presents its key (O-21, 2026-10-13) | **The key itself, on every call**: `Authorization: Bearer <client_id>:<secret>`. Each brand's integration changes a few lines, since Cognito's token URL goes with the pool (D62). Worth checking whether any of the three brands has ever called the API, to know who to tell | Our own `/oauth2/token` endpoint mimicking Cognito's client-credentials grant (a token issuer to maintain for three brands) |
 | D66 | The anonymous box (O-19, 2026-10-13) | **(a): switched off at phase 6**, when everyone can edit. Until then it is the only public way to report an error; stored suggestions expire on their existing TTL | Switching it off now or at phase 1 |
@@ -739,7 +739,7 @@ has an app client in `isa-users` and nothing else in Cognito. These rows make Sl
 
 ### Seventh round — phase 3 (2026-10-13)
 
-Decided from [LIVE_EDITING_PHASE_3.md](LIVE_EDITING_PHASE_3.md) § 4, where each option's tradeoffs are
+Decided from [docs/live-editing/PHASE_3.md](PHASE_3.md) § 4, where each option's tradeoffs are
 kept.
 
 | # | Topic | Decision | Rejected |

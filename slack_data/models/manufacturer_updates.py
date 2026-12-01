@@ -49,7 +49,7 @@ MAX_BATCH_ITEMS = 50
 MAX_ITEM_CHANGES = 60
 MAX_SKU_LENGTH = 100
 # Photo links per item. Above what any product page carries, so it only ever
-# stops a caller looping; published in MANUFACTURER_API.md and held to it by
+# stops a caller looping; published in docs/MANUFACTURER_API.md and held to it by
 # tests/test_manufacturer_api_docs.py.
 MAX_IMAGE_URLS = 10
 
@@ -119,7 +119,7 @@ class ManufacturerGearItem(BaseModel):
     # a request-forgery surface. An admin adds them by hand on the item's page
     # (Photos and manuals, live editing phase 4) when applying the update. Beside
     # `changes` rather than in it, because a photo adds to a product and
-    # corrects no spec. See MANUFACTURER_API_PLAN.md § Step 4 — photos as links.
+    # corrects no spec. See docs/plans/MANUFACTURER_API_PLAN.md § Step 4 — photos as links.
     image_urls: list[str] = Field(default_factory=list)
     # The values as sent — JSON numbers, booleans, lists, nulls — before
     # `_stringify` turns them into the prose a queued record holds. Applied
@@ -385,7 +385,7 @@ class ManufacturerSubmissionRow(BaseModel):
       the endpoint: `status: "rejected"` with no reason sends the brand to email
       anyway. The consequence is that **an admin's note is read by the brand**,
       which makes it a message to them rather than an internal annotation —
-      called out in MANUFACTURER_API_PLAN.md because notes written before this
+      called out in docs/plans/MANUFACTURER_API_PLAN.md because notes written before this
       shipped were written under the opposite assumption.
     - `submitter_email` is out: it is always null for `kind: "manufacturer"`
       (see models/brand_clients.py § Privacy), and echoing a field that can only

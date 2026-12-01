@@ -6,9 +6,9 @@ part — whether it has been **verified locally** or can only be verified **once
 It is three stacked branches, one per phase: `live-editing/0-groundwork` →
 `live-editing/1-isa-sign-in` → `live-editing/2-catalogue-store`. Not deployed yet.
 
-The design is [LIVE_EDITING_PLAN.md](LIVE_EDITING_PLAN.md). Each phase has its own file with the
-build details and the rollout steps: [phase 0](LIVE_EDITING_PHASE_0.md),
-[phase 1](LIVE_EDITING_PHASE_1.md), [phase 2](LIVE_EDITING_PHASE_2.md).
+The design is [docs/live-editing/PLAN.md](PLAN.md). Each phase has its own file with the
+build details and the rollout steps: [phase 0](PHASE_0.md),
+[phase 1](PHASE_1.md), [phase 2](PHASE_2.md).
 
 ---
 
@@ -36,7 +36,7 @@ The ISA requests (§ 12 of the plan) were checked against the live role and pool
 | **Manufacturer API keys** (`Bearer <client_id>:<secret>`) instead of Cognito tokens; onboarding mints keys locally; a script copies the three existing secrets out of the old pool | `auth.py`, `slack_data/manufacturers/`, `scripts/import_brand_keys_from_cognito.py` |
 | **SlackData's own Cognito pool removed** from the template; `PeopleTable` and `ChangelogTable` added | `infra/serverless.yml` |
 | **Frontend:** site-wide sign-in loaded only on demand, returning to the bare origin; the first-sign-in notice; the account menu; the admins panel | `frontend/src/auth/`, `frontend/src/components/account/`, `AdminPage.tsx` |
-| Brand docs, deploy scripts, infra README and CLAUDE.md updated | `MANUFACTURER_API.md`, `ManufacturerApiPage.tsx`, `infra/*.sh`, `infra/README.md` |
+| Brand docs, deploy scripts, infra README and .claude/CLAUDE.md updated | `docs/MANUFACTURER_API.md`, `ManufacturerApiPage.tsx`, `infra/*.sh`, `infra/README.md` |
 
 ### Phase 2 — the catalogue store
 

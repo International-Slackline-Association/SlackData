@@ -162,5 +162,5 @@ maintainer, on 2026-09-09, and reverted after being briefly imported.
 
 SlackDB's three unmodeled categories are untouched: `BRK` rope brakes (24), `CON` connectors (28),
 `GEN` general (15). Rope brakes are the only one of the three the product vision names as a gear
-type we intend to have — see CLAUDE.md § Product Vision. Adding them is a full new-gear-type
+type we intend to have — see .claude/CLAUDE.md § Product Vision. Adding them is a full new-gear-type
 checklist, not an import.

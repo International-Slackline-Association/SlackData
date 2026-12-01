@@ -1,6 +1,6 @@
 """
 The change log — every change to SlackData, with who made it and how
-(LIVE_EDITING_PLAN.md § 6). Append-only, permanent and public.
+(docs/live-editing/PLAN.md § 6). Append-only, permanent and public.
 
 Phase 1 writes **people events**: role grants and revocations, and the
 bootstrap. Phase 3 adds the catalogue: item and brand edits, creates, hides,

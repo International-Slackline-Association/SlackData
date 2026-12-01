@@ -1,6 +1,6 @@
 """
-Who may change what — phase 5 (LIVE_EDITING_PHASE_5.md, P5-C, P5-D), opened
-to everyone in phase 6 (LIVE_EDITING_PHASE_6.md, D52, P6-A).
+Who may change what — phase 5 (docs/live-editing/PHASE_5.md, P5-C, P5-D), opened
+to everyone in phase 6 (docs/live-editing/PHASE_6.md, D52, P6-A).
 
 One rule, used by every edit (the edit routes, the media routes, revert and
 the machine API), so the frontend, the routes and the API cannot disagree:

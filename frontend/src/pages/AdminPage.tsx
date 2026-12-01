@@ -1,4 +1,4 @@
-// Admin triage. See DESIGN.md § Admin Triage.
+// Admin triage. See docs/DESIGN.md § Admin Triage.
 //
 // **This page is not access control.** Every route it calls is guarded
 // server-side by `require_admin` (slack_data/api/auth.py); hiding the UI would

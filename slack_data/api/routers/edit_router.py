@@ -1,6 +1,6 @@
 """
-Live editing — phase 3 (LIVE_EDITING_PHASE_3.md § 5.5). Since phase 6
-(LIVE_EDITING_PHASE_6.md) every signed-in ISA account edits, once it has
+Live editing — phase 3 (docs/live-editing/PHASE_3.md § 5.5). Since phase 6
+(docs/live-editing/PHASE_6.md) every signed-in ISA account edits, once it has
 acknowledged the first-sign-in notice (P6-B) and unless an admin blocked it
 (D22), within the rate cap (`people/ratecap.py`, 429 at the cap). What each
 person may change is `rights.py`'s, checked in `edits.py`; merges stay

@@ -1,6 +1,6 @@
 # Backlog
 
-Non-phase engineering tasks not tracked in [PLAN.md](PLAN.md) (frontend roadmap).
+Non-phase engineering tasks not tracked in [docs/PLAN.md](PLAN.md) (frontend roadmap).
 
 ## High priority
 
@@ -11,7 +11,7 @@ Non-phase engineering tasks not tracked in [PLAN.md](PLAN.md) (frontend roadmap)
   suggested match, changed fields updated, dropped ones retired, matches never touched), and admins
   match on the site at `/admin/isa`. What is missing is something to fetch: the ISA's pages render
   the lists client-side and publish no file. Decided (P7-F a): ask the ISA for a machine-readable
-  export — the request is in LIVE_EDITING_PHASE_7.md § 6 — then run the importer on it daily.
+  export — the request is in docs/live-editing/PHASE_7.md § 6 — then run the importer on it daily.
   **Why it is urgent:** our capture is already behind. On 2026-10-17 the operator found an ISA
   Notice of 2026-09-01 on Slack Inov's Spliced Leash in the ISA's own list, missing from
   `isa_gear_warnings.json`; it was added by hand (warning 83, on leash 17). Every safety notice the
@@ -165,7 +165,7 @@ Gear we don't hold yet in a gear type we already have, and corrections to the ro
   <https://raed-sports.com/products/2-felt-treeprotection>
 
 
-- [ ] **Adjudicate the remaining missing-gear candidates.** [MISSING_GEAR_REVIEW.md](MISSING_GEAR_REVIEW.md)
+- [ ] **Adjudicate the remaining missing-gear candidates.** [docs/research/MISSING_GEAR_REVIEW.md](research/MISSING_GEAR_REVIEW.md)
   has one section left from the 2026-07-31 deep sweep: **Starter / Longline / Highline Kit, 56
   rows**. 54 still need a keep/reject call; the two YogaSlackers eLine kits are ticked but not yet
   imported. Every other type is done: the approved webbing, weblock, leash ring, tree protector,
@@ -202,7 +202,7 @@ Gear we don't hold yet in a gear type we already have, and corrections to the ro
 
 
 - [ ] **Add the gear items the ISA warnings point at.** Every entry in
-  [isa_gear_warnings.json](isa_gear_warnings.json) carries a `match` block (`gearType`,
+  [isa_gear_warnings.json](../isa_gear_warnings.json) carries a `match` block (`gearType`,
   `gearIds`, `gearNames`, `confidence`, `note`) resolving it against the catalogue — 53 exact,
   12 likely, 1 partial, 10 ambiguous. Still nothing to point at:
 
@@ -277,7 +277,7 @@ Gear types we want to hold but don't yet, and changes to the models, loaders and
   router, and no `Brand` back-reference** — no source data yet. To wire it up: source/build a
   `bungees.json`, add the `Brand._bungees` Relationship + computed field, a loader, a router,
   register both in `main.py`, then re-seed. Frontend: add to `config/gearTypes.ts` (already flagged
-  "upcoming" in PLAN.md) + TS types mirroring `BungeePublic`.
+  "upcoming" in docs/PLAN.md) + TS types mirroring `BungeePublic`.
 
   **Reference data sources (manufacturer bungee product pages):**
   - <https://www.balancecommunity.com/products/bc-bungees>
@@ -329,9 +329,9 @@ Gear types we want to hold but don't yet, and changes to the models, loaders and
   weight / thickness — and the ISA's opinion of the result — change with it.
 
   **This is already wrong on the live site, and in the direction that matters.** Five of the 82
-  entries in [isa_gear_warnings.json](isa_gear_warnings.json) are explicitly batch-scoped ("Only
+  entries in [isa_gear_warnings.json](../isa_gear_warnings.json) are explicitly batch-scoped ("Only
   one batch is affected", "produced before April 2020", "Serial Nr. XXXX2017", "50 Pins of the
-  first batch"), and [load_isa_warnings.py](slack_data/load_data/load_isa_warnings.py) stamps them
+  first batch"), and [load_isa_warnings.py](../slack_data/load_data/load_isa_warnings.py) stamps them
   onto the whole product row because there is nothing narrower to stamp. **Slacktivity pinkTube**
   (`webbings.json` 61) carries two of them and is `active: true` — so we show a warning badge on a
   webbing you can buy new today, when only pre-April-2020 stock is affected. Over-warning is the
@@ -378,7 +378,7 @@ Gear types we want to hold but don't yet, and changes to the models, loaders and
   reselling are normal in this trade and we model neither.
 
   **The seller half is built and seeded** — `gear_sellers`, 64 co-listings, the Brand filter and
-  "Also sold by" (§ Shipped, CLAUDE.md § Co-listings). What that leaves:
+  "Also sold by" (§ Shipped, .claude/CLAUDE.md § Co-listings). What that leaves:
 
   **A. Data.**
 
@@ -396,9 +396,9 @@ Gear types we want to hold but don't yet, and changes to the models, loaders and
   **B. Frontend.**
 
   - [ ] **Answer counts and dedup before anything renders a seller on a card or in a list.**
-    Manufacturer inventory counts ([brandSections.ts](frontend/src/utils/brandSections.ts),
-    [useBrandDirectory.ts](frontend/src/hooks/useBrandDirectory.ts)), listing totals and
-    [compare.ts](frontend/src/utils/compare.ts) all assume one row is one product. A seller-only brand would read
+    Manufacturer inventory counts ([brandSections.ts](../frontend/src/utils/brandSections.ts),
+    [useBrandDirectory.ts](../frontend/src/hooks/useBrandDirectory.ts)), listing totals and
+    [compare.ts](../frontend/src/utils/compare.ts) all assume one row is one product. A seller-only brand would read
     as **0 items** on the directory for exactly this reason (SlackX did, until it was merged with
     Radrigs). Decide whether a seller's items
     count toward their inventory **before** the number is on screen and someone quotes it.
@@ -460,7 +460,7 @@ Gear types we want to hold but don't yet, and changes to the models, loaders and
     the batch entry above has to widen.
   - **Do not confuse this with one company behind several brand names.** Slack.fr, Slack Inov and
     Easy Slackline are already known to be one operation with three brands — see `KNOWN_SHARED` in
-    [tests/test_manufacturer_emails.py](tests/test_manufacturer_emails.py). That is a fact about
+    [tests/test_manufacturer_emails.py](../tests/test_manufacturer_emails.py). That is a fact about
     brands; this entry is a fact about products.
 
   Design this together with the batch entry above. Both hang a second dimension off a gear row that
@@ -476,7 +476,7 @@ Gear types we want to hold but don't yet, and changes to the models, loaders and
   Decided (2026-10-09):
   - **Anonymous, throttled.** No sign-up and no API keys. Anyone can read, and API Gateway throttles
     each route. Adding a throttled route means touching `RouteSettings` and
-    `HttpApiStage.DependsOn` (CLAUDE.md § The API Gateway route/throttle invariant).
+    `HttpApiStage.DependsOn` (.claude/CLAUDE.md § The API Gateway route/throttle invariant).
   - **A separate, versioned `/v1` surface** with published docs, kept apart from the routes the
     frontend uses so internal changes don't break consumers. It needs open CORS on that prefix only,
     and a contract test that pins its schema.
@@ -502,7 +502,7 @@ Carried over from LAUNCH_RUNBOOK.md and PHASE4_SHIP_PLAN.md when both were remov
   (`isa_certification` is 1:26 green), but the packing had drifted as well. Durations now live in
   `frontend/cypress/shards.json`, and `npm run shards:pack -- --from-run <run id>` refreshes them
   from a CI run's Cypress summaries and repacks. Seven shards now, ~5:30 each, and the e2e jobs no
-  longer wait ~4 min for pytest. Still open: trimming the per-type loops (E2E_PERFORMANCE_PLAN.md
+  longer wait ~4 min for pytest. Still open: trimming the per-type loops (docs/plans/E2E_PERFORMANCE_PLAN.md
   § 2.4). `search_sort`, `filters` and `gear_cards` each fill a runner alone, so they are the
   floor now.
 
@@ -535,22 +535,22 @@ Carried over from LAUNCH_RUNBOOK.md and PHASE4_SHIP_PLAN.md when both were remov
   overloaded and the search box was being squeezed to ~130px, and that is fixed (§ Shipped) without
   moving search anywhere. Doing it properly needs a cross-type search surface — a results page that
   can rank a webbing against a weblock, which we have no relevance model for — and that is a feature,
-  not a layout change. Revisit once there is a homepage/dashboard to hang it off (PLAN.md).
+  not a layout change. Revisit once there is a homepage/dashboard to hang it off (docs/PLAN.md).
 
 ## ✅ Shipped (kept here briefly so the entries above don't get re-opened)
 
 - **Leashes as a gear type** (shipped 2026-10-17: model, router, the Leashes tab, 42 rows from 18
   brands with 103 photos, and the four ISA:37 certificates matched — `approved_gear_4`, `10`, `11`,
-  `32`, 10 rows). The research, the decisions and every source are in LEASHES_REVIEW.md.
+  `32`, 10 rows). The research, the decisions and every source are in docs/research/LEASHES_REVIEW.md.
 
 - **Connectors as a gear type** (shipped 2026-10-11/12: model, loader, router, 120 seeded rows with
-  photos and manuals, the Connectors tab, generic parts grouped by `product_group`; see CLAUDE.md §
+  photos and manuals, the Connectors tab, generic parts grouped by `product_group`; see .claude/CLAUDE.md §
   Connectors). The record of how it was scoped follows. Before it, we held no connectors: shackles
   only turned up as kit contents, or under "not a gear type we have" in the archive passes. The
   category (operator, 2026-10-11):
   - **aluminium shackles**: one historic, two current. One is Slacktivity's **KingPin**, see below.
     The historic one is Landcruising's **AirBow** (about 2015). It appears only as a prototype and is
-    not in Landcruising's 2016 shop (CONNECTORS_REVIEW.md, Q8).
+    not in Landcruising's 2016 shop (docs/research/CONNECTORS_REVIEW.md, Q8).
   - **stainless steel shackles**: a dozen or so kinds, in different qualities.
   - **slackline-specific (steel) carabiners**.
   - **soft shackles** (Dyneema): BC 4/5/6 mm, Spider's, raed's.
@@ -888,7 +888,7 @@ Carried over from LAUNCH_RUNBOOK.md and PHASE4_SHIP_PLAN.md when both were remov
   Sonic 2 34 → 32, Sonic Light 27 → 26, Wave Tube #116 21 → 20, White Magic 32.5 → 29, Wizard
   33 → 32 kN; each row's notes keep the webbing's own figure. The manual's WLLs have no column and
   are in the notes. Aki's manual now also shows on every webbing Aki sells
-  (`config/sellerManuals.ts`, DESIGN.md § Range-wide manuals), and Mango, known only from the
+  (`config/sellerManuals.ts`, docs/DESIGN.md § Range-wide manuals), and Mango, known only from the
   manual, is under § Staged, waiting for a photo.
 - **Manuals for Puma 32 #141, Lockman 2.0 #140 and Soma #268** (2026-10-12), all from the Wayback
   copies of Aki's shop (`aki-slacklines.de/media/pdf/`). Puma 32: Landcruising's "Puma 1" product

@@ -148,7 +148,7 @@ The admin was to be emailed when a submission arrives, so there is nothing to re
 ## Tier 2 — multiple accounts (Phase 3, not requested yet)
 
 Manufacturers editing their own gear, contributors suggesting edits, admins approving — the account
-tiers in CLAUDE.md § Product Vision. Cognito becomes something the application administers rather
+tiers in .claude/CLAUDE.md § Product Vision. Cognito becomes something the application administers rather
 than merely reads, because accounts are created by approval rather than self-signup.
 
 ```json
@@ -205,7 +205,7 @@ Worth flagging before this tier is granted:
 
 **Update 2026-09-15: not planned either.** Manufacturer photos arrive as *links* (`image_urls`),
 downloaded by the operator when applying an update, so the Lambda neither receives nor fetches a
-binary. See MANUFACTURER_API_PLAN.md § Step 4 — photos as links. The grant below is harmless while
+binary. See docs/plans/MANUFACTURER_API_PLAN.md § Step 4 — photos as links. The grant below is harmless while
 unused. It is left in place rather than handed back, because a brand with photos it cannot host is
 the case that would bring uploads back.
 
@@ -383,7 +383,7 @@ Do **not** create the resource server by hand: CloudFormation would try to creat
 **Deploying is not the last thing between here and a live manufacturer API.** It only makes
 `slackdata/gear.write` a scope Cognito will mint. A brand still cannot authenticate until someone
 creates its app client by hand and runs `python -m slack_data.manufacturers.register` — and
-MANUFACTURER_API_PLAN.md § Open questions 2 (who verifies that a company speaks for a brand) has no
+docs/plans/MANUFACTURER_API_PLAN.md § Open questions 2 (who verifies that a company speaks for a brand) has no
 answer yet. Ready is not the same as reachable.
 
 Tiers 2 and 3 are unchecked, but nothing turns on them yet — and the same throwaway-resource method

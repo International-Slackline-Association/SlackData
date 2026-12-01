@@ -1,6 +1,6 @@
 """
 Where media files live, behind an interface — the same pattern as every other
-store (LIVE_EDITING_PHASE_4.md § 5, P4-A, P4-G).
+store (docs/live-editing/PHASE_4.md § 5, P4-A, P4-G).
 
 | implementation | used by |
 |---|---|

@@ -298,7 +298,7 @@ describe('Back restores the filters that were not in the URL', () => {
   //
   // Pinned here so the trade is visible: getting the selection through a
   // navigation means putting it somewhere that is not a render input, not
-  // paying for it on every click. BACKLOG.md § Frontend / UX.
+  // paying for it on every click. docs/BACKLOG.md § Frontend / UX.
   it('does not bring the compare selection back — it is not URL state', () => {
     cy.visit('/webbings')
     cy.get('[data-cy="gear-card"]').should('have.length.greaterThan', 2)

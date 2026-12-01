@@ -1,6 +1,6 @@
 """
 ISA certificates and warnings, edited by admins — live editing phase 7
-(LIVE_EDITING_PHASE_7.md, D24, D54).
+(docs/live-editing/PHASE_7.md, D24, D54).
 
 They stay the ISA's statements: only an admin changes them (P7-A), and every
 change is flagged `safety` (P7-C), so it is in the safety feed beside the

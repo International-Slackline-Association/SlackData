@@ -1,5 +1,5 @@
 // Media — slack_data/api/routers/media_router.py and the media routes of
-// edit_router.py (LIVE_EDITING_PHASE_4.md).
+// edit_router.py (docs/live-editing/PHASE_4.md).
 //
 // An upload never passes through the API (hazard 1): the API hands out a form
 // per file, the browser posts the file straight to quarantine (S3 hosted, the

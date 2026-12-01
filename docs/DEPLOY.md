@@ -1,7 +1,7 @@
 # Deploy
 
 Two independently deployable halves. Full detail — failure modes, first-deploy setup,
-rollback, the orphan trap — is in [infra/README.md](infra/README.md).
+rollback, the orphan trap — is in [infra/README.md](../infra/README.md).
 
 | You changed | Run |
 |---|---|

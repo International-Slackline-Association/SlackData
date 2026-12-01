@@ -1,4 +1,4 @@
-// Admin triage — DESIGN.md § Admin Triage.
+// Admin triage — docs/DESIGN.md § Admin Triage.
 //
 // The token is the local dev token (`ADMIN_DEV_TOKEN` in slack_data/api/auth.py),
 // put into sessionStorage exactly the way auth/AuthContext.tsx's dev mode reads

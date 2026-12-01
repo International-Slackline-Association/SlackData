@@ -1,5 +1,5 @@
 // Card grid (3 columns at ≥xl — below that the filter sidebar shares the row,
-// and three cards in the remainder are too narrow to read; see DESIGN.md). `className` lets the page hide it
+// and three cards in the remainder are too narrow to read; see docs/DESIGN.md). `className` lets the page hide it
 // (display:none) when the Detailed view is active while keeping it in the DOM.
 
 import type { GearTypeMeta } from '@/config/gearTypes'

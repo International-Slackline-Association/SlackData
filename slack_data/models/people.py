@@ -1,5 +1,5 @@
 """
-People — who may do what on SlackData (LIVE_EDITING_PLAN.md § 4, D8).
+People — who may do what on SlackData (docs/live-editing/PLAN.md § 4, D8).
 
 The ISA account system says *who you are*: the `isa-users` pool signs an ID
 token. This record says *what you may do here*, and nothing else does — roles
@@ -89,7 +89,7 @@ class Person(BaseModel):
     brands: list[int] = Field(default_factory=list)
     # When the "your name is shown with your changes" notice was acknowledged.
     # The ISA's condition for publishing names: people are told at their first
-    # sign-in (LIVE_EDITING_PHASE_0.md § 1).
+    # sign-in (docs/live-editing/PHASE_0.md § 1).
     notice_seen_at: str | None = None
     # Set the one time the bootstrap allowlist granted this person admin. Never
     # cleared, so an admin who is later revoked is not silently re-granted by

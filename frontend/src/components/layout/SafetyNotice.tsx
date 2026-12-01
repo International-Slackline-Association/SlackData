@@ -1,4 +1,4 @@
-// The short-form safety disclaimer. Source text: SAFETY_AND_ACCURACY.md §A1.
+// The short-form safety disclaimer. Source text: docs/SAFETY_AND_ACCURACY.md §A1.
 //
 // One component for both surfaces it appears on — the site footer and the gear
 // detail page — so the wording can't drift apart. Only the presentation differs:

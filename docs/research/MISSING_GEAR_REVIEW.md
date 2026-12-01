@@ -45,7 +45,7 @@ Reviewed and confirmed. **Another agent can start adding these now** — they ar
 
 Before writing any row, read the relevant `slack_data/models/<type>.py` and the `slack_data/utilities/`
 enums for the real field names, types and enum values — do not infer the schema from these tables (see
-CLAUDE.md → "Frontend ↔ Backend contract rule"). Add objects to the matching `<type>s.json` at repo root
+.claude/CLAUDE.md → "Frontend ↔ Backend contract rule"). Add objects to the matching `<type>s.json` at repo root
 using the key names that type's loader already reads — **the two loaders take different shapes, see
 below.** Re-seed by deleting `slack_data/database.db` and restarting.
 

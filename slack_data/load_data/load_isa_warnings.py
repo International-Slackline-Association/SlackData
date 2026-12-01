@@ -72,7 +72,7 @@ from slack_data.utilities.isa_warnings import ISAWarning
 ISA_WARNING_FILE = seed_path("isa_gear_warnings.json")
 
 # The gear types that carry an `isa_warning` column. Tree protectors, starter
-# kits and trickline kits do not — see CLAUDE.md § Data model.
+# kits and trickline kits do not — see .claude/CLAUDE.md § Data model.
 WARNABLE_MODELS = {
     "webbing": Webbing,
     "weblock": Weblock,
@@ -86,7 +86,7 @@ WARNABLE_MODELS = {
 # Worst wins when several warnings land on one row: a product with both a recall
 # and a notice is recalled. "No Warning" is deliberately absent — it is a valid
 # enum member meaning "nothing to show", and storing it would put an empty
-# bubble on every card (DESIGN.md § ISA Warnings).
+# bubble on every card (docs/DESIGN.md § ISA Warnings).
 SEVERITY = {
     ISAWarning.RECALL: 3,
     ISAWarning.WARNING: 2,
@@ -175,7 +175,7 @@ def resolve_warnings(warnings: list[dict], session: Session) -> tuple[dict, list
         entry_id = entry.get("id")
 
         if not gear_type or not gear_ids:
-            continue  # unmatched entry — tracked in BACKLOG.md, nothing to stamp
+            continue  # unmatched entry — tracked in docs/BACKLOG.md, nothing to stamp
         if gear_type not in WARNABLE_MODELS:
             problems.append(
                 f"warning {entry_id}: '{gear_type}' has no isa_warning field — skipped"

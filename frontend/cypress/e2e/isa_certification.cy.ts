@@ -3,7 +3,7 @@ import { listingUnits } from '../support/listing'
 import { RED_600 } from '../support/colors'
 
 // ISA Approved badge behaviour.
-// Reference: DESIGN.md — the stamp badge (charcoal frame, teal + coral ISA mark,
+// Reference: docs/DESIGN.md — the stamp badge (charcoal frame, teal + coral ISA mark,
 // white "APPROVED" text with teal checkmark) is the ONLY representation of
 // certification. Generic pills or checkmarks are wrong.
 

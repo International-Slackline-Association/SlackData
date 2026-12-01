@@ -1,5 +1,5 @@
 // ISA gear warning, as a bubble on the card and as the palette behind the
-// detail page's banner. DESIGN.md § ISA Warnings.
+// detail page's banner. docs/DESIGN.md § ISA Warnings.
 //
 // The ISA publishes recalls and cautions on specific products; where an entry
 // maps onto gear we hold, the row carries an `isa_warning` status. Five types

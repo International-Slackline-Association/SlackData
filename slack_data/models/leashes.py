@@ -11,7 +11,7 @@ from slack_data.utilities.isa_warnings import ISAWarning
 class LeashConstruction(str, Enum):
     """How the leash is built. A threaded leash is a rope inside tubular
     webbing; a rope leash is a single rope with no sleeve (raed's PRO, the
-    spliced leashes). See LEASHES_REVIEW.md § Q7."""
+    spliced leashes). See docs/research/LEASHES_REVIEW.md § Q7."""
     THREADED = "Threaded"
     ROPE = "Rope"
 
@@ -45,7 +45,7 @@ class BaseLeash(SQLModel):
     Required fields are re-declared in the table model, LeashPublic, and LeashCreate.
 
     One row per LENGTH a maker sells: the lengths of one leash share
-    `product_group`, which the listing shows as one card (LEASHES_REVIEW.md § Q4).
+    `product_group`, which the listing shows as one card (docs/research/LEASHES_REVIEW.md § Q4).
     """
     name: str | None = Field(default=None, index=True)
     construction: LeashConstruction | None = Field(default=None, index=True)
@@ -106,7 +106,7 @@ class BaseLeash(SQLModel):
     @classmethod
     def _ring_options_from_text(cls, value):
         """The manufacturer API carries a list of objects as JSON text, as it
-        does a webbing's `stretch` (MANUFACTURER_API.md § 6)."""
+        does a webbing's `stretch` (docs/MANUFACTURER_API.md § 6)."""
         if isinstance(value, str):
             import json
 

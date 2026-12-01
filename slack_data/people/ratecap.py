@@ -1,5 +1,5 @@
 """
-The rate cap — live editing phase 6 (LIVE_EDITING_PLAN.md § 7.2, D53, P6-C).
+The rate cap — live editing phase 6 (docs/live-editing/PLAN.md § 7.2, D53, P6-C).
 
 No more than **20 saves in any 60 minutes and 100 in any 24 hours** per
 account. Each save counts once — an edit, a new product or brand, a media

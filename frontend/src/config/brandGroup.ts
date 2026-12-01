@@ -14,7 +14,7 @@ import type { FilterGroupMeta } from './filterGroups'
 // maker plus every brand co-listing the item — see utils/sellers.ts), while the
 // URL key and data-group stay the singular `brand` the sidebar reads. Picking
 // "Spider Slacklines" therefore returns what Spider makes AND what Spider
-// stocks. See DESIGN.md § Left Filter Sidebar.
+// stocks. See docs/DESIGN.md § Left Filter Sidebar.
 //
 // `searchable` because webbings alone come from 45 brands; the sidebar folds
 // the list and offers a search box above PILL_FOLD_THRESHOLD options.

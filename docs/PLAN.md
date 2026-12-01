@@ -3,12 +3,12 @@
 The single source of truth for **where the frontend build is and what's next**. TDD against a
 pre-written, red-first Cypress suite that runs on the **real backend** (no mocks).
 
-- **Design spec** (visual + per-type filter/sort/spec-row definitions): [DESIGN.md](DESIGN.md)
-- **Architecture / backend conventions**: [CLAUDE.md](CLAUDE.md)
+- **Design spec** (visual + per-type filter/sort/spec-row definitions): [docs/DESIGN.md](DESIGN.md)
+- **Architecture / backend conventions**: [.claude/CLAUDE.md](../.claude/CLAUDE.md)
 - **ISA certification overhaul** (two labels, `isa_certified.json`, stamps — S0–S6): done in [PR #83](https://github.com/International-Slackline-Association/SlackData/pull/83)
 - **Schema is canonical in the Python models** — always read `slack_data/models/*.py` before
   writing frontend code that depends on field names, enums, or nullability. Never trust this doc,
-  DESIGN.md, or memory as the schema source.
+  docs/DESIGN.md, or memory as the schema source.
 
 ---
 
@@ -100,7 +100,7 @@ unusable on a phone: `GearListingPage`'s bare `flex gap-8` held a `w-[280px] shr
 no breakpoint, so at 390px the results column was squeezed to ~30px and the grid's `grid-cols-1`
 branch was unreachable.
 
-What shipped — full spec in DESIGN.md § Responsive & Mobile:
+What shipped — full spec in docs/DESIGN.md § Responsive & Mobile:
 - **`lg` is the structural break.** Listing and manufacturers rows are `flex-col lg:flex-row`; the
   3-column grid moved `lg:` → `xl:` (three cards beside a 280px sidebar at 1024px were too narrow).
 - **Filters and sort move into a bottom sheet** below `lg`, opened from a new sticky
@@ -113,7 +113,7 @@ What shipped — full spec in DESIGN.md § Responsive & Mobile:
   earlier wrap-don't-scroll decision, which cost 200px+ of sticky header on a phone.
 - **CompareBar publishes `--compare-bar-h`**, reserved as bottom padding on the app shell's outer
   column. It had been covering the last row of cards and the footer on desktop too.
-- Touch-target and 16px-input pass (see the table in DESIGN.md); compare + stretch tables bleed to
+- Touch-target and 16px-input pass (see the table in docs/DESIGN.md); compare + stretch tables bleed to
   the screen edge and gained a scroll hint.
 
 `cypress/e2e/mobile.cy.ts` (39 tests at 390×844) is the guard; `gear_listing.cy.ts`'s 3-column test
@@ -141,7 +141,7 @@ Built: `config/filterGroups.ts`, `utils/filter.ts` (data-driven pill options + p
 
 Decisions worth remembering:
 - **Range filters are dual-thumb sliders** (`RangeSlider`), not text inputs — the text-box version raced
-  Cypress typing against async URL writes. `filters.cy.ts` + DESIGN.md were updated to the slider contract
+  Cypress typing against async URL writes. `filters.cy.ts` + docs/DESIGN.md were updated to the slider contract
   (`range-min`/`range-max` are the two `type="range"` thumbs; `step=1` for integer-only fields, `0.5` when
   the data has fractional values).
 - **Roller `material` is `list[MetalMaterial]`** — array pill fields get one pill per distinct element and
@@ -174,7 +174,7 @@ follows the spec (pills first, then ranges is how the spec concatenates, but ren
 should match DESIGN's per-type line). **Drive rendering from this config, NOT from model field presence**
 (treepro has an `isa_warning` model field but no ISA filter group; kits have `isa_certified` but no
 `isa_warning`). This is the schema-first artifact for Phase 4 — the source is `slack_data/models/*.py` +
-the enum-value comments already in `filters.cy.ts` and DESIGN.md §"Left Filter Sidebar".
+the enum-value comments already in `filters.cy.ts` and docs/DESIGN.md §"Left Filter Sidebar".
 
 **Step 2 — pill value derivation (data-driven, no phantom values).** For each pill group, compute the
 distinct present values from the *loaded dataset* (not the enum definition) so every pill matches ≥1 item
@@ -270,7 +270,7 @@ brand/name/price → ISA warning banner → ISA certification block → spec tab
 Decisions worth remembering:
 - **A row renders iff `value(item)` returns a non-empty string.** Required model fields therefore
   always render and nullable ones drop out on their own — no `alwaysPresent` flag in app code.
-- **Booleans always render as Yes/No**, overriding DESIGN.md's "omit the row when false"
+- **Booleans always render as Yes/No**, overriding docs/DESIGN.md's "omit the row when false"
   (`has_sling_attachment`, `includes_treepro`). Booleans are non-null in every model, so the spec's
   "shows the row when the field is non-null" test picks an item that may well be `false` and asserts
   the row exists; omitting it would fail. The "omits when null" twin finds no item and self-skips.
@@ -278,9 +278,9 @@ Decisions worth remembering:
   `width_min` + `width_max` into `"25–35 mm"`, or `"25 mm"` when max is null. It has no model field.
 - **Stretch drops the 0 kN point** (every curve reads 0% there) but falls back to the full point list
   if that's all a webbing has — otherwise the row would vanish for a non-null `stretch`, which the
-  spec forbids. Rendered as a text summary (`"3.4% at 5 kN · 5.9% at 10 kN"`); DESIGN.md's inline
+  spec forbids. Rendered as a text summary (`"3.4% at 5 kN · 5.9% at 10 kN"`); docs/DESIGN.md's inline
   curve chart is a later refinement.
-- **DESIGN.md's webbing `material_composition` row does not exist** — the model has
+- **docs/DESIGN.md's webbing `material_composition` row does not exist** — the model has
   `material: list[FiberMaterial]`, so `formatValue`'s array join (`"Polyester + Dyneema/HMPE"`)
   already covers it. Schema-first: the model won.
 - Extra rows beyond the spec's `specFields` are harmless and were added where the model has data
@@ -478,11 +478,11 @@ independent of this CSS change; needs separate investigation.
 Whole suite green; simplify/dedupe.
 
 ### 🟡 Phase 11 — Currency & price
-Spec: **DESIGN.md § Currency & Prices**. (The old CURRENCY_PLAN.md is gone — it was a pre-build
+Spec: **docs/DESIGN.md § Currency & Prices**. (The old CURRENCY_PLAN.md is gone — it was a pre-build
 plan, and everything in it that still binds now lives where the code can be checked against it:
-the storage/display split, the precedence order and the `?cur=` rule in DESIGN.md § Currency &
+the storage/display split, the precedence order and the `?cur=` rule in docs/DESIGN.md § Currency &
 Prices; the provider choice and its never-fail contract in the module docstring of
-`slack_data/utilities/fx.py`; the per-meter and per-pair traps in CLAUDE.md § Loader pattern.)
+`slack_data/utilities/fx.py`; the per-meter and per-pair traps in .claude/CLAUDE.md § Loader pattern.)
 
 One display currency for the whole site — auto-detected from the browser's locale, overridable from
 a top-nav selector, converted live off rates served by the backend. Price becomes **filterable**
@@ -495,7 +495,7 @@ layer. No model, loader, seed or migration work.
 
 | Step | State |
 |------|-------|
-| 1. DESIGN.md § Currency & Prices + sidebar / sort / card / detail / spec-row edits | ✅ |
+| 1. docs/DESIGN.md § Currency & Prices + sidebar / sort / card / detail / spec-row edits | ✅ |
 | 2. Red-first tests — `tests/test_fx.py`, `cypress/e2e/currency.cy.ts`, 5 amended specs | ✅ |
 | 3. Backend — `utilities/fx.py`, `api/routers/fx_router.py`, wired in `main.py` | ✅ green |
 | 4. Frontend — `CurrencyContext`, selector, `utils/money.ts`, filter/sort/compare wiring | ✅ green |

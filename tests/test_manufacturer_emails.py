@@ -23,7 +23,7 @@ strictly wider exposure, so the line has to be drawn tighter:
     attached to the data, so a later reader knows this column was scraped and
     when, and can judge whether it is stale or should be dropped.
 
-See DESIGN.md § Manufacturers Page → "Contact email" for the display-side half
+See docs/DESIGN.md § Manufacturers Page → "Contact email" for the display-side half
 of the same argument (detail page only, never the 77-card grid).
 """
 
@@ -344,7 +344,7 @@ def test_contact_email_is_exposed_on_the_brand_response(client, session: Session
 
 
 def test_the_frontend_brand_type_declares_contact_email():
-    """CLAUDE.md's contract rule: the TS type must mirror BrandPublic.
+    """.claude/CLAUDE.md's contract rule: the TS type must mirror BrandPublic.
 
     Checked rather than trusted for the same reason test_frontend_contract.py
     parses the TypeScript — a second copy of a field list is a second place to

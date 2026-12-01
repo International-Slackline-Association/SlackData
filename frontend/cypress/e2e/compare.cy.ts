@@ -191,7 +191,7 @@ describe('Compare view — side-by-side table', () => {
   })
 })
 
-// The Detailed view is the listing's other density (DESIGN.md § Detailed View).
+// The Detailed view is the listing's other density (docs/DESIGN.md § Detailed View).
 // Its panels reuse GearDetailBody with `showActions`, so they render the SAME
 // btn-compare hook as the cards — and must drive the SAME selection state.
 //
@@ -310,7 +310,7 @@ describe('Compare — selection shared across Cards and Detailed views', () => {
   })
 })
 
-// The stretch curve on compare — DESIGN.md § Compare View → "Stretch is a chart,
+// The stretch curve on compare — docs/DESIGN.md § Compare View → "Stretch is a chart,
 // not a table". Four columns of "5.9% @ 10 kN · 7.1% @ 15 kN · …" is the thing a
 // comparison view exists to avoid: a curve is a shape, so it is drawn.
 //
@@ -529,7 +529,7 @@ describe('Compare — webbing stretch renders as a chart', () => {
 
   // The default window: 1–20 kN. Slackline working loads live there, and a curve
   // measured to 100 kN otherwise squashes the interesting part of every line
-  // into the first fifth of the plot. DESIGN.md § Compare View.
+  // into the first fifth of the plot. docs/DESIGN.md § Compare View.
   describe('the 1–20 kN window', () => {
     // Two webbings that both have points inside the window AND at least one
     // point beyond it — the only case where the expand control means anything.

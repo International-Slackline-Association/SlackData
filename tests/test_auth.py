@@ -3,7 +3,7 @@ Sign-in through the ISA account, and the admin guard on every submissions route
 except the public POST.
 
 The plan is explicit that this must not be skipped "because there is only one
-user" (SUBMISSIONS_PLAN.md § Testing). The risk isn't a second admin, it's that
+user" (docs/plans/SUBMISSIONS_PLAN.md § Testing). The risk isn't a second admin, it's that
 the admin routes read and re-review everything a member of the public typed, on
 a site that has no login at all today.
 

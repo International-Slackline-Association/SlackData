@@ -1,4 +1,4 @@
-// Photos and manuals for admins — live editing phase 4 (LIVE_EDITING_PHASE_4.md).
+// Photos and manuals for admins — live editing phase 4 (docs/live-editing/PHASE_4.md).
 //
 // The whole path, against the real API in store mode with a filesystem media
 // store (MEDIA_DIR, as CI starts it): the browser resizes the photo, asks for

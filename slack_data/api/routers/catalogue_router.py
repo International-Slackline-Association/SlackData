@@ -1,5 +1,5 @@
 """
-The catalogue as data — what the daily export copies (LIVE_EDITING_PLAN.md § 6.6).
+The catalogue as data — what the daily export copies (docs/live-editing/PLAN.md § 6.6).
 
 | route | |
 |---|---|

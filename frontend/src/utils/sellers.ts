@@ -8,7 +8,7 @@
 // `gear_sellers` list.
 //
 // The list rides on the item itself (a `gear_sellers` column on every gear
-// model — see CLAUDE.md § Co-listings), so there is nothing to fetch, index or
+// model — see .claude/CLAUDE.md § Co-listings), so there is nothing to fetch, index or
 // keep in step here: one function over one field.
 //
 // The maker leads the list. It is the statement the card makes and the one the

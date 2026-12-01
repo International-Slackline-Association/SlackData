@@ -1,6 +1,6 @@
 # Live editing — Phase 0
 
-Phase 0 of [LIVE_EDITING_PLAN.md](LIVE_EDITING_PLAN.md) (§ 13): everything asked of the ISA, and
+Phase 0 of [docs/live-editing/PLAN.md](PLAN.md) (§ 13): everything asked of the ISA, and
 the one code change that has to land before anything else moves. The plan holds the reasoning;
 this file is the checklist.
 
@@ -8,7 +8,7 @@ this file is the checklist.
 catalogue, with its test.
 
 **Status (2026-10-13): done**, except the export repo's final home (§ 1, row 5), which phase 2
-needs and phase 0 does not. Phase 1 is in [LIVE_EDITING_PHASE_1.md](LIVE_EDITING_PHASE_1.md).
+needs and phase 0 does not. Phase 1 is in [docs/live-editing/PHASE_1.md](PHASE_1.md).
 
 ---
 
@@ -33,14 +33,14 @@ in phase 1 (D62), manufacturer credentials become API keys in our own table (D63
 
 ## 2. Re-base `_hosted()` (§ 11)
 
-**The problem.** [auth.py](slack_data/api/auth.py) decides "am I running hosted?" with
+**The problem.** [auth.py](../../slack_data/api/auth.py) decides "am I running hosted?" with
 `_hosted()`, which returns `database.READ_ONLY`, which is `bool(CATALOG_DB_PATH)`. Two auth
 branches depend on it:
 
 - `require_admin` — no pool configured **and** hosted → 503, never the dev token.
 - `require_manufacturer` — the same, for `MANUFACTURER_DEV_TOKEN`.
 
-Today that is safe only because [Dockerfile.lambda](Dockerfile.lambda) always sets
+Today that is safe only because [Dockerfile.lambda](../../Dockerfile.lambda) always sets
 `CATALOG_DB_PATH`. Phase 2 stops baking the catalogue into the image, so that variable goes — and
 from that deploy on, **`ADMIN_DEV_TOKEN` and `MANUFACTURER_DEV_TOKEN`, both in this public repo,
 are accepted in production**. Phase 1 makes it worse in the meantime, because deleting our pool
@@ -63,20 +63,20 @@ It fails closed whichever one goes missing.
 
 **What has to change with it:**
 
-- [auth.py](slack_data/api/auth.py) — `_hosted()`, and the module docstring's table and the
+- [auth.py](../../slack_data/api/auth.py) — `_hosted()`, and the module docstring's table and the
   paragraph about why the dev token is safe in the repo.
-- [tests/test_auth.py](tests/test_auth.py) — `test_hosted_without_a_pool_rejects_even_the_dev_token`
+- [tests/test_auth.py](../../tests/test_auth.py) — `test_hosted_without_a_pool_rejects_even_the_dev_token`
   patches `database.READ_ONLY`; it should set the new signal instead. Add:
   - hosted signal set, `CATALOG_DB_PATH` **unset**, no pool → both dev tokens rejected (the case
     phase 2 creates);
   - `CATALOG_DB_PATH` alone → still hosted (`READ_ONLY` is kept as a third signal);
   - `test_hosted_lockout_is_unreachable_in_a_real_deploy` checks the image/template sets the new
     signal, not `CATALOG_DB_PATH`.
-- [tests/test_live_api.py](tests/test_live_api.py) — the `hosted` and `hosted_with_pool` servers
+- [tests/test_live_api.py](../../tests/test_live_api.py) — the `hosted` and `hosted_with_pool` servers
   get the new signal in their env, and gain a third: hosted with no `CATALOG_DB_PATH`.
-- [infra/serverless.yml](infra/serverless.yml) / [Dockerfile.lambda](Dockerfile.lambda) — set the
+- [infra/serverless.yml](../../infra/serverless.yml) / [Dockerfile.lambda](../../Dockerfile.lambda) — set the
   variable, if option (b) or (c).
-- CLAUDE.md § The manufacturer API, last paragraph ("That middle row is why the dev token is safe
+- .claude/CLAUDE.md § The manufacturer API, last paragraph ("That middle row is why the dev token is safe
   …"), which names `CATALOG_DB_PATH` as the reason.
 
 No ISA involvement, no AWS change, no frontend change.
@@ -85,7 +85,7 @@ No ISA involvement, no AWS change, no frontend change.
 
 ## 3. Housekeeping on the plan
 
-Small edits [LIVE_EDITING_PLAN.md](LIVE_EDITING_PLAN.md) needs because of § 1:
+Small edits [docs/live-editing/PLAN.md](PLAN.md) needs because of § 1:
 
 - § 6.6: the export repo is `emilebragard/slackdata-data`, moving to the ISA later.
 - § 12: a status column, or a line saying all seven are settled (2026-10-13).

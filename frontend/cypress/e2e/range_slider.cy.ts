@@ -1,4 +1,4 @@
-// Overlapping thumbs on a dual-thumb range slider — DESIGN.md § Left Filter
+// Overlapping thumbs on a dual-thumb range slider — docs/DESIGN.md § Left Filter
 // Sidebar → Range slider → "Overlapping thumbs".
 //
 // The two <input type="range"> elements are stacked, so where the thumbs overlap

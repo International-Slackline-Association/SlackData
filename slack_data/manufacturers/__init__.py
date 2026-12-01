@@ -11,5 +11,5 @@ credentials and boto3 not installed at all.
 - `store.py`   — which one this process talks to, chosen by env var
 - `matching.py`— resolving "the product they mean" to a row we hold
 
-See MANUFACTURER_API_PLAN.md.
+See docs/plans/MANUFACTURER_API_PLAN.md.
 """

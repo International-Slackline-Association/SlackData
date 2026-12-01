@@ -1,5 +1,5 @@
 // The public change log's pages — Recent Changes, a person's contributions,
-// and the feeds (LIVE_EDITING_PHASE_3.md § 5.6, D3, D17, D57).
+// and the feeds (docs/live-editing/PHASE_3.md § 5.6, D3, D17, D57).
 //
 // Real API in store mode. The records are made here, on items created here.
 

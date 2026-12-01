@@ -5,7 +5,7 @@
 #   cd infra && ./sync-env.sh [stage]
 #
 # The sign-in values Vite inlines at build time — the ISA pool and SlackData's
-# app client in it (LIVE_EDITING_PLAN.md D61) — are read back out of the stack's
+# app client in it (docs/live-editing/PLAN.md D61) — are read back out of the stack's
 # outputs rather than copied by hand, so the SPA and the API can never be built
 # against two different clients. Both are public values. (Until 2026-10 these
 # came from SlackData's own pool; that pool is gone, D62.)

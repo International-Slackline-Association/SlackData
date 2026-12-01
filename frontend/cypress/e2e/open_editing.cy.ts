@@ -1,4 +1,4 @@
-// Editing for every ISA account — live editing phase 6 (LIVE_EDITING_PHASE_6.md).
+// Editing for every ISA account — live editing phase 6 (docs/live-editing/PHASE_6.md).
 //
 // End to end against the real API in store mode, as ordinary accounts (the
 // dev `dev-person-token:<name>`, which the API refuses hosted):

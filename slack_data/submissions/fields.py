@@ -10,7 +10,7 @@ therefore checked at the API boundary.
 `<X>Update` schema at import time, which is the same source the catalogue's own
 `PATCH` routes validate against. A field added to a model is correctable the
 moment it exists, and a field renamed can't leave a stale copy behind here —
-which is exactly what CLAUDE.md's frontend↔backend contract rule is asking for,
+which is exactly what .claude/CLAUDE.md's frontend↔backend contract rule is asking for,
 applied to the backend's own boundary.
 """
 
@@ -134,7 +134,7 @@ def manufacturer_fields(gear_type: str) -> frozenset[str]:
     stringifies its values, so a JSON `null` arrived as the word "null" and had
     to be matched back out at the far end.
 
-    See MANUFACTURER_API.md § Gear types and field names, which is the contract
+    See docs/MANUFACTURER_API.md § Gear types and field names, which is the contract
     this serves, and `tests/test_manufacturer_api_docs.py`, which holds the
     published document to it.
     """
