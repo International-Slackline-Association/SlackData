@@ -10,6 +10,8 @@ Current state: FastAPI + SQLModel + SQLite backend, plus a React/TypeScript/Vite
 
 **Stack:** Python ≥3.10 backend (FastAPI, SQLModel, SQLite) + React/TypeScript/Vite frontend (in progress).
 
+**Docs layout:** the repo root holds only `README.md` and [ARCHITECTURE.md](../ARCHITECTURE.md) (the system overview and the index of every document). Everything else is under `docs/`: `docs/live-editing/` (the live-editing plan and phases), `docs/plans/` (earlier plans), `docs/research/` (data research passes), and DESIGN / PLAN / BACKLOG / DEPLOY / MANUFACTURER_API / SAFETY_AND_ACCURACY at `docs/` top level. A new doc goes in the matching folder and gets a row in ARCHITECTURE.md § 10, not a file at the root.
+
 ## Product Vision
 
 ### What SlackDB has (reference for what to replicate/improve)
