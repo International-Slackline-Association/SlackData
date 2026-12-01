@@ -10,7 +10,7 @@ Current state: FastAPI + SQLModel + SQLite backend, plus a React/TypeScript/Vite
 
 **Stack:** Python ≥3.10 backend (FastAPI, SQLModel, SQLite) + React/TypeScript/Vite frontend (in progress).
 
-**Docs layout:** the repo root holds only `README.md`, [ARCHITECTURE.md](../ARCHITECTURE.md) (the system overview and the index of every document), and `MANUFACTURER_API.md`, a stub pointing to `docs/MANUFACTURER_API.md`, kept because brands were sent links to the old path. Do not delete it or put content in it. Everything else is under `docs/`: `docs/live-editing/` (the live-editing plan and phases), `docs/plans/` (earlier plans), `docs/research/` (data research passes), and DESIGN / PLAN / BACKLOG / DEPLOY / MANUFACTURER_API / SAFETY_AND_ACCURACY at `docs/` top level. A new doc goes in the matching folder and gets a row in ARCHITECTURE.md § 10, not a file at the root.
+**Docs layout:** the repo root holds only `README.md` and [ARCHITECTURE.md](../ARCHITECTURE.md) (the system overview and the index of every document). Everything else is under `docs/`: `docs/live-editing/` (the live-editing plan and phases), `docs/plans/` (earlier plans), `docs/research/` (data research passes), and DESIGN / PLAN / BACKLOG / DEPLOY / MANUFACTURER_API / SAFETY_AND_ACCURACY at `docs/` top level. A new doc goes in the matching folder and gets a row in ARCHITECTURE.md § 10, not a file at the root.
 
 ## Product Vision
 
