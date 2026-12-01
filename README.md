@@ -6,6 +6,9 @@ SlackData is open source, with an open API to allow other tools to use the datab
 
 **Stack:** Python / FastAPI / SQLModel / SQLite backend + React / TypeScript / Vite frontend.
 
+**How it fits together, and an index of every document:** [ARCHITECTURE.md](ARCHITECTURE.md).
+The rest of the docs live in [docs/](docs/).
+
 ---
 
 ## Quick start (full local stack)
