@@ -1,6 +1,6 @@
 """
-Manufacturers editing their own gear — phase 5 (LIVE_EDITING_PHASE_5.md),
-since phase 6 beside everyone else (LIVE_EDITING_PHASE_6.md).
+Manufacturers editing their own gear — phase 5 (docs/live-editing/PHASE_5.md),
+since phase 6 beside everyone else (docs/live-editing/PHASE_6.md).
 
 A person with brand links (`Person.brands`) manages the products whose maker
 is one of their brands, and those brands' own entries. What must hold:

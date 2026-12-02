@@ -158,7 +158,7 @@ describe('Manufacturers page', () => {
   // ── Brand detail: gear sections ───────────────────────────────────────────
   //
   // The brand page groups the inventory into one section per gear type. Two
-  // rules live here (DESIGN.md § Detail page gear sections): items are
+  // rules live here (docs/DESIGN.md § Detail page gear sections): items are
   // alphabetical, and each section header collapses its grid. The grouping and
   // sorting arithmetic is unit-tested in tests/unit/brandSections.test.ts —
   // these pin the rendered DOM and the interaction.
@@ -345,7 +345,7 @@ describe('Manufacturers page', () => {
 
       if (!withCountry) {
         // No brand has country populated in this dataset — nothing to filter.
-        // This is the expected state today per CLAUDE.md; assert the group
+        // This is the expected state today per .claude/CLAUDE.md; assert the group
         // is absent rather than silently passing a no-op assertion.
         cy.get('[data-cy="filter-group"][data-group="country"]').should('not.exist')
         return
@@ -566,7 +566,7 @@ describe('Manufacturers page', () => {
 
   // ── Manufacturer logo ─────────────────────────────────────────────────────
   //
-  // The manufacturer card reuses the gear card's shell (DESIGN.md → Manufacturers
+  // The manufacturer card reuses the gear card's shell (docs/DESIGN.md → Manufacturers
   // Page), so it has the same fixed-height image area. Logos are vendored under
   // public/manufacturer-images/ and keyed by our CANONICAL brand slug; the
   // manifest (src/data/manufacturerImages.json) is the source of truth for which

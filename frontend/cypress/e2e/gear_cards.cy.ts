@@ -8,7 +8,7 @@ before(() => {
   loadImageManifest()
 })
 
-// Tests the visual anatomy of a gear card against the DESIGN.md spec.
+// Tests the visual anatomy of a gear card against the docs/DESIGN.md spec.
 // Runs for every gear type using real backend data to pick representative items.
 
 GEAR_TYPES.forEach(({ slug, apiPath, label, hasISA }) => {
@@ -584,7 +584,7 @@ GEAR_TYPES.forEach(({ slug, apiPath, label }) => {
 })
 
 // ── Card image fit ────────────────────────────────────────────────────────────
-// DESIGN.md § Gear Card Anatomy → Image area. Nothing is ever cropped: the photo
+// docs/DESIGN.md § Gear Card Anatomy → Image area. Nothing is ever cropped: the photo
 // is fitted inside the band, and since every shot in the library is narrower
 // (0.67–1.54 w/h) than the ~1.9 band, that always lands as a fit by HEIGHT with
 // bars left and right. The bars are filled by a blurred copy of the same file,
@@ -766,7 +766,7 @@ GEAR_TYPES.forEach(({ slug, apiPath, label }) => {
 })
 
 // ── Whole-card link ───────────────────────────────────────────────────────────
-// DESIGN.md § Gear Card Anatomy → "The whole card is the link": everything on a
+// docs/DESIGN.md § Gear Card Anatomy → "The whole card is the link": everything on a
 // card that is not one of its own controls navigates to the detail page. Only
 // the product name used to, which is a ~150px target inside a ~300x340px object
 // that already reads as pressable.

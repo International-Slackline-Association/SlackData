@@ -8,7 +8,7 @@ the client id onto one of our brands and holds the secret it must match.
 
 Until 2026-10 the credential was a Cognito app client in SlackData's own user
 pool, exchanged for a token at Cognito's `/oauth2/token`. That pool is gone
-(LIVE_EDITING_PLAN.md D62): SlackData keeps nothing in Cognito but the app
+(docs/live-editing/PLAN.md D62): SlackData keeps nothing in Cognito but the app
 client the ISA made for it. The three credentials issued before then were
 imported here under their existing client id and secret (D63), so no brand was
 issued a new one.

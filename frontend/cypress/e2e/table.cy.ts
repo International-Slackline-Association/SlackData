@@ -1,7 +1,7 @@
 import { GEAR_TYPES } from '../support/gear_types'
 import { listingUnits } from '../support/listing'
 
-// Table view — the listing's third mode (DESIGN.md § Table View).
+// Table view — the listing's third mode (docs/DESIGN.md § Table View).
 //
 // What it is for: ranking a whole gear type on one spec and reading the numbers
 // next to each other. So the assertions that matter are about COLUMNS (the full

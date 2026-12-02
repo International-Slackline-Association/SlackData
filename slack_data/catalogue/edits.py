@@ -1,5 +1,5 @@
 """
-Live edits to the catalogue — phase 3 (LIVE_EDITING_PHASE_3.md § 5).
+Live edits to the catalogue — phase 3 (docs/live-editing/PHASE_3.md § 5).
 
 Every operation here reads the store, builds the new documents, and hands
 them to `commit_catalogue_change` with the change log records, so the edit and
@@ -253,7 +253,7 @@ def canonical(collection: str, entry: dict, brands: set[str]) -> dict:
 
 
 # A leash's `ring_options` names leash rings by id: the one link from one gear
-# type to another (LEASHES_REVIEW.md § Q2). The catalogue build refuses a leash
+# type to another (docs/research/LEASHES_REVIEW.md § Q2). The catalogue build refuses a leash
 # whose ring is not listed (`load_gear.check_ring_options`), so an edit naming
 # one must be refused here, before it is stored: a build that fails keeps the
 # site on its previous catalogue, and every later edit with it.

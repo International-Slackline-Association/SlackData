@@ -84,7 +84,7 @@ dependency-ordered waterfall the browser cannot fully parallelise.
 
 **The backend is not the bottleneck.** A full 100-item page is 28–37 ms (`/webbing` 33 ms,
 `/weblock` 37 ms, `/starterkit` 28 ms), `/isawarning` 21 ms, `/fx/rates` 4 ms. Also note:
-`SQL_ECHO` already defaults to **false** in `slack_data/database.py` — CLAUDE.md's claim that the
+`SQL_ECHO` already defaults to **false** in `slack_data/database.py` — .claude/CLAUDE.md's claim that the
 engine is created with `echo=True` is stale, and the 656 log lines in the "Start the API" step are
 the loaders' own output, not SQL.
 
@@ -290,8 +290,8 @@ than it saves. Wait on a condition, or fix the assertion.
 documented. A shard that needs longer is a symptom to diagnose (a cold static server, a shard
 running two heavy specs back to back), not a number to increase.
 
-**Do not stub the backend to make tests fast.** The premise of this suite — stated in CLAUDE.md, in
-PLAN.md and in the CI file's own header — is *no mocks, against both real servers*. The one
+**Do not stub the backend to make tests fast.** The premise of this suite — stated in .claude/CLAUDE.md, in
+docs/PLAN.md and in the CI file's own header — is *no mocks, against both real servers*. The one
 sanctioned stub is `/fx/rates` in `currency.cy.ts`, and only because exchange rates move daily; the
 spec says so in a comment. Replacing real catalogue data with fixtures would make the suite fast and
 hollow: it would stop catching seed drift, loader breakage and `Public`-schema changes, which are
@@ -326,7 +326,7 @@ explicitly per-shard so it stays true if the job layout changes.
 not the code under test — the worst possible failure mode, because it looks like success. Build per
 run (it takes 1.7 s) or hand it over as an artifact from the *same* run's `frontend` job.
 
-**Do not drop the real-data pass when moving assertions into component tests.** CLAUDE.md's
+**Do not drop the real-data pass when moving assertions into component tests.** .claude/CLAUDE.md's
 frontend↔backend contract rule ("the canonical source is the Python model files") is *enforced* by
 the tests that read live API rows. A `SpecTable` component test with a hand-written fixture will keep
 passing forever after someone renames a model field. Every gear type keeps at least one e2e test that
@@ -480,7 +480,7 @@ xvfb-run -a npx cypress run --spec cypress/e2e/<spec>.cy.ts
 
 `npx cypress verify` is the quick diagnostic — it reports the smoke test timing out rather than
 failing silently. CI needs none of this: `ubuntu-latest` sets no `DISPLAY`, so Cypress starts Xvfb
-itself. Now recorded in PLAN.md § Running things.
+itself. Now recorded in docs/PLAN.md § Running things.
 
 ### 5.7 Repacked from CI, by a script (2026-10-22)
 

@@ -1,7 +1,7 @@
 # Connectors — candidate review (research pass, 2026-10-11)
 
 Candidates for the new `Connector` gear type. The decisions they are measured against are in
-BACKLOG.md § "Connectors as a gear type". **Nothing here is in a seed yet.** Tick a row to accept
+docs/BACKLOG.md § "Connectors as a gear type". **Nothing here is in a seed yet.** Tick a row to accept
 it, strike it to reject it, and answer the open questions first, because several of them remove
 whole blocks of rows at once.
 
@@ -56,7 +56,7 @@ the shop's own currency, as listed on 2026-10-11 unless marked historic.
 |---|---|---|---|---|---|---|---|---|---|---|---|---|
 | [ ] | Slacktivity | KingPin | Shackle | push pin | Aluminum (7075, hot forged) + 17-4PH pin | 48 / 28 / – | 26 | 11.2 | 107 g | €40.00 | yes | [page](https://slacktivity.com/shop/kingpin-aluminium-shackle/). EN362:2005 M-type and ISA:52. Matches `approved_gear_27`. ISA warning #65 (first-batch pins) |
 | [ ] | Balance Community | Slackle | Shackle | push pin | Aluminum (7075-T6, CNC) + 17-4PH pin | 60 / 30 / – | 26.2 | 12 | 128 g | US$45 | yes (pre-order) | [page](https://www.balancecommunity.com/products/slackle). WLL 12 kN. Pin parking spot. No standard named |
-| [ ] | Cong Gear | Falcon (隼) | Shackle | push pin | Aluminum (alloy not stated) | 60 / – / – | 26 | – | 144 g | – | yes | Facebook post only (BACKLOG.md). WLL 8 kN. Six photos held |
+| [ ] | Cong Gear | Falcon (隼) | Shackle | push pin | Aluminum (alloy not stated) | 60 / – / – | 26 | – | 144 g | – | yes | Facebook post only (docs/BACKLOG.md). WLL 8 kN. Six photos held |
 | [ ] | Landcruising | AirBow | Shackle | push pin | Aluminum ("aircraft aluminium", machined) + 17-4PH pin | 70 / 38 / – | 25.5 | 11.2 | 120 g | – | no (historic, answer 8) | [Landcruising's archived shop page](https://web.archive.org/web/20161009010520/http://www.landcruising-slacklines.de:80/en/shop/6-/38-/491-landcruising-airbow) and the operator's photos of the production shackle: engraved MBS 70 kN along, 38 kN across, WLL 8 kN, serial-numbered, "not certified as P.P.E.", made in Germany. The 2015 prototype promo ([Chocoslack, 2015-04-20](https://web.archive.org/web/20190107043141/http://www.chocoslack.com/en/2015/04/20/new-generation-schakle-by-landcruising/)) stated 68.9 / 34.4 kN, WLL 10 kN. Also shown as a combo with the Lynx 4 (320 g together) and with a Lockman XL prototype |
 | [ ] | Balance Community | BC Shackle SS | Shackle | screw pin (captive) | Stainless Steel (316, drop forged) | 60 / – / – | 27 | 11.2 | 178 g | US$15 | yes | [page](https://www.balancecommunity.com/products/bc-shackle-ss). WLL 12 kN. The "BC Shackle" in BC's starter kit |
 | [x] | Van Beest (seller: Balance Community) | Van Beest 7/16-inch Screw-Pin Shackle | Shackle | screw pin | Steel (Grade 6, hot-dip galvanized, drop forged) | 80 / – / – | 19 | 13 | 190 g | US$15 | yes | [page](https://www.balancecommunity.com/products/van-beest-7-16-inch-screw-pin-shackle). WLL 13 kN. EN 13889 + US Fed. Spec. RR-C-271. Filed under Van Beest with BC as seller (answer 9) |

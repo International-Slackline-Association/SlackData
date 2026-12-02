@@ -1,5 +1,5 @@
 """
-What a media file may be, decided from its bytes (LIVE_EDITING_PHASE_4.md § 3,
+What a media file may be, decided from its bytes (docs/live-editing/PHASE_4.md § 3,
 hazard 3).
 
 Media is served from the site's own origin (`slackdata.org/media/…`, D48), so a

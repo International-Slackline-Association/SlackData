@@ -1,5 +1,5 @@
 // Safety disclaimer + data-accuracy note — the two standing notices required
-// before launch (DESIGN.md § Safety & Data Notices).
+// before launch (docs/DESIGN.md § Safety & Data Notices).
 //
 // The point of these tests is not that some text exists somewhere. It is that
 // the notices are UNAVOIDABLE and CONSISTENT:
@@ -14,7 +14,7 @@
 const SLUG = 'webbings'
 const API = 'webbing'
 
-// The copy lives in SAFETY_AND_ACCURACY.md and is mirrored by the components.
+// The copy lives in docs/SAFETY_AND_ACCURACY.md and is mirrored by the components.
 // Asserted as substrings so wording tweaks don't fail on punctuation, but the
 // load-bearing clause of each notice is pinned.
 const SAFETY_LEAD = 'Check manufacturer specifications before you rig'

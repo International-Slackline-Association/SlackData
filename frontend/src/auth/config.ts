@@ -1,7 +1,7 @@
 // Sign-in configuration, and the checks that decide whether the OIDC library
 // has to load at all. Deliberately free of react-oidc-context / oidc-client-ts:
 // this module is in the chunk every visitor downloads, and the library is not
-// (LIVE_EDITING_PLAN.md D41 — sign-in loads on demand).
+// (docs/live-editing/PLAN.md D41 — sign-in loads on demand).
 //
 // People sign in through the ISA's shared pool, `isa-users`, with SlackData's
 // own app client in it (D61). There is no SlackData user pool (D62).

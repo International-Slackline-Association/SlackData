@@ -1,5 +1,5 @@
 """
-People and the change log, over HTTP (LIVE_EDITING_PLAN.md phase 1).
+People and the change log, over HTTP (docs/live-editing/PLAN.md phase 1).
 
 | route | who | what |
 |---|---|---|
@@ -17,7 +17,7 @@ to the people and change log stores, so it works on the live site, where the
 catalogue is read-only. It is in `WRITABLE_ROUTERS` for that reason.
 
 **The notice.** The ISA agreed to names being public on condition that people
-are told when they first sign in (LIVE_EDITING_PHASE_0.md § 1). The frontend
+are told when they first sign in (docs/live-editing/PHASE_0.md § 1). The frontend
 shows it until `notice_seen_at` is set. It informs; since phase 6 the edit
 routes refuse a save until it is acknowledged (P6-B), so nobody's name is
 published with a change before they were told it would be.

@@ -1,4 +1,4 @@
-// Manufacturer accounts — live editing phase 5 (LIVE_EDITING_PHASE_5.md).
+// Manufacturer accounts — live editing phase 5 (docs/live-editing/PHASE_5.md).
 //
 // End to end against the real API in store mode: a person asks to represent a
 // brand, an admin approves, and the person then edits that brand's gear as its

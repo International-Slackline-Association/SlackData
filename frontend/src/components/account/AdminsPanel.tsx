@@ -1,7 +1,7 @@
 // Who the admins are, and granting or revoking the role — on the admin page.
 //
 // Every grant and revocation is a logged change, public in the change log
-// (LIVE_EDITING_PLAN.md D7). The person must have signed in to SlackData once,
+// (docs/live-editing/PLAN.md D7). The person must have signed in to SlackData once,
 // so that the API knows their account; granting by email counts only a
 // verified address. The API refuses to revoke the last admin.
 

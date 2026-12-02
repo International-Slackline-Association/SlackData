@@ -1,4 +1,4 @@
-// The notice the ISA made its condition for showing names (LIVE_EDITING_PHASE_0.md
+// The notice the ISA made its condition for showing names (docs/live-editing/PHASE_0.md
 // § 1): people are told, at their first sign-in, that their full name is shown
 // publicly with every change they make. Shown until acknowledged — then
 // `notice_seen_at` is set on the server and it never appears again.

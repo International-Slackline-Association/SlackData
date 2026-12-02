@@ -4,7 +4,7 @@
 // (components/gear/StretchChart.tsx); a later chart should extend this rather
 // than fork it. The geometry lives in utils/chart.ts, where it is unit-tested.
 //
-// Rules baked in here, from DESIGN.md § Compare View:
+// Rules baked in here, from docs/DESIGN.md § Compare View:
 //   - straight segments between MEASURED points — never a spline, which would
 //     invent readings nobody took
 //   - a marker on every measured point, ringed in the surface colour so

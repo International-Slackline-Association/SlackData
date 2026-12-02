@@ -1,5 +1,5 @@
 // ISA certificates and warnings, for admins — live editing phase 7
-// (LIVE_EDITING_PHASE_7.md).
+// (docs/live-editing/PHASE_7.md).
 //
 // End to end against the real API in store mode: an admin records a warning
 // the ISA has not listed yet, matches it to a product picked from the

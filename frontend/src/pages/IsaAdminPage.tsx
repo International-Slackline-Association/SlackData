@@ -1,5 +1,5 @@
 // ISA certificates and warnings, for admins — live editing phase 7
-// (LIVE_EDITING_PHASE_7.md, P7-A to P7-D).
+// (docs/live-editing/PHASE_7.md, P7-A to P7-D).
 //
 // One queue per list, unmatched first: correct what the ISA's capture got
 // wrong, match an entry to our products (picked from the catalogue, so the

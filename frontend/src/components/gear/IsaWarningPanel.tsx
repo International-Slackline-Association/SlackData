@@ -1,4 +1,4 @@
-// The ISA warning(s) against one gear item, in full — DESIGN.md § ISA Warnings.
+// The ISA warning(s) against one gear item, in full — docs/DESIGN.md § ISA Warnings.
 //
 // The card bubble says a warning exists; this says what it is. An entry carries
 // what failed, what the ISA says to do about it, when it was published, whether

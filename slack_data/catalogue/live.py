@@ -1,6 +1,6 @@
 """
 The catalogue the site reads in store mode: built from the store, rebuilt when
-the store's version moves (LIVE_EDITING_PLAN.md § 5.2, D25, D30).
+the store's version moves (docs/live-editing/PLAN.md § 5.2, D25, D30).
 
 Every request asks the store for its version — one small `GetItem` — and only
 when it differs from the version this process built from does it read

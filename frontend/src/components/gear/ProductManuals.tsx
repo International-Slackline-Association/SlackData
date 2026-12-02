@@ -1,5 +1,5 @@
 // "Manuals & documents" — the PDFs a manufacturer publishes about a product:
-// user manuals, datasheets, product archives. DESIGN.md § Manuals & documents.
+// user manuals, datasheets, product archives. docs/DESIGN.md § Manuals & documents.
 //
 // Two things at once, and both are load-bearing:
 //

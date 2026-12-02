@@ -3,7 +3,7 @@ import { listingUnits } from '../support/listing'
 
 // ISA gear warnings — the recall/warning/notice bubble on cards and the
 // severity-coloured banner on the item page.
-// Reference: DESIGN.md § ISA Warnings + § Gear Card Anatomy (top-right stack).
+// Reference: docs/DESIGN.md § ISA Warnings + § Gear Card Anatomy (top-right stack).
 //
 // What these tests are actually defending:
 //   1. The DATA arrives. `isa_warning` was a declared-but-never-populated field
@@ -20,7 +20,7 @@ import { listingUnits } from '../support/listing'
 const WARNING_TYPES = GEAR_TYPES.filter(t => t.hasISAWarning)
 const NO_WARNING_TYPES = GEAR_TYPES.filter(t => !t.hasISAWarning)
 
-// DESIGN.md § ISA Warnings. Asserted as computed rgb().
+// docs/DESIGN.md § ISA Warnings. Asserted as computed rgb().
 const BUBBLE_STYLE: Record<string, { bg: string; fg: string }> = {
   Recall:  { bg: 'rgb(220, 38, 38)',    fg: 'rgb(255, 255, 255)' },
   Warning: { bg: 'rgb(251, 191, 36)',   fg: 'rgb(31, 41, 55)'    },
@@ -217,7 +217,7 @@ describe('ISA warning bubble — gear cards', () => {
           .contains('[data-cy="gear-card-name"]', both.name as string)
           .closest('[data-cy="gear-card"]')
           .within(() => {
-            // The stamp holds the corner (DESIGN.md § Gear Card Anatomy); the
+            // The stamp holds the corner (docs/DESIGN.md § Gear Card Anatomy); the
             // warning heads the column beside it, above the class letter.
             cy.get('[data-cy="isa-approved-badge"]').then(($stamp) => {
               cy.get('[data-cy="isa-warning-badge"]').then(($badge) => {
@@ -350,7 +350,7 @@ describe('ISA warning banner — item page', () => {
       })
 
       it('keeps the banner between the name and the certification block', () => {
-        // The order asserted in DESIGN.md § Gear Detail Page: a safety warning
+        // The order asserted in docs/DESIGN.md § Gear Detail Page: a safety warning
         // sits next to the product name, never under the spec grid.
         cy.fetchAllItems(apiPath).then((all) => {
           const warned = (all as Item[]).find(i => i.isa_warning != null)

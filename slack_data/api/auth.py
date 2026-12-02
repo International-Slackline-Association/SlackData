@@ -5,7 +5,7 @@ Authentication — people through their ISA account, brands through an API key.
 `require_admin`, so an unauthenticated request is rejected before a handler
 runs, whatever the SPA does or doesn't render.
 
-## People: the ISA account (LIVE_EDITING_PLAN.md § 4.2)
+## People: the ISA account (docs/live-editing/PLAN.md § 4.2)
 
 SlackData has no user pool of its own (D62). People sign in through the ISA's
 shared pool, `isa-users`, with SlackData's own app client in it (D61), exactly

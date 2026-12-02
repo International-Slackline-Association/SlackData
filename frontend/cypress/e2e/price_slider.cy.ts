@@ -1,6 +1,6 @@
 import { GEAR_TYPES } from '../support/gear_types'
 
-// Price slider precision and reachability — DESIGN.md § Left Filter Sidebar
+// Price slider precision and reachability — docs/DESIGN.md § Left Filter Sidebar
 // (price is the first group after the ISA groups, and first on uncertifiable types).
 //
 // Two contracts live here, and both were once broken:

@@ -429,7 +429,7 @@ GEAR_TYPES.forEach(({ slug, apiPath, label, hasISAWarning, specFields }) => {
       })
 
       // The band follows the same rule as the listing cards — fit by height,
-      // blurred copy behind the leftover width (DESIGN.md § Gear Card Anatomy →
+      // blurred copy behind the leftover width (docs/DESIGN.md § Gear Card Anatomy →
       // Image area, § Gear Detail Page). It is the same component, so this is a
       // wiring check that the detail band didn't grow its own treatment, not a
       // second copy of the spec — gear_cards.cy.ts owns the full geometry.

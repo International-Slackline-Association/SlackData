@@ -1,4 +1,4 @@
-// The data-accuracy note. Source text: SAFETY_AND_ACCURACY.md §B1.
+// The data-accuracy note. Source text: docs/SAFETY_AND_ACCURACY.md §B1.
 //
 // Site footer only. It used to ALSO sit inline on the listing toolbar, next to
 // the item count, on the reasoning that the moment a visitor reads how much data

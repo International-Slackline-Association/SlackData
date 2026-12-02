@@ -3,7 +3,7 @@
 // One currency is chosen per viewer and every price obeys it — cards, detail,
 // compare, the price filter, the price sort. The catalogue itself is untouched:
 // each item keeps the price and currency it is sold in, and conversion happens
-// here, on read. See DESIGN.md § Currency & Prices.
+// here, on read. See docs/DESIGN.md § Currency & Prices.
 //
 // Precedence (highest first): explicit choice in localStorage → ?cur= in the
 // URL → detected → USD. The explicit choice wins because someone who has picked

@@ -28,7 +28,7 @@ import type { Photo } from '@/utils/images'
 // undiscoverable, and an opacity-0 element is un-clickable in Cypress without
 // force: true, which would make the carousel tests weaker than the feature.
 // Sized for a thumb (36px) rather than a mouse pointer — see the touch-target
-// pass in DESIGN.md § Responsive & Mobile.
+// pass in docs/DESIGN.md § Responsive & Mobile.
 const arrowBtn =
   'absolute top-1/2 z-10 flex h-9 w-9 -translate-y-1/2 items-center justify-center rounded-full ' +
   'bg-white/70 text-base leading-none text-gray-500 shadow-sm transition-colors ' +

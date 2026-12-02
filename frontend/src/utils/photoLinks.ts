@@ -1,5 +1,5 @@
 // Photo links a manufacturer sends with an update (`image_urls`, see
-// MANUFACTURER_API_PLAN.md § Step 4). The API stores them and fetches nothing;
+// docs/plans/MANUFACTURER_API_PLAN.md § Step 4). The API stores them and fetches nothing;
 // an admin opens each one and adds the photo on the item's page, through
 // Photos and manuals (live editing phase 4). Nothing downloads them for us.
 

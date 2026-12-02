@@ -10,7 +10,7 @@
 // own `name` and can't drift from what the directory counted. The grouping and
 // its A→Z ordering live in utils/brandSections.ts, where they are unit-tested.
 //
-// Each section header is a collapse toggle (DESIGN.md § Detail page gear
+// Each section header is a collapse toggle (docs/DESIGN.md § Detail page gear
 // sections). Collapse state is transient component state — a reading aid for a
 // long catalogue, not something worth putting in the URL.
 //
@@ -140,7 +140,7 @@ export default function BrandDetailPage() {
 
       {/* Contact email — detail page only, never the 76-card directory grid.
           One address per page is a contact link; seventy-six in one document is
-          a harvest. See DESIGN.md § Manufacturers Page → Contact email. */}
+          a harvest. See docs/DESIGN.md § Manufacturers Page → Contact email. */}
       {brand.contact_email ? (
         <a
           data-cy="brand-detail-email"

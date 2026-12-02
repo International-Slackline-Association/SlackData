@@ -6,6 +6,9 @@ SlackData is open source, with an open API to allow other tools to use the datab
 
 **Stack:** Python / FastAPI / SQLModel / SQLite backend + React / TypeScript / Vite frontend.
 
+**How it fits together, and an index of every document:** [ARCHITECTURE.md](ARCHITECTURE.md).
+The rest of the docs live in [docs/](docs/).
+
 ---
 
 ## Quick start (full local stack)
@@ -58,7 +61,7 @@ A React + TypeScript + Vite app, built TDD against a red-first Cypress E2E suite
 real backend. Nav, gear listing, and cards are in place; filters, detail, compare, and manufacturers
 are in progress.
 
-**Build status and the phase-by-phase roadmap live in [PLAN.md](PLAN.md); the visual/UX spec is in [DESIGN.md](DESIGN.md).**
+**Build status and the phase-by-phase roadmap live in [docs/PLAN.md](docs/PLAN.md); the visual/UX spec is in [docs/DESIGN.md](docs/DESIGN.md).**
 
 ### Setup
 

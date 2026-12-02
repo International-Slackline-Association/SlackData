@@ -33,7 +33,7 @@ export interface GearBase {
   brand_name: string
   // The brands that SELL this product without making it — `brand_name` is only
   // ever the maker. Names, resolved to the catalogue's own spelling at seed
-  // time. null when none are recorded. See CLAUDE.md § Co-listings.
+  // time. null when none are recorded. See .claude/CLAUDE.md § Co-listings.
   gear_sellers: string[] | null
   // The maker's own statement that this is not for highlining — researched from
   // their product page, never computed from breaking strength. true = they say
@@ -169,7 +169,7 @@ export interface RingOption {
 }
 
 // One row per LENGTH a maker sells; the lengths of one leash share
-// `product_group` (LEASHES_REVIEW.md § Q4). Leashes carry no
+// `product_group` (docs/research/LEASHES_REVIEW.md § Q4). Leashes carry no
 // manufacturer_not_for_highline field (§ Q9).
 export interface Leash
   extends Omit<GearBase, 'manufacturer_not_for_highline' | 'manufacturer_not_for_highline_source'> {

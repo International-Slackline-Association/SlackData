@@ -1,5 +1,5 @@
 // Unit tests for manufacturer-name → brand-page link resolution —
-// `npm run test:unit`. See DESIGN.md § Manufacturer names are links.
+// `npm run test:unit`. See docs/DESIGN.md § Manufacturer names are links.
 //
 // The reason this is a module rather than three inline lookups: gear items
 // carry `brand_name`, not `brand_id` (the *Public schemas don't declare the
@@ -55,7 +55,7 @@ describe('brandHref', () => {
     assert.equal(brandHref(index, '  Slack Inov '), '/manufacturers/12')
   })
 
-  // Case 1 in DESIGN.md: on /manufacturers/12 every card says "Slack Inov",
+  // Case 1 in docs/DESIGN.md: on /manufacturers/12 every card says "Slack Inov",
   // and a link back to the page you are reading is noise.
   test('suppresses the self-link when already on that brand\'s page', () => {
     assert.equal(brandHref(index, 'Slack Inov', 12), null)

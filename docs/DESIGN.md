@@ -274,7 +274,7 @@ It is a multi-select pill group (`data-group="brand"`, URL key `?brand=`), with 
 its own:
 
 - **A pill matches the makers *and* the sellers.** `Brand.id` on a gear row says who *makes* the
-  thing; the item's own `gear_sellers` list says who else *sells* it (see CLAUDE.md § Co-listings). Spider
+  thing; the item's own `gear_sellers` list says who else *sells* it (see .claude/CLAUDE.md § Co-listings). Spider
   Slacklines and Slack Inov co-list most of each other's range, so a "Brand" filter that only read
   the maker would answer a question nobody asked — the shopper wants what they can buy from that
   brand, not what came out of its own loom. So the values compared are the item's **maker plus
@@ -301,7 +301,7 @@ its own:
   you cannot undo. Every other pill group is under 10 options and renders exactly as before.
 
 The detail page renders the other half of this — see § Also sold by. Nothing about a seller listing
-appears on the **card** (see BACKLOG.md): the card shows the maker, because the specs are the
+appears on the **card** (see docs/BACKLOG.md): the card shows the maker, because the specs are the
 maker's.
 
 This group is no longer a maker filter in practice. Slack Inov and Spider Slacklines co-list each
@@ -674,7 +674,7 @@ The class is **not a sidebar filter** — it is an attribute of certification ra
 
 **ISA stamp** (certified items only) — the ISA Approved stamp (112px) sits in the **header row, to the right of** the brand / name / class letter / price block, top-aligned, and **links to the ISA's [approved-gear list](https://data.slacklineinternational.org/safety/isa-approved-gear/)** in a new tab (`data-cy="isa-stamp-link"`). The ISA's list is a single embedded app with no per-certificate page we can address, so every stamp links to the list itself; its label names the primary certificate (`isa_certificate` — the plain Webbing certificate where there is one, else the Sewn Loop one). **The certificate details are not repeated on the page** (certificate no., lab, test date, …): they are the ISA's record, one click away. `/isacertification` still serves them; the frontend no longer fetches it.
 
-**ISA Certification block** (where applicable, before the spec table) — if `isa_certified` is true, a short gray note (`data-cy="isa-certification-note"`, copy in [SAFETY_AND_ACCURACY.md §C](SAFETY_AND_ACCURACY.md)): "Certified to an ISA gear standard." plus two teal links — the ISA's [gear standards page](https://www.slacklineinternational.org/isa-gear-standards/) (new tab) and `/safety#isa-certification`. Certified items only. If false, show a small **red** text line "Not ISA Certified" (`text-sm font-medium text-red-600`) — the same red as the card's pill, as text rather than a pill: it is a plain statement in a block of text, not a second badge beside the name. Red because a certifiable item the ISA has not approved is something a buyer should notice, not skim past. Kits and tree protectors have no `isa_certified` field — omit this block entirely.
+**ISA Certification block** (where applicable, before the spec table) — if `isa_certified` is true, a short gray note (`data-cy="isa-certification-note"`, copy in [docs/SAFETY_AND_ACCURACY.md §C](SAFETY_AND_ACCURACY.md)): "Certified to an ISA gear standard." plus two teal links — the ISA's [gear standards page](https://www.slacklineinternational.org/isa-gear-standards/) (new tab) and `/safety#isa-certification`. Certified items only. If false, show a small **red** text line "Not ISA Certified" (`text-sm font-medium text-red-600`) — the same red as the card's pill, as text rather than a pill: it is a plain statement in a block of text, not a second badge beside the name. Red because a certifiable item the ISA has not approved is something a buyer should notice, not skim past. Kits and tree protectors have no `isa_certified` field — omit this block entirely.
 
 **Manufacturer states not for highlining** (`data-cy="manufacturer-not-for-highline"`) — its own line **directly under the ISA Certification block**, only when `manufacturer_not_for_highline === true`, linked (new tab) to `manufacturer_not_for_highline_source`. It is the maker's own statement, researched from their product page, so it is worded as theirs. `false` (marketed for highlining) and `null` (not yet checked, or the page is silent) render nothing. The field is on all eight types, so on kits and tree protectors — which have no certification block — the line sits where that block would be. **Never on the card.**
 
@@ -715,7 +715,7 @@ If the detail fetch fails, the banner falls back to the severity word alone — 
 
 One product can be sold by shops other than the one that makes it — Slack Inov and Spider Slacklines
 co-list each other's whole range, each on their own site. The catalogue holds that as a list of
-seller brand names on the gear row itself (`gear_sellers`, CLAUDE.md § Co-listings), never as a
+seller brand names on the gear row itself (`gear_sellers`, .claude/CLAUDE.md § Co-listings), never as a
 second product, and this block is the only place a reader sees it.
 
 In the detail page's **right column**, directly under the price and above the ISA certification block
@@ -747,13 +747,13 @@ rather than a filter applied in the component.
 co-listing at all, and a bare heading with nothing under it reads as a failed fetch. The names arrive
 with the item itself, so there is no second request that can fail here.
 
-Nothing about a co-listing appears on the **card** yet — see BACKLOG.md; the card shows the maker,
+Nothing about a co-listing appears on the **card** yet — see docs/BACKLOG.md; the card shows the maker,
 because the specs are the maker's.
 
 ### Product groups
 
 Some products are stated more than once, and each statement keeps its own row: its own specs, price
-and link. Rows for one product share a `product_group` (on every gear type; CLAUDE.md § Connectors).
+and link. Rows for one product share a `product_group` (on every gear type; .claude/CLAUDE.md § Connectors).
 There are two kinds, and the UI tells them apart by gear type.
 
 - **One generic part, several shops** (connectors). An 8 mm stainless D shackle from Slacktivity,
@@ -847,7 +847,7 @@ It is rendered by `GearDetailPage`, **not** by the shared `GearDetailBody` — f
 safety callout is (§ Detailed View): the body is reused once per item in the listing's Detailed view,
 and an embedded PDF viewer per row there would be absurd.
 
-**Data on the item, like its photos** (live editing phase 4, LIVE_EDITING_PHASE_4.md). An item's
+**Data on the item, like its photos** (live editing phase 4, docs/live-editing/PHASE_4.md). An item's
 documents are its entry's `manuals` list, `[{id, file, title}]`, each `file` a key in the media store
 served at `/media/<key>`; the site learns them from `GET /media/manifest`, fetched once per page
 load (`utils/mediaStore.ts`). So a document added on the site shows on the next page load, with no
@@ -1473,7 +1473,7 @@ that left it engaged could still land on an empty grid.
 ## Safety & Data Notices
 
 Two standing notices, required before launch and live since it. The
-**copy is not owned by the frontend** — [SAFETY_AND_ACCURACY.md](SAFETY_AND_ACCURACY.md) is the source
+**copy is not owned by the frontend** — [docs/SAFETY_AND_ACCURACY.md](SAFETY_AND_ACCURACY.md) is the source
 text, reviewed and approved by the ISA because it is published under their name. Change the wording
 there first, then mirror it into the components.
 
@@ -1483,7 +1483,7 @@ so the wording physically cannot drift between surfaces (same reasoning as `Hist
 | Notice | Component | Placements |
 |---|---|---|
 | Safety disclaimer | `layout/SafetyNotice.tsx` | site footer (`variant="footer"`), gear detail page (`variant="callout"`) |
-| Data-accuracy note | `layout/DataAccuracyNote.tsx` | site footer only (it used to be repeated on the listing toolbar; see SAFETY_AND_ACCURACY.md §B1) |
+| Data-accuracy note | `layout/DataAccuracyNote.tsx` | site footer only (it used to be repeated on the listing toolbar; see docs/SAFETY_AND_ACCURACY.md §B1) |
 
 - **Neither notice is dismissible.** A notice with a close button is one most readers have already
   closed by the time it matters. There is no "don't show again" and no local-storage state.
@@ -1516,7 +1516,7 @@ also turns off its fragment handling. Sections carry `scroll-mt` of the header h
 sticky nav doesn't cover the heading.
 
 > **Where certification comes from:** `isa_certified` is set only from the ISA's own approved-gear
-> list (`isa_certified.json`, CLAUDE.md § ISA certifications), never from our seeds. So "not
+> list (`isa_certified.json`, .claude/CLAUDE.md § ISA certifications), never from our seeds. So "not
 > certified" now means "not on the ISA's list" — which is the ISA's statement, not a gap in ours. A
 > three-state field was considered and rejected ([PR #83](https://github.com/International-Slackline-Association/SlackData/pull/83), plan § Decisions): anything
 > the list does not match reads **Not ISA Certified**. Only webbing / weblock / roller / leash ring /
@@ -1532,7 +1532,7 @@ sticky nav doesn't cover the heading.
 
 The catalogue is community data, and the fastest way for it to rot is for a reader to spot a wrong
 number and have nowhere to put it. This is that place. It is a **suggestion box, not an editor** —
-nothing a visitor submits changes the site. See [SUBMISSIONS_PLAN.md](SUBMISSIONS_PLAN.md).
+nothing a visitor submits changes the site. See [docs/plans/SUBMISSIONS_PLAN.md](plans/SUBMISSIONS_PLAN.md).
 
 ### Entry points
 
@@ -1592,7 +1592,7 @@ punishment for that.
 ## Live Editing (live editing, phase 3)
 
 Admins edit the catalogue on the site; everyone reads what changed. Built from
-LIVE_EDITING_PHASE_3.md § 5.6. Admin-only controls render nothing for anyone else; the API enforces
+docs/live-editing/PHASE_3.md § 5.6. Admin-only controls render nothing for anyone else; the API enforces
 the same (`/edit/*` takes `require_admin`).
 
 - **The edit form is generated, never hand-listed.** `GET /edit/{slug}/fields` describes every
@@ -1623,7 +1623,7 @@ the same (`/edit/*` takes `require_admin`).
 
 ### Photos and manuals (live editing, phase 4)
 
-LIVE_EDITING_PHASE_4.md. Media is data on the entry, edited like any field and logged.
+docs/live-editing/PHASE_4.md. Media is data on the entry, edited like any field and logged.
 
 - **Photos and manuals** (`item-media`) beside Edit opens one dialog (`media-dialog`) holding the
   item's whole photo list and document list. Photos: thumbnails in order, each with ← → and ×
@@ -1647,7 +1647,7 @@ LIVE_EDITING_PHASE_4.md. Media is data on the entry, edited like any field and l
 
 ### Manufacturer accounts (live editing, phase 5)
 
-LIVE_EDITING_PHASE_5.md. A manufacturer is a signed-in person linked to a brand.
+docs/live-editing/PHASE_5.md. A manufacturer is a signed-in person linked to a brand.
 
 - **I represent this brand** (`represent-brand`) on a brand's page, for anyone signed in who does
   not already represent it: an optional note, then *Your request … is waiting for an admin*
@@ -1711,7 +1711,7 @@ believing the catalogue changed.
 ### Photos from a manufacturer
 
 A manufacturer record can carry `image_urls`: links to photos the brand already publishes
-(MANUFACTURER_API_PLAN.md § Step 4 — photos as links).
+(docs/plans/MANUFACTURER_API_PLAN.md § Step 4 — photos as links).
 
 - **In the row**, under the note: a "Photos" list (`data-cy="submission-row-images"`), one link per
   URL (`data-cy="submission-row-image"`, new tab, `rel="noopener noreferrer"`), labelled by the

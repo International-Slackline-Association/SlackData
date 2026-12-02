@@ -1,7 +1,7 @@
 """
 People and the change log over HTTP — live editing, phase 1.
 
-What this phase must prove (LIVE_EDITING_PLAN.md § 13, phase 1):
+What this phase must prove (docs/live-editing/PLAN.md § 13, phase 1):
 
 - **Any ISA account signs in; only a granted admin administers.** The token is
   `test_auth.py`'s job; here it is what a signed-in person may then do.

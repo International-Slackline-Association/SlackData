@@ -1,4 +1,4 @@
-// Signing in — LIVE_EDITING_PLAN.md phase 1.
+// Signing in — docs/live-editing/PLAN.md phase 1.
 //
 // Locally the "sign-in" is the dev token in sessionStorage (auth/AuthContext.tsx,
 // dev mode), the same one admin_triage.cy.ts uses: the real ISA hosted sign-in

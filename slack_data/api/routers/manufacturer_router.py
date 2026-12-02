@@ -149,7 +149,7 @@ def read_identity(principal: PrincipalDep, session: SessionDep):
 # What `?include=` accepts. Comma separated and validated against this set
 # rather than being a boolean flag, because step 4 (photos) wants
 # `?include=spec,photos` and a `spec=true` flag would have to be deprecated to
-# get there. See MANUFACTURER_API_PLAN.md.
+# get there. See docs/plans/MANUFACTURER_API_PLAN.md.
 INCLUDABLE = frozenset({"spec"})
 
 
@@ -206,7 +206,7 @@ def read_own_gear(
     is what the "map all my SKUs" call wants and what every integration written
     before this asked for. It is another **read** through `SessionDep`, like
     everything else in this file, and it widens each row rather than which rows
-    the caller sees. See MANUFACTURER_API_PLAN.md § Proposed: closing the
+    the caller sees. See docs/plans/MANUFACTURER_API_PLAN.md § Proposed: closing the
     round-trip gap.
     """
     _verified_brand(session, principal)
@@ -237,7 +237,7 @@ def read_own_submissions(
     partial batch (whose message names a `batch_id` and tells the caller to ask
     the admin — because there was nowhere to look), and a rejection, which
     otherwise the sender could never learn about at all. See
-    MANUFACTURER_API_PLAN.md § Reading their own submissions back.
+    docs/plans/MANUFACTURER_API_PLAN.md § Reading their own submissions back.
 
     **The brand id comes from the credential; there is no parameter for it.**
     That is the whole of the authorization story here, and it is why

@@ -59,7 +59,7 @@ export const INLINE_SPECS: Record<GearSlug, InlineSpec[]> = {
     { field: 'breaking_strength', value: item => rangeText(item, 'breaking_strength', 'kN') },
   ],
   // A weblock takes a BAND of webbing widths — showing width_min alone reads as
-  // "24 mm only", so the segment is the whole range (DESIGN.md § Card anatomy).
+  // "24 mm only", so the segment is the whole range (docs/DESIGN.md § Card anatomy).
   weblocks:      [{ field: 'material' }, { field: 'width_range', value: widthRangeText }, { field: 'breaking_strength', unit: 'kN' }],
   leashrings:    [{ field: 'material' }, { field: 'inner_diameter', unit: 'mm' }, { field: 'breaking_strength', unit: 'kN' }],
   grips:         [{ field: 'material' }, { field: 'mbs', unit: 'kN' }],

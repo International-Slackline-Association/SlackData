@@ -1,6 +1,6 @@
 // Site footer: the two standing notices, on every page.
 //
-// Source text: SAFETY_AND_ACCURACY.md §A1 and §B1. Both notices are rendered
+// Source text: docs/SAFETY_AND_ACCURACY.md §A1 and §B1. Both notices are rendered
 // through their shared components so the footer can't drift from the copy shown
 // on the detail and listing pages.
 

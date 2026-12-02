@@ -1,5 +1,5 @@
 """
-Live editing over HTTP — phase 3 (LIVE_EDITING_PHASE_3.md § 5.5).
+Live editing over HTTP — phase 3 (docs/live-editing/PHASE_3.md § 5.5).
 
 Against an in-memory catalogue store filled from the real seeds, so the ISA
 cases are real recalls and certificates. What must hold:

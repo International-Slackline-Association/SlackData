@@ -18,7 +18,7 @@ service: slackdata
 custom:
   # Sign-in is the ISA's shared pool, `isa-users`, with SlackData's own app
   # client in it — made by the ISA by hand on 2026-10-12, NOT by this stack
-  # (LIVE_EDITING_PLAN.md D61). Both are public values: they appear in every ID
+  # (docs/live-editing/PLAN.md D61). Both are public values: they appear in every ID
   # token. SlackData has no user pool of its own (D62). The client's callback
   # URLs are the bare origins of slackdata.org, www.slackdata.org and
   # localhost:5173, so a non-prod stage on a CloudFront name cannot sign in; a
@@ -122,13 +122,13 @@ functions:
       # and rebuilt when its version moves. Chosen in the deployer's shell, so
       # the switch-over — and its rollback — is one variable and a redeploy:
       #   CATALOG_SOURCE=store npx serverless deploy --stage prod
-      # See LIVE_EDITING_PHASE_2.md before flipping it.
+      # See docs/live-editing/PHASE_2.md before flipping it.
       CATALOG_TABLE: !Ref CatalogTable
       CATALOG_SOURCE: ${env:CATALOG_SOURCE, 'baked'}
       # Live editing, phase 4: media. Uploads land in the quarantine bucket
       # through a presigned POST and are copied to the media bucket once their
       # bytes are checked; the site fetches them from /media/* on this
-      # distribution (LIVE_EDITING_PHASE_4.md). The role's S3 grants name the
+      # distribution (docs/live-editing/PHASE_4.md). The role's S3 grants name the
       # PROD buckets only (P4-I), so on staging an upload is refused by S3 and
       # everything else works.
       MEDIA_BUCKET: !Ref MediaBucket
@@ -226,7 +226,7 @@ resources:
         TableName: ${self:service}-submissions-${self:provider.stage}
         BillingMode: PAY_PER_REQUEST
         # Attribute names are snake_case, matching slack_data/models/submissions.py
-        # and every other schema in the repo. (SUBMISSIONS_PLAN.md sketched them
+        # and every other schema in the repo. (docs/plans/SUBMISSIONS_PLAN.md sketched them
         # in camelCase; consistency with the rest of the API won.)
         AttributeDefinitions:
           - AttributeName: submission_id
@@ -276,7 +276,7 @@ resources:
         TimeToLiveSpecification:
           # GDPR retention, enforced by the service rather than by a job we
           # would have to remember to run. Unix SECONDS, written by
-          # models/submissions.py::expiry_epoch. See SUBMISSIONS_PLAN.md § Privacy.
+          # models/submissions.py::expiry_epoch. See docs/plans/SUBMISSIONS_PLAN.md § Privacy.
           AttributeName: expires_at
           Enabled: true
         PointInTimeRecoverySpecification:
@@ -298,7 +298,7 @@ resources:
     # No TTL, deliberately. A submission expires; a credential mapping that
     # expired on its own would lock a brand out silently. It holds a contact
     # address (personal data) — see slack_data/models/brand_clients.py § Privacy
-    # and MANUFACTURER_API_PLAN.md § Open questions 4, which the ISA should see
+    # and docs/plans/MANUFACTURER_API_PLAN.md § Open questions 4, which the ISA should see
     # before this ships.
     BrandClientsTable:
       Type: AWS::DynamoDB::Table
@@ -331,7 +331,7 @@ resources:
       UpdateReplacePolicy: Retain
 
     # ---- People (live editing, phase 1) -------------------------------------
-    # Who may do what (LIVE_EDITING_PLAN.md § 4, D8): one row per ISA account
+    # Who may do what (docs/live-editing/PLAN.md § 4, D8): one row per ISA account
     # that has signed in, keyed by the token's `sub`, with its roles. The ISA
     # pool says who someone is; this table says what they may do here, exactly
     # as SportHub's `sporthub-users` does. Covered by the `table/slackdata-*`

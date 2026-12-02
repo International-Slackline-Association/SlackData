@@ -1,6 +1,6 @@
 # Proposal to the ISA — editing SlackData together
 
-**DRAFT, not sent.** A non-technical summary of [LIVE_EDITING_PLAN.md](LIVE_EDITING_PLAN.md), to
+**DRAFT, not sent.** A non-technical summary of [docs/live-editing/PLAN.md](PLAN.md), to
 get the ISA's input. The technical request (role policy, app client, table design) was sent to
 the ISA's technical contact separately on 2026-10-07. The email is below the line.
 

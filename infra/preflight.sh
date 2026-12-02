@@ -176,7 +176,7 @@ echo
 echo "The catalogue store (live editing, phase 2)"
 # While CATALOG_SOURCE is `baked` the store runs in shadow: the seeds are still
 # where data is edited, and the store must match them before every deploy —
-# that is the "compared on every deploy" of LIVE_EDITING_PLAN.md § 13. Once it
+# that is the "compared on every deploy" of docs/live-editing/PLAN.md § 13. Once it
 # is `store`, the store IS the catalogue and the seeds stop being edited, so
 # there is nothing to compare against.
 SOURCE="${CATALOG_SOURCE:-baked}"

@@ -1,5 +1,5 @@
 // Resolves gear photos — and gear manuals — from the media manifest the API
-// serves (utils/mediaStore.ts, LIVE_EDITING_PHASE_4.md P4-C).
+// serves (utils/mediaStore.ts, docs/live-editing/PHASE_4.md P4-C).
 //
 // Media is data on each item, keyed by the item's id, so an item renamed in
 // the catalogue store keeps its photos and documents. Every photo comes in two

@@ -1,4 +1,4 @@
-// Blocking an account from editing — admins only (D22, LIVE_EDITING_PHASE_6.md
+// Blocking an account from editing — admins only (D22, docs/live-editing/PHASE_6.md
 // P6-D). Two places: Block / Unblock on the person's contributions page, where
 // the admin has just read what they did; and the list of blocked accounts on
 // /admin. A reason is required either way, and it is public: the block is a

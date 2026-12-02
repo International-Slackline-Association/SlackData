@@ -1,4 +1,4 @@
-"""`MANUFACTURER_API.md` is the contract. These tests hold the API to it.
+"""`docs/MANUFACTURER_API.md` is the contract. These tests hold the API to it.
 
 The direction matters and is the opposite of most documentation tests. This is
 not "check the docs describe the code" — it is **the published document is what
@@ -47,7 +47,7 @@ from slack_data.submissions.fields import (
     manufacturer_fields,
 )
 
-DOC = Path(__file__).parent.parent / "MANUFACTURER_API.md"
+DOC = Path(__file__).parent.parent / "docs/MANUFACTURER_API.md"
 
 CLIENT_ID = "doc-client"
 
@@ -96,7 +96,7 @@ def test_the_parser_found_the_document():
     """Guards every assertion below from passing on an empty parse."""
     documented = documented_fields()
     assert set(documented) == set(CORRECTABLE_FIELDS), (
-        "MANUFACTURER_API.md documents a different set of gear types than the API serves"
+        "docs/MANUFACTURER_API.md documents a different set of gear types than the API serves"
     )
     for slug, names in documented.items():
         assert len(names) > 5, f"only parsed {names} for {slug} — § 6's format changed"
@@ -125,7 +125,7 @@ def test_every_documented_field_is_one_the_api_accepts(slug):
     """A key we published and then refuse is a 422 the brand cannot diagnose."""
     extra = documented_fields()[slug] - manufacturer_fields(slug)
     assert not extra, (
-        f"MANUFACTURER_API.md § 6 offers {slug} field(s) the API rejects: {sorted(extra)}."
+        f"docs/MANUFACTURER_API.md § 6 offers {slug} field(s) the API rejects: {sorted(extra)}."
         " Either the API lost a field brands were told to send, or the document is wrong."
     )
 
@@ -135,7 +135,7 @@ def test_every_field_the_api_accepts_is_documented(slug):
     """A key we accept but never published is one no brand will ever send."""
     missing = manufacturer_fields(slug) - documented_fields()[slug]
     assert not missing, (
-        f"MANUFACTURER_API.md § 6 omits {slug} field(s) the API accepts: {sorted(missing)}."
+        f"docs/MANUFACTURER_API.md § 6 omits {slug} field(s) the API accepts: {sorted(missing)}."
         " Brands cannot discover these; add them to the list."
     )
 
@@ -152,7 +152,7 @@ def _item_field_rows() -> dict[str, str]:
 def test_the_item_table_documents_image_urls():
     rows = _item_field_rows()
     assert "source_url" in rows, "§ 3's item table did not parse"
-    assert "image_urls" in rows, "MANUFACTURER_API.md § 3 does not document `image_urls`"
+    assert "image_urls" in rows, "docs/MANUFACTURER_API.md § 3 does not document `image_urls`"
 
 
 def test_the_documented_photo_cap_is_the_one_the_api_enforces():
@@ -332,7 +332,7 @@ def test_the_documented_rename_shape_is_the_one_that_works(client, webbing):
 # --- 4. The SPA page and the markdown ---------------------------------------
 #
 # `/manufacturer-api` on slackdata.org is the document a brand actually reads;
-# MANUFACTURER_API.md is the one this file holds the API to. They are written by
+# docs/MANUFACTURER_API.md is the one this file holds the API to. They are written by
 # hand, separately, and nothing kept them in step — which is how the SPA page
 # drifted from it before. These do not compare the two prose-for-prose (they
 # are different media, deliberately); they check that every *name a caller has to type* which

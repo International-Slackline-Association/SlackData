@@ -1,4 +1,4 @@
-// The /safety page. Content is SAFETY_AND_ACCURACY.md §A3, verbatim. The ISA
+// The /safety page. Content is docs/SAFETY_AND_ACCURACY.md §A3, verbatim. The ISA
 // certification section is deep-linked from certified detail pages
 // (/safety#isa-certification); useScrollRestoration scrolls to the fragment.
 //

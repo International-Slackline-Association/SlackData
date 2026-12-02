@@ -1,5 +1,5 @@
 // Which bound a dual-thumb slider gesture is actually moving — see RangeSlider.tsx
-// for the control and DESIGN.md § Left Filter Sidebar → Range slider
+// for the control and docs/DESIGN.md § Left Filter Sidebar → Range slider
 // ("Overlapping thumbs") for the behaviour this encodes.
 //
 // The two <input type="range"> elements are stacked, so where the thumbs overlap

@@ -1,7 +1,7 @@
 """
 What the catalogue store holds: the seed files, one entry at a time.
 
-LIVE_EDITING_PLAN.md § 5.1 makes the store hold "what people type": the gear
+docs/live-editing/PLAN.md § 5.1 makes the store hold "what people type": the gear
 items, the brands, the ISA certificates and warnings with their match blocks —
 exactly what the root `*.json` seeds hold today. So a stored **document** is one
 seed entry, verbatim, and nothing derived: `isa_warning`, `isa_certified`,

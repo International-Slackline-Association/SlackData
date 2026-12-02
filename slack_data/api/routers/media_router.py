@@ -1,6 +1,6 @@
 """
 Media the site reads — and, locally only, the two things S3 and CloudFront do
-hosted (LIVE_EDITING_PHASE_4.md P4-C, P4-G).
+hosted (docs/live-editing/PHASE_4.md P4-C, P4-G).
 
 | route | |
 |---|---|

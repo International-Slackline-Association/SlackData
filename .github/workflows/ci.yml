@@ -175,7 +175,7 @@ jobs:
       - name: Start the API
         # Scratch stores in /tmp, not the repo: admin_triage.cy.ts works a queue,
         # and a store that persisted between runs would fill up and push the
-        # spec's own fixtures off the first page. See CLAUDE.md § Commands.
+        # spec's own fixtures off the first page. See .claude/CLAUDE.md § Commands.
         #
         # In STORE MODE, as the live site runs once phase 2 has switched over:
         # the catalogue is the seeds imported into a scratch catalogue store,

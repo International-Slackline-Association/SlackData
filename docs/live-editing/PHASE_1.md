@@ -1,6 +1,6 @@
 # Live editing — Phase 1
 
-Phase 1 of [LIVE_EDITING_PLAN.md](LIVE_EDITING_PLAN.md) (§ 13): sign-in through the ISA account,
+Phase 1 of [docs/live-editing/PLAN.md](PLAN.md) (§ 13): sign-in through the ISA account,
 the people store, admin grants, the change log for role events, the manufacturer credentials as API
 keys, and SlackData's own Cognito pool gone.
 
@@ -15,20 +15,20 @@ ISA-made client.
 
 | Part | Where | Decisions |
 |---|---|---|
-| ISA sign-in: `verify_isa_token` (RS256, `aud` = our client, `token_use: id`) | [auth.py](slack_data/api/auth.py) | D61 |
-| People store: one record per ISA account, roles, notice, bootstrap | [models/people.py](slack_data/models/people.py), [people/](slack_data/people/) | D8, D30 |
-| Change log: append-only, conditional puts, role events | [models/changes.py](slack_data/models/changes.py), [changelog/](slack_data/changelog/) | D3, D28, D43 |
-| A role change and its record in one DynamoDB transaction | [changelog/writer.py](slack_data/changelog/writer.py) | D28 |
-| Routes: `GET /me`, `POST /me/notice` (with the name people type in), `PATCH /me/name` (once for life), `GET /admin/admins`, `POST /admin/roles`, public `GET /changes` | [people_router.py](slack_data/api/routers/people_router.py) | D3, D7 |
-| First admins by **verified** ISA email (`ADMIN_BOOTSTRAP_EMAILS`), granted once, logged as `bootstrap` | [auth.py](slack_data/api/auth.py) `sync_person` | § 4.4 |
-| Manufacturer API keys: `Bearer <client_id>:<secret>`, constant-time compare | [auth.py](slack_data/api/auth.py), [brand_clients.py](slack_data/models/brand_clients.py) | D63–D65 |
-| Onboarding mints keys locally — no Cognito | [onboard.py](slack_data/manufacturers/onboard.py), [register.py](slack_data/manufacturers/register.py) | D63 |
-| One-off import of the three existing secrets | [scripts/import_brand_keys_from_cognito.py](scripts/import_brand_keys_from_cognito.py) | D63 |
-| Template: `PeopleTable`, `ChangelogTable` (named `slackdata-changelog-<stage>`, as the ISA's deny names it); every Cognito resource removed | [serverless.yml](infra/serverless.yml) | D43, D62 |
-| Site-wide sign-in, loaded only on demand, returning to the bare origin | [frontend/src/auth/](frontend/src/auth/) | D41, D61 |
-| First-sign-in notice — the ISA's condition for showing names | [SignInNotice.tsx](frontend/src/components/account/SignInNotice.tsx) | Phase 0 § 1 |
-| Account menu; admins panel (list, grant by verified email, revoke) on `/admin` | [AccountMenu.tsx](frontend/src/components/account/AccountMenu.tsx), [AdminsPanel.tsx](frontend/src/components/account/AdminsPanel.tsx) | D7 |
-| Brand docs: the key replaces the token request | [MANUFACTURER_API.md](MANUFACTURER_API.md), [ManufacturerApiPage.tsx](frontend/src/pages/ManufacturerApiPage.tsx) | D65 |
+| ISA sign-in: `verify_isa_token` (RS256, `aud` = our client, `token_use: id`) | [auth.py](../../slack_data/api/auth.py) | D61 |
+| People store: one record per ISA account, roles, notice, bootstrap | [models/people.py](../../slack_data/models/people.py), [people/](../../slack_data/people) | D8, D30 |
+| Change log: append-only, conditional puts, role events | [models/changes.py](../../slack_data/models/changes.py), [changelog/](../../slack_data/changelog) | D3, D28, D43 |
+| A role change and its record in one DynamoDB transaction | [changelog/writer.py](../../slack_data/changelog/writer.py) | D28 |
+| Routes: `GET /me`, `POST /me/notice` (with the name people type in), `PATCH /me/name` (once for life), `GET /admin/admins`, `POST /admin/roles`, public `GET /changes` | [people_router.py](../../slack_data/api/routers/people_router.py) | D3, D7 |
+| First admins by **verified** ISA email (`ADMIN_BOOTSTRAP_EMAILS`), granted once, logged as `bootstrap` | [auth.py](../../slack_data/api/auth.py) `sync_person` | § 4.4 |
+| Manufacturer API keys: `Bearer <client_id>:<secret>`, constant-time compare | [auth.py](../../slack_data/api/auth.py), [brand_clients.py](../../slack_data/models/brand_clients.py) | D63–D65 |
+| Onboarding mints keys locally — no Cognito | [onboard.py](../../slack_data/manufacturers/onboard.py), [register.py](../../slack_data/manufacturers/register.py) | D63 |
+| One-off import of the three existing secrets | [scripts/import_brand_keys_from_cognito.py](../../scripts/import_brand_keys_from_cognito.py) | D63 |
+| Template: `PeopleTable`, `ChangelogTable` (named `slackdata-changelog-<stage>`, as the ISA's deny names it); every Cognito resource removed | [serverless.yml](../../infra/serverless.yml) | D43, D62 |
+| Site-wide sign-in, loaded only on demand, returning to the bare origin | [frontend/src/auth/](../../frontend/src/auth) | D41, D61 |
+| First-sign-in notice — the ISA's condition for showing names | [SignInNotice.tsx](../../frontend/src/components/account/SignInNotice.tsx) | Phase 0 § 1 |
+| Account menu; admins panel (list, grant by verified email, revoke) on `/admin` | [AccountMenu.tsx](../../frontend/src/components/account/AccountMenu.tsx), [AdminsPanel.tsx](../../frontend/src/components/account/AdminsPanel.tsx) | D7 |
+| Brand docs: the key replaces the token request | [docs/MANUFACTURER_API.md](../MANUFACTURER_API.md), [ManufacturerApiPage.tsx](../../frontend/src/pages/ManufacturerApiPage.tsx) | D65 |
 
 **Choices made while building, not in the plan:**
 
@@ -61,7 +61,7 @@ run, the old pool is the only place the brands' secrets exist.
      python scripts/import_brand_keys_from_cognito.py --user-pool-id eu-central-1_Fzl6ssZOQ --apply
    ```
 
-   It reads the active rows of [onboarded-brands.md](infra/onboarded-brands.md) (Balance Community,
+   It reads the active rows of [onboarded-brands.md](../../infra/onboarded-brands.md) (Balance Community,
    Raed, Petram) and prints no secret. The old API keeps working throughout: it ignores the new
    field.
 
@@ -78,7 +78,7 @@ run, the old pool is the only place the brands' secrets exist.
    resource server *are* deleted. **From this moment a brand's old token request fails** — tell the
    three brands before, or straight after (step 5).
 
-3. **Then half B**: `./sync-env.sh prod`, build, sync, invalidate (DEPLOY.md). `sync-env.sh` writes
+3. **Then half B**: `./sync-env.sh prod`, build, sync, invalidate (docs/DEPLOY.md). `sync-env.sh` writes
    `VITE_ISA_AUTHORITY` and `VITE_ISA_CLIENT_ID` from the stack outputs; `.env.production` already
    holds the same values.
 
@@ -117,4 +117,4 @@ run, the old pool is the only place the brands' secrets exist.
 - **Cypress:** `account.cy.ts` (notice, menu, admins panel), `admin_triage.cy.ts` (updated). CI's
   API now starts with scratch `PEOPLE_DB_PATH` / `CHANGELOG_DB_PATH`, like the other stores.
 - **Signing in locally with a real ISA account** works — `http://localhost:5173` is a registered
-  callback. See the comment in [frontend/.env.development](frontend/.env.development).
+  callback. See the comment in [frontend/.env.development](../../frontend/.env.development).

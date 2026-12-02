@@ -1,10 +1,10 @@
-// A single gear card. Anatomy (top→bottom) per DESIGN.md and gear_cards.cy.ts:
+// A single gear card. Anatomy (top→bottom) per docs/DESIGN.md and gear_cards.cy.ts:
 //   image · top-right overlay, in order: ISA stamp (if certified) · ISA warning
 //     bubble (recall/warning/notice) · IsaStatusLabel (webbing class letter
 //     when certified, or the red "Not ISA Certified" on certifiable types)
 //   brand (small caps) · product name (link) · inline specs · price (amber)
 // No gear-type badge: every listing is single-type, so it would be redundant.
-// (Revisit when manufacturer pages mix types — see DESIGN.md card anatomy.)
+// (Revisit when manufacturer pages mix types — see docs/DESIGN.md card anatomy.)
 //   Save / Alert / Compare buttons.
 //
 // The card root carries data-{field} attributes (numeric fields) so sort/filter
@@ -28,7 +28,7 @@ import IsaWarningBadge from './IsaWarningBadge'
 import HistoricBadge from './HistoricBadge'
 
 // flex-1 + min-h-10: three equal-width buttons spanning the card, at a size a
-// thumb can actually hit. DESIGN.md § Card Anatomy always specified equal-width
+// thumb can actually hit. docs/DESIGN.md § Card Anatomy always specified equal-width
 // full-width buttons; they had been rendered as small left-aligned pills.
 const pillBtnBase =
   'flex min-h-10 flex-1 items-center justify-center rounded-full border px-3 text-xs transition-colors'

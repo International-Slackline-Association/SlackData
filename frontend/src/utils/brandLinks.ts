@@ -1,4 +1,4 @@
-// Manufacturer name → brand-page href. See DESIGN.md § Manufacturer names are
+// Manufacturer name → brand-page href. See docs/DESIGN.md § Manufacturer names are
 // links.
 //
 // Why a resolution step at all: the gear `*Public` schemas

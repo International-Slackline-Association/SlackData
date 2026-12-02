@@ -1,7 +1,7 @@
 export {}
 
 // Manuals & documents — the PDFs a manufacturer publishes about a product,
-// shown on its detail page (DESIGN.md § Manuals & documents).
+// shown on its detail page (docs/DESIGN.md § Manuals & documents).
 //
 // Everything here runs against the real backend and the real media manifest
 // (GET /media/manifest, live editing phase 4): which documents a product has is
@@ -146,7 +146,7 @@ describe('Manuals & documents', () => {
 
 describe('Range-wide manuals', () => {
   // One PDF for a maker's whole product line — filed once in the brand's
-  // folder, not copied into every product's (DESIGN.md § Range-wide manuals).
+  // folder, not copied into every product's (docs/DESIGN.md § Range-wide manuals).
 
   // A maker none of whose products of that type has a document of its own, so
   // every one of them shows the range-wide document alone. (Van Beest files a

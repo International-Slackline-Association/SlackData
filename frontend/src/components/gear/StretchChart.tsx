@@ -1,4 +1,4 @@
-// Webbing stretch on the compare page, as a chart — DESIGN.md § Compare View →
+// Webbing stretch on the compare page, as a chart — docs/DESIGN.md § Compare View →
 // "Stretch is a chart, not a table". A curve is a shape, and four columns of
 // "5.9% @ 10 kN · 7.1% @ 15 kN · …" is exactly the reading this view exists to
 // spare people. On the DETAIL page the curve stays a table (one item, and the

@@ -1,5 +1,5 @@
 // Which photos, manuals and logos the catalogue holds — fetched from the API
-// once per page load (GET /media/manifest, LIVE_EDITING_PHASE_4.md P4-C), where
+// once per page load (GET /media/manifest, docs/live-editing/PHASE_4.md P4-C), where
 // it used to be JSON built into the bundle. So a photo added on the site shows
 // on the next page load, with no deploy.
 //

@@ -1,7 +1,7 @@
 // Submission types — mirroring slack_data/models/submissions.py exactly.
 //
-// Per CLAUDE.md's frontend↔backend contract rule, these are written from the
-// Python schemas, not from DESIGN.md or the plan. Note the naming: the plan
+// Per .claude/CLAUDE.md's frontend↔backend contract rule, these are written from the
+// Python schemas, not from docs/DESIGN.md or the plan. Note the naming: the plan
 // sketched the stored item in camelCase, but the implementation is snake_case
 // like every other schema in this repo, and these types follow the code.
 

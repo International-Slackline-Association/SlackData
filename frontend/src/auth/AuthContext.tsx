@@ -1,4 +1,4 @@
-// Site-wide sign-in through the ISA account (LIVE_EDITING_PLAN.md § 4.2).
+// Site-wide sign-in through the ISA account (docs/live-editing/PLAN.md § 4.2).
 //
 // Eager and small: the context, the dev mode, and the decision of WHEN to load
 // the OIDC library — which itself is lazy (IsaSession.tsx) so that anonymous

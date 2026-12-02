@@ -3,7 +3,7 @@
 // Focused on moneyPrecision, the rule that decides how finely a price control
 // moves in the currency on screen: the dollar is the baseline (cents, two
 // decimals), and a currency an order of magnitude larger drops a decimal, down
-// to whole units at 100x and beyond. See DESIGN.md § Currency & Prices.
+// to whole units at 100x and beyond. See docs/DESIGN.md § Currency & Prices.
 
 import { test, describe } from 'node:test'
 import assert from 'node:assert/strict'

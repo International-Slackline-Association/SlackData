@@ -1,6 +1,6 @@
 # Live editing — Phase 7 (plan)
 
-Phase 7 of [LIVE_EDITING_PLAN.md](LIVE_EDITING_PLAN.md) (§ 9, § 13): **ISA certificates and
+Phase 7 of [docs/live-editing/PLAN.md](PLAN.md) (§ 9, § 13): **ISA certificates and
 warnings editable by admins**; the bulk import writes to the store; then the automatic sync.
 
 **Done when:** an admin matches a new certificate or warning to a product on the site, with no
@@ -36,7 +36,7 @@ option, (a), on each.
 | D54 | Only admins change the ISA's statements |
 | D73 | Renames and merges re-point matches; a skipped match is an error held to zero at deploy |
 | § 9 | Only `exact` certifies; matches verified against `"<brand> <name>"`; derived values computed at build |
-| CLAUDE.md | Webbing and Sewn Loop certificates both certify the webbing; Intermittent Connection never does; superseded certificates stay unmatched |
+| .claude/CLAUDE.md | Webbing and Sewn Loop certificates both certify the webbing; Intermittent Connection never does; superseded certificates stay unmatched |
 
 ---
 
@@ -110,7 +110,7 @@ In every option the sync **proposes**: it never sets an `exact` match itself (D2
 | 7a | Edits for the two collections: `plan_edit_isa`, create, retire — admin-only, `safety`-flagged per P7-C, match written from a chosen product (P7-D); `/edit/isa/...` routes |
 | 7b | The importer (P7-E), with `--check` for CI and tests over the real seeds |
 | 7c | Frontend: the /admin page (P7-B), the product page's admin link, History for an entry |
-| 7d | The sync per P7-F; docs (CLAUDE.md § ISA certifications, BACKLOG.md's auto-sync entry), Cypress, verify-deploy |
+| 7d | The sync per P7-F; docs (.claude/CLAUDE.md § ISA certifications, docs/BACKLOG.md's auto-sync entry), Cypress, verify-deploy |
 
 ---
 

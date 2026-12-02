@@ -3,7 +3,7 @@
 # export_catalogue.py to the repo root. Not run from this repository.
 #
 # No secrets: it reads the public API and commits with the token GitHub gives
-# every workflow (LIVE_EDITING_PLAN.md § 6.6). The files carry no timestamp, so
+# every workflow (docs/live-editing/PLAN.md § 6.6). The files carry no timestamp, so
 # a day with no changes produces no commit.
 name: Daily export
 

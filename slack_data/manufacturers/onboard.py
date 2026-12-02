@@ -13,7 +13,7 @@ by a runbook. This module is the rest, so the whole thing is:
 ## The key is minted here, not in Cognito
 
 Until 2026-10 a brand's credential was a Cognito app client in SlackData's own
-user pool. That pool is gone (LIVE_EDITING_PLAN.md D62): a key is now a random
+user pool. That pool is gone (docs/live-editing/PLAN.md D62): a key is now a random
 client id and secret generated here and stored in the brand-clients table
 (D63). Nothing in AWS has to be created for one, so nothing can be created in
 the wrong place.
@@ -22,7 +22,7 @@ the wrong place.
 
 **The verification itself.** The tool gathers the evidence and records the
 answer; a human reads it and decides. That is the entire point of onboarding
-being a CLI rather than a route (MANUFACTURER_API_PLAN.md § Onboarding), and
+being a CLI rather than a route (docs/plans/MANUFACTURER_API_PLAN.md § Onboarding), and
 automating the judgement would quietly undo it.
 
 **The domain check is shown, never enforced.** `manufacturers.json` records what

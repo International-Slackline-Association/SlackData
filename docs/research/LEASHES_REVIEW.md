@@ -4,7 +4,7 @@
 > 1–42, in candidate order (staging ids 9001–9042), with their photos in `media/leashes/` and the four
 > ISA:37 matches in `isa_certified.json`. Part 1 is kept as the research record.
 
-Research for the `Leash` gear type (BACKLOG.md § "Leashes as a gear type"). Part 1 is what the manufacturers in `manufacturers.json` sell or sold,
+Research for the `Leash` gear type (docs/BACKLOG.md § "Leashes as a gear type"). Part 1 is what the manufacturers in `manufacturers.json` sell or sold,
 from their live shops and their Wayback Machine captures. Part 2 is the data structure, with the
 operator's decisions of 2026-10-16.
 
@@ -92,7 +92,7 @@ means not stated.
 | 31 | SlackTech | Leash of Iktomi | R, spliced | – | – | – | 8 ft (tie-in) / 4 / 4.5 / 5 ft | < 1 lb | 39 kN (splice) / 19.5 kN (knot) | spliced | ring 39 kN | from US$154.95 (2019) | no (sold out) | – |
 | 32 | Petram Slacklines | Leash Set Petram rings | R, spliced | Sirius 14 mm (WLL 7 kN) | – | 14 | 2.6 m | 151 g/m | 47 kN (splice) | spliced | 2× Petram aluminium, 60 mm ID, 20 kN | €55 | no ("discontinued for now") | – |
 
-Four of these are ISA:37 certified, and those are exactly the four certificates BACKLOG.md
+Four of these are ISA:37 certified, and those are exactly the four certificates docs/BACKLOG.md
 says are waiting on this type. raed's two certificates each cover a **set**, ring and sewn
 connection included (product type "Leash"). BC's and Slacktivity's cover the **tether only**
 (product type "Leash Teather" [sic]). Their rings are certified separately, as `approved_gear_3`,
@@ -228,7 +228,7 @@ by "an ISA:37 certified sewn connection".
 
 #### Spider Slacklines (IT) and Slack Inov (FR)
 
-The two shops co-list each other's ranges (CLAUDE.md § Co-listings).
+The two shops co-list each other's ranges (.claude/CLAUDE.md § Co-listings).
 
 **8. Highline Leash** — made in Italy, so it is Spider's.
 - **Where it is listed**:
@@ -621,7 +621,7 @@ leash rope under four product names, one per ring choice.
 
 | Option | For | Against |
 |---|---|---|
-| **a. One row per leash; rings are a reference list** `ring_options: [{leashring_id, count}]`. A permanently sewn or spliced ring is the same list plus `ring_end: Sewn`/`Spliced`, and that set is its own row | One row per thing that is actually made. Ring specs stay on the ring rows. The detail page can link "comes with 2× HighlineRing" | **The first cross-link between gear types**; CLAUDE.md says there are none. Every edit, merge and import has to keep the ids valid, as ISA match blocks do today |
+| **a. One row per leash; rings are a reference list** `ring_options: [{leashring_id, count}]`. A permanently sewn or spliced ring is the same list plus `ring_end: Sewn`/`Spliced`, and that set is its own row | One row per thing that is actually made. Ring specs stay on the ring rows. The detail page can link "comes with 2× HighlineRing" | **The first cross-link between gear types**; .claude/CLAUDE.md says there are none. Every edit, merge and import has to keep the ids valid, as ISA match blocks do today |
 | b. One row per leash; rings described in text | No cross-link. Quick to import | Ring data duplicated and unfilterable. Goes stale when a ring row is corrected |
 | c. One row per purchasable configuration (leash only / +1 ring / +2 rings) | Each row has an exact price and weight | Explodes the rows and duplicates the leash specs. ISA matches would fan out |
 

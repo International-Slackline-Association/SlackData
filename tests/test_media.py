@@ -1,5 +1,5 @@
 """
-Photos, manuals and logos as data — live editing phase 4 (LIVE_EDITING_PHASE_4.md).
+Photos, manuals and logos as data — live editing phase 4 (docs/live-editing/PHASE_4.md).
 
 Against an in-memory catalogue store filled from the real seeds, and a
 filesystem media store in a temp dir: the same code path as hosted up to the

@@ -1,4 +1,4 @@
-// One manufacturer card — the gear card's twin (DESIGN.md → Manufacturers Page).
+// One manufacturer card — the gear card's twin (docs/DESIGN.md → Manufacturers Page).
 //
 // It reuses GearCard's shell verbatim: same radius/border/shadow/hover, and the
 // same h-40 centered image area on bg-gray-50 with an absolutely-positioned

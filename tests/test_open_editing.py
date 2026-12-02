@@ -1,5 +1,5 @@
 """
-Editing for every ISA account — phase 6 (LIVE_EDITING_PHASE_6.md).
+Editing for every ISA account — phase 6 (docs/live-editing/PHASE_6.md).
 
 What must hold:
 

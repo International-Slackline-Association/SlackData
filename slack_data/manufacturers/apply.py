@@ -1,6 +1,6 @@
 """
-The machine API, applied live — phase 5 (LIVE_EDITING_PLAN.md § 7.6,
-LIVE_EDITING_PHASE_5.md P5-F, P5-G, P5-H, P5-J).
+The machine API, applied live — phase 5 (docs/live-editing/PLAN.md § 7.6,
+docs/live-editing/PHASE_5.md P5-F, P5-G, P5-H, P5-J).
 
 A brand's key now edits the catalogue store with the rights of that brand's
 manufacturers (`rights.py`): its own products, uncapped (D53), labelled

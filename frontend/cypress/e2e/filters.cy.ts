@@ -37,7 +37,7 @@ const FILTER_GROUPS: Record<string, FilterGroup[]> = {
   //         isa_class / isa_certificate (loader-set — excluded, a badge, not an axis)
   //         colors(str, comma-sep — excluded, needs split logic)
   webbings: [
-    // Price is the FIRST group in every sidebar (DESIGN.md § Left Filter Sidebar).
+    // Price is the FIRST group in every sidebar (docs/DESIGN.md § Left Filter Sidebar).
     // No `unit` here on purpose: its unit is the display currency's symbol, which
     // changes with the top-nav selector — currency.cy.ts owns that behaviour.
     { group: 'price',             label: 'Price per meter',   type: 'range', valueAttr: 'data-price-display' },

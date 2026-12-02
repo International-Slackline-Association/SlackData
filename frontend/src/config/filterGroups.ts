@@ -36,7 +36,7 @@ export interface FilterGroupMeta {
   // both keeping a URL key that reads the way the sidebar does while comparing
   // a value the listing derives:
   //   price → price_display, because comparing raw amounts across fourteen
-  //           currencies is meaningless (DESIGN.md § Currency & Prices);
+  //           currencies is meaningless (docs/DESIGN.md § Currency & Prices);
   //   brand → brands, the maker plus every brand co-listing the item
   //           (utils/sellers.ts), because "who sells it" is the question.
   valueField?: string

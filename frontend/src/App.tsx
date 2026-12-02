@@ -37,7 +37,7 @@ export default function App() {
     // listing, detail and compare views all read the same one.
     //
     // Sign-in wraps everything for the same reason: the ISA redirects back to
-    // the bare origin (LIVE_EDITING_PLAN.md D61), whichever page sign-in began
+    // the bare origin (docs/live-editing/PLAN.md D61), whichever page sign-in began
     // on, and the provider has to read that before any route redirects away.
     <SiteAuthProvider>
       <CurrencyProvider>

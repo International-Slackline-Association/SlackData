@@ -1,7 +1,7 @@
 """
 The frontend↔backend field contract, checked in both directions.
 
-CLAUDE.md's contract rule says frontend code must be written from the model
+.claude/CLAUDE.md's contract rule says frontend code must be written from the model
 files. That rule is enforced by discipline everywhere else in this repo; here it
 can be enforced by a test, because both sides are just lists of field names.
 

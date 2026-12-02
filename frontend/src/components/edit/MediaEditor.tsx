@@ -1,6 +1,6 @@
 // Photos and manuals of an item, and a brand's logo and range-wide manuals —
 // added, removed, reordered and retitled in one dialog, saved as one logged
-// edit (LIVE_EDITING_PHASE_4.md P4-H).
+// edit (docs/live-editing/PHASE_4.md P4-H).
 //
 // Saving: new photos are resized in the browser (utils/photoResize.ts, D44);
 // the API hands out one upload form per file; each file goes straight to

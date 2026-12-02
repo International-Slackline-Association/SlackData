@@ -1,5 +1,5 @@
 // The leash rings a leash is sold with — the one place a gear type links to
-// another (`ring_options` on models/leashes.py, LEASHES_REVIEW.md § Q2).
+// another (`ring_options` on models/leashes.py, docs/research/LEASHES_REVIEW.md § Q2).
 //
 // Each option is a ring we hold and how many come with it: Slacktivity sells its
 // leash with one or two HighlineRings, so that is two options of one ring. A

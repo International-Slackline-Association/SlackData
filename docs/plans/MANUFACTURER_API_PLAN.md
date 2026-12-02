@@ -1,6 +1,6 @@
-# MANUFACTURER_API_PLAN.md — Phase 4: an API brands call to update their own gear
+# docs/plans/MANUFACTURER_API_PLAN.md — Phase 4: an API brands call to update their own gear
 
-Handoff for whoever picks this up. Read [SUBMISSIONS_PLAN.md](SUBMISSIONS_PLAN.md) first — this
+Handoff for whoever picks this up. Read [docs/plans/SUBMISSIONS_PLAN.md](SUBMISSIONS_PLAN.md) first — this
 phase reuses its store, its review model and most of its decisions, and repeating them here would
 let the two drift.
 
@@ -249,7 +249,7 @@ said in `note`. A replace-the-set field would let one bad nightly run strip a pr
 server-side request forgery surface, and a dead link is found when the admin runs the script,
 which is when it matters.
 
-**Image rights.** MANUFACTURER_API.md says plainly that sending a URL grants SlackData permission to
+**Image rights.** docs/MANUFACTURER_API.md says plainly that sending a URL grants SlackData permission to
 display the image. A link on the brand's own domain, sent with the brand's own credential, is good
 evidence of that. The document should not leave it implied.
 
@@ -322,7 +322,7 @@ network.**
   old rows back as `[]`, and a new row round-trips its list.
 - `tests/test_dynamo_stores.py`: a manufacturer record round-trips `image_urls` through real
   DynamoDB, and a record without it reads back as `[]`.
-- `tests/test_manufacturer_api_docs.py`: MANUFACTURER_API.md's item table documents `image_urls`,
+- `tests/test_manufacturer_api_docs.py`: docs/MANUFACTURER_API.md's item table documents `image_urls`,
   the cap it states equals `MAX_IMAGE_URLS`, the rights sentence is present, and the SPA page
   mentions the field.
 - `tests/test_fetch_submission_images.py`: key building, next index, index-looking product names,
@@ -552,7 +552,7 @@ another company.
 - **Failure policy is per-module and deliberate.** `turnstile.py` fails **closed** (a broken captcha
   is a hole); `fx.py` fails **open** (a broken rate feed must not blank every price). Decide which
   yours is and write the reason down. (`notify.py` used to be the other fail-open example; the app
-  now sends no email at all — see SUBMISSIONS_PLAN.md § Alerting.)
+  now sends no email at all — see docs/plans/SUBMISSIONS_PLAN.md § Alerting.)
 - **Rate limiting is API Gateway, not code.** `serverless.yml` already throttles `POST /submissions`
   by route key via `HttpApiStage` `RouteSettings`. Per-brand quotas need usage plans, which is a
   deploy-time change, not a role permission.
@@ -571,7 +571,7 @@ submissions work alone.
 - The suite must keep running with no AWS credentials and no boto3.
 - Cypress runs against the real backend, not mocks. Under VS Code use
   `env -u ELECTRON_RUN_AS_NODE npx cypress run` or it dies with SIGILL.
-- **Read the model files before writing frontend code.** `CLAUDE.md`'s frontend↔backend contract
+- **Read the model files before writing frontend code.** `.claude/CLAUDE.md`'s frontend↔backend contract
   rule is not advisory; `tests/test_frontend_contract.py` enforces it for the submissions form.
 
 ---

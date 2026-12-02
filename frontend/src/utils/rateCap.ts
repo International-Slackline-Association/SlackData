@@ -1,4 +1,4 @@
-// The rate cap's refusal (LIVE_EDITING_PHASE_6.md, D53, P6-F): a save beyond
+// The rate cap's refusal (docs/live-editing/PHASE_6.md, D53, P6-F): a save beyond
 // 20 in any hour or 100 in any 24 hours answers 429 with when the next one is
 // possible. Turned into words here, in the reader's own time zone, so every
 // dialog that saves says the same thing. The dialog stays open, so nothing

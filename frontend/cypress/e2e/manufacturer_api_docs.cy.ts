@@ -1,4 +1,4 @@
-// The /for-manufacturers page — MANUFACTURER_API.md, rendered for brands.
+// The /for-manufacturers page — docs/MANUFACTURER_API.md, rendered for brands.
 //
 // Not a prose test. Three things here are load-bearing, and each has cost
 // somebody something when it was missing:
@@ -14,7 +14,7 @@
 //
 // Deliberately does not assert the endpoint reference in detail: the field
 // names are pinned to the API's derived list by pytest
-// (tests/test_frontend_contract.py, against MANUFACTURER_API.md), which is a
+// (tests/test_frontend_contract.py, against docs/MANUFACTURER_API.md), which is a
 // stronger check than a string match here would be.
 
 const SLUG = 'webbings'
@@ -81,7 +81,7 @@ describe('Manufacturer API documentation', () => {
     it('links the full reference', () => {
       cy.get('[data-cy="manufacturer-api-doc-link"]')
         .should('have.attr', 'href')
-        .and('include', 'MANUFACTURER_API.md')
+        .and('include', 'docs/MANUFACTURER_API.md')
     })
   })
 })

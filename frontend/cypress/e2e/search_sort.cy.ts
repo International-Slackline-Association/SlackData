@@ -99,7 +99,7 @@ GEAR_TYPES.forEach(({ slug, apiPath, label }) => {
 
     it('filters cards to only those whose name or brand contains the search term', () => {
       // Search matches name OR brand, punctuation-insensitively (the locked-in
-      // contract — see PLAN.md and the "normalized" block below). So every
+      // contract — see docs/PLAN.md and the "normalized" block below). So every
       // surviving card must match the term on its normalized name or brand, not
       // its raw name: e.g. "10 m" (a kit's name prefix) matches "…Slack 10m".
       const norm = (s: string) =>

@@ -1,4 +1,4 @@
-// Table view — the listing's third mode, beside Cards and Detailed (DESIGN.md
+// Table view — the listing's third mode, beside Cards and Detailed (docs/DESIGN.md
 // § Table View). Cards are for browsing and Detailed for reading one item at a
 // time; this is for ranking 245 webbings on MBS and reading the numbers next to
 // each other.

@@ -127,7 +127,7 @@ describe('Mobile — filters live in a bottom sheet', () => {
     // an element under a fixed ancestor by its centre point, which is then
     // below the screen. That passed or failed by when the check ran.
     cy.get('[data-cy="sheet"] [data-cy="filter-sidebar"]').should('exist')
-    // DESIGN.md: the scope control is always visible, in either layout.
+    // docs/DESIGN.md: the scope control is always visible, in either layout.
     cy.get('[data-cy="status-toggle"]').should('be.visible')
 
     cy.get('[data-cy="sheet-close"]').click()

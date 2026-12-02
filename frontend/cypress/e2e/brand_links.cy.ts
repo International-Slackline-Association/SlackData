@@ -1,5 +1,5 @@
 // Every printed manufacturer name links to that manufacturer's page.
-// DESIGN.md § Manufacturer names are links.
+// docs/DESIGN.md § Manufacturer names are links.
 //
 // data-cy contract:
 //   brand-link — the <a> around a manufacturer's name, carrying data-brand-id.
@@ -125,7 +125,7 @@ describe('Manufacturer name links — compare table', () => {
 })
 
 describe('Manufacturer name links — the brand\'s own page', () => {
-  // DESIGN.md case 1: on /manufacturers/:id every card names the brand whose
+  // docs/DESIGN.md case 1: on /manufacturers/:id every card names the brand whose
   // page you are already reading, so the name stays plain text there.
   it('does not link a brand back to the page being read', () => {
     cy.fetchAllItems('brand').then((rows) => {

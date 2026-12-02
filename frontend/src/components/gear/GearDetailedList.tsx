@@ -1,4 +1,4 @@
-// Detailed view — the listing's alternative to the card grid (DESIGN.md
+// Detailed view — the listing's alternative to the card grid (docs/DESIGN.md
 // § Detailed View). Every matching item is rendered as a full-width panel
 // carrying its complete spec sheet, stacked vertically; the page's own
 // scrollbar moves through them. Same items, same filters and sort order as the
